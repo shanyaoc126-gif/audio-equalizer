@@ -135,6 +135,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
   const [gains, setGains] = useState<number[]>(() => Array(10).fill(0));
   const [outputGain, setOutputGain] = useState(0);
   const [activePreset, setActivePreset] = useState<PresetId>("flat");
+  const [exportFormat, setExportFormat] = useState<ExportFormat>("wav");
   const [progress, setProgress] = useState(0);
   const [progressStage, setProgressStage] = useState("");
   const [error, setError] = useState("");
@@ -474,7 +475,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
   return (
     <div
       ref={regionRef}
-      className={`ae-tool ${audio ? "has-audio" : "is-empty"} ${mobileBandsOpen ? "bands-open" : ""}`}
+      className={`ae-tool ae-panel ${audio ? "has-audio" : "is-empty"} ${mobileBandsOpen ? "bands-open" : ""}`}
       data-tool="browser-audio-equalizer"
       data-capability="browser-audio-equalizer"
       data-operation="audio-equalize"
@@ -485,7 +486,6 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
     >
       <div
         className={`ae-upload ${dragging ? "is-dragging" : ""} ${audio ? "is-loaded" : ""}`}
-        data-input="audio-file"
         role="region"
         aria-label={strings.dropTitle}
         tabIndex={0}
@@ -495,21 +495,29 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
         onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDragging(false); }}
         onDrop={onDrop}
       >
-        <input ref={inputRef} type="file" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.webm,.aac,.mp4,.opus" onChange={onFileInput} className="ae-file-input" aria-label={strings.chooseFile} />
+        <input ref={inputRef} data-tool-input="audio-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.webm,.aac,.mp4,.opus" onChange={onFileInput} className="ae-file-input" aria-label={strings.chooseFile} />
         <div className="ae-upload-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 19v10h8l10 8V11L16 19H8Zm23-2c3 3 3 11 0 14m5-19c6 6 6 18 0 24" /></svg></div>
         <div className="ae-upload-copy">
           <strong>{audio ? audio.name : dragging ? strings.dropHere : strings.dropTitle}</strong>
           <span>{audio ? `${strings.fileLoaded} · ${Math.floor(duration / 60)}:${String(Math.floor(duration % 60)).padStart(2, "0")} · ${audio.buffer.numberOfChannels === 2 ? strings.stereo : token(strings.channelCount, { count: audio.buffer.numberOfChannels })}` : strings.fileHint}</span>
         </div>
-        <button type="button" className="ae-choose" onClick={() => inputRef.current?.click()}>{audio ? strings.chooseAnother : strings.chooseFile}</button>
+        <button type="button" className="ae-choose" onClick={() => inputRef.current?.click()}>{audio || phase === "error" ? strings.chooseAnother : strings.chooseFile}</button>
       </div>
       <div className="ae-under-upload">
         <button type="button" className="ae-sample" onClick={() => void loadSample()} disabled={isWorking}>{strings.sample}</button>
         <span className="ae-privacy-line">{strings.localNote}</span>
       </div>
 
+      <div className="ae-selects">
+        <label><span>{strings.presetLabel}</span><select aria-label={strings.presetLabel} data-input="preset" data-tool-input="preset" value={activePreset} onChange={(event) => applyPreset(event.target.value as PresetId)} disabled={isWorking}>{PRESETS.map((preset) => <option key={preset.id} value={preset.id}>{preset.id === "flat" ? strings.reset : preset.label}</option>)}</select></label>
+        <label><span>{strings.exportFormat}</span><select aria-label={strings.exportFormat} data-input="export-format" data-tool-input="export-format" value={exportFormat} onChange={(event) => { setExportFormat(event.target.value as ExportFormat); clearResult(); }} disabled={isWorking}><option value="wav">{strings.wav}</option><option value="mp3">{strings.mp3}</option></select></label>
+      </div>
+      <div className="ae-export-row">
+        <button type="button" className="ae-export-primary" data-action="export" data-jtbd-action="export" aria-disabled={!audio || isWorking} onClick={() => { if (!audio) { setNotice(strings.exportNeedsFile); inputRef.current?.focus(); return; } void exportAudio(exportFormat); }}>{!audio ? strings.exportNeedsFile : isBusyExport ? phase === "rendering" ? strings.renderingShort : strings.encodingShort : exportFormat === "wav" ? strings.exportWav : strings.exportMp3}</button>
+      </div>
+
       {(isWorking || notice || error) && (
-        <div className={`ae-feedback ${error ? "has-error" : ""}`} data-testid="tool-status">
+        <div className={`ae-feedback ${error ? "has-error" : ""}`} data-testid="tool-status" data-tool-output>
           {isWorking && <>
             <div className="ae-progress-copy"><strong>{progressStage}</strong><span>{Math.round(progress * 100)}%</span></div>
             <div className="ae-progress" role="progressbar" aria-label={strings.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}><span style={{ transform: `scaleX(${progress})` }} /></div>
@@ -519,7 +527,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
             <button type="button" className="ae-cancel" onClick={cancelJob}>{strings.cancel}</button>
           </>}
           {notice && !isWorking && <p role="status" aria-live="polite">{notice}</p>}
-          {error && <div className="ae-error" role="alert"><strong>{audio ? strings.exportErrorTitle : strings.loadErrorTitle}</strong><p>{error}</p><p>{strings.memoryAdvice}</p>{audio && <button type="button" className="ae-retry" onClick={() => void exportAudio("wav")}>{strings.retry}</button>}</div>}
+          {error && <div className="ae-error" role="alert"><strong>{audio ? strings.exportErrorTitle : strings.loadErrorTitle}</strong><p>{error} {strings.chooseAnother}.</p><p>{strings.memoryAdvice}</p>{audio && <button type="button" className="ae-retry" onClick={() => void exportAudio(exportFormat)}>{strings.retry}</button>}</div>}
         </div>
       )}
 
@@ -528,20 +536,17 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
         <div className="ae-mobile-adjust"><button type="button" className="ae-adjust-toggle" aria-expanded={mobileBandsOpen} aria-controls="ae-bands" onClick={() => setMobileBandsOpen((open) => !open)}>{mobileBandsOpen ? strings.closeDetails : strings.adjust}</button></div>
         <div className="ae-bands-wrap" id="ae-bands">
           <ResponseChart gains={gains} sampleRate={audio.buffer.sampleRate} strings={strings} />
-          <div className="ae-presets" role="group" aria-label={strings.presets}>
-            {PRESETS.filter((preset) => preset.id !== "flat").map((preset) => <button key={preset.id} type="button" className={activePreset === preset.id ? "is-active" : ""} aria-pressed={activePreset === preset.id} onClick={() => applyPreset(preset.id as PresetId)}>{preset.label}</button>)}
-            <button type="button" className={activePreset === "flat" ? "is-active" : ""} aria-pressed={activePreset === "flat"} onClick={() => applyPreset("flat")}>{strings.reset}</button>
-          </div>
+
           <div className="ae-bands" role="group" aria-label={strings.adjust}>
             {BAND_FREQUENCIES.map((frequency, index) => <label className="ae-band" key={frequency}>
               <output htmlFor={`ae-band-${index}`} aria-live="off">{(gains[index] ?? 0) > 0 ? "+" : ""}{(gains[index] ?? 0).toFixed(1)}<small>dB</small></output>
               <span className="ae-slider-shell">
-                <input id={`ae-band-${index}`} type="range" min="-12" max="12" step="0.1" value={gains[index] ?? 0} onChange={(event) => changeGain(index, Number(event.target.value))} aria-label={`${bandLabel(frequency)} ${strings.gain}`} aria-valuetext={`${gains[index] ?? 0} decibels`} style={{ "--fill": `${((gains[index] ?? 0) + 12) / 24 * 100}%` } as React.CSSProperties} />
+                <input id={`ae-band-${index}`} data-input={`band-${frequency}`} data-tool-input={`band-${frequency}`} type="range" min="-12" max="12" step="0.1" value={gains[index] ?? 0} onChange={(event) => changeGain(index, Number(event.target.value))} aria-label={`${bandLabel(frequency)} ${strings.gain}`} aria-valuetext={`${gains[index] ?? 0} decibels`} style={{ "--fill": `${((gains[index] ?? 0) + 12) / 24 * 100}%` } as React.CSSProperties} />
               </span>
               <span className="ae-band-frequency">{bandLabel(frequency)}<small>{frequency >= 1000 ? strings.khz : strings.hz}</small></span>
             </label>)}
           </div>
-          <label className="ae-output-gain"><span>{strings.outputGain}</span><input aria-label={strings.outputGain} type="range" min="-12" max="12" step="0.1" value={outputGain} onChange={(event) => { setOutputGain(Number(event.target.value)); clearResult(); }} style={{ "--fill": `${(outputGain + 12) / 24 * 100}%` } as React.CSSProperties} /><output>{outputGain > 0 ? "+" : ""}{outputGain.toFixed(1)} dB</output></label>
+          <label className="ae-output-gain"><span>{strings.outputGain}</span><input id="output-gain" data-input="output-gain" data-tool-input="output-gain" aria-label={strings.outputGain} type="range" min="-12" max="12" step="0.1" value={outputGain} onChange={(event) => { setOutputGain(Number(event.target.value)); clearResult(); }} style={{ "--fill": `${(outputGain + 12) / 24 * 100}%` } as React.CSSProperties} /><output>{outputGain > 0 ? "+" : ""}{outputGain.toFixed(1)} dB</output></label>
         </div>
 
         <section className="ae-player" aria-label={strings.preview}>
@@ -553,10 +558,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
           <div className="ae-timeline"><span>{Math.floor(position / 60)}:{String(Math.floor(position % 60)).padStart(2, "0")}</span><input type="range" min="0" max={duration} step="0.01" value={Math.min(position, duration)} onChange={(event) => seek(Number(event.target.value))} aria-label={strings.seek} style={{ "--fill": `${duration ? position / duration * 100 : 0}%` } as React.CSSProperties} /><span>{Math.floor(duration / 60)}:{String(Math.floor(duration % 60)).padStart(2, "0")}</span></div>
         </section>
 
-        <div className="ae-export-row">
-          <button type="button" className="ae-export-primary" data-action="export" onClick={() => void exportAudio("wav")} aria-disabled={isBusyExport}>{isBusyExport ? phase === "rendering" ? strings.renderingShort : strings.encodingShort : strings.exportWav}</button>
-          <button type="button" className="ae-export-secondary" onClick={() => void exportAudio("mp3")} disabled={isBusyExport}>{strings.exportMp3}</button>
-        </div>
+
       </>}
 
       {result && phase === "success" && <section className="ae-result" data-state="success" aria-label={strings.resultTitle}>

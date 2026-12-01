@@ -16,6 +16,7 @@ export function ContactPage({ config, route }: NativeRouteProps) {
           <div className="contact-intro">
             <h1>{content.h1}</h1>
             <p className="contact-lede"><InlineCopy text={content.heroText} /></p>
+            <p className="page-updated">{uiStringsFor(config.language).common.lastUpdated} <time dateTime={route.lastModified ?? "2026-11-29"} itemProp="dateModified">29 November 2026</time></p>
             <a className="contact-guide-link" href="#what-to-write">{content.ctas[0].label}</a>
           </div>
           <ContactForm strings={strings} />

@@ -295,7 +295,7 @@ export async function encodeMp3(
   kbps = 128,
   onProgress: (progress: number) => void = () => undefined,
 ): Promise<Blob> {
-  const { Mp3Encoder } = await import("lamejs");
+  const { Mp3Encoder } = await import("@breezystack/lamejs");
   const channels = Math.min(2, buffer.numberOfChannels);
   const encoder = new Mp3Encoder(channels, buffer.sampleRate, kbps);
   const left = buffer.getChannelData(0);

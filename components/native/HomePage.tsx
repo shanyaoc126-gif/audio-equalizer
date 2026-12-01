@@ -12,7 +12,7 @@ export function HomePage({ config, route }: NativeRouteProps) {
       <a className="skip-link" href="#tool">{clientStrings.skipToTool}</a>
       <SiteHeader config={config} currentPath={route.path} />
       <section className="ae-hero" aria-labelledby="home-title">
-        <div className="ae-hero-grid">
+        <div className="ae-container ae-hero-grid">
           <div className="ae-intro">
             <h1 id="home-title">{content.h1}</h1>
             <p className="ae-lede"><InlineCopy text={content.heroText} /></p>
@@ -38,6 +38,7 @@ export function HomePage({ config, route }: NativeRouteProps) {
             )}
           </section>
         ))}
+        <p className="page-updated">{uiStringsFor(config.language).common.lastUpdated} <time dateTime="2026-11-29" itemProp="dateModified">29 November 2026</time></p>
         <section className="home-faq" aria-labelledby="home-faq-title">
           <div className="home-section-heading">
             <h2 id="home-faq-title">{clientStrings.faqTitle}</h2>
