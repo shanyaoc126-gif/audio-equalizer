@@ -1,0 +1,217 @@
+{
+  "title": "Audio Equalizer — Free Online EQ, No Upload, No Sign-up",
+  "description": "Free online audio equalizer in your browser: shape bass, mids and treble with 10 bands, hear changes instantly, then download WAV or MP3. No upload, no sign-up.",
+  "h1": "Free Online Audio Equalizer",
+  "heroText": "Audio Equalizer is a free online tool that runs entirely in your browser. Load a song, podcast or voice recording, shape its bass, midrange and treble, then download the finished file. There is no upload step, no account, no watermark and no ads. Your audio stays on your device, and the result is yours to keep, as the [privacy policy](/privacy/) spells out.",
+  "ctas": [
+    {
+      "label": "Choose an audio file",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how it works",
+      "href": "/#how-it-works",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The tool",
+      "body": "Everything you need sits on one screen: ten sliders, a row of presets and an instant A/B preview. A file that refuses to load is worth a note through the [contact page](/contact/); say what format it was.",
+      "items": [
+        {
+          "title": "Ten bands, 32 Hz to 16 kHz",
+          "body": "Each band covers a fixed slice of the audible range, from deep sub-bass up to airy treble, and moves up to ±12 dB of boost or cut."
+        },
+        {
+          "title": "Presets and A/B preview",
+          "body": "A ready-made preset gives you a tuned starting point for a common goal; the A/B preview flips between your version and the original so you hear exactly what changed."
+        },
+        {
+          "title": "In and out",
+          "body": "Load MP3, WAV, FLAC, OGG or AAC. Download the processed result as WAV for full quality or MP3 for a smaller file."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps from raw file to finished download: nothing to install, and no waiting room.",
+      "items": [
+        {
+          "title": "Thin or weak bass",
+          "body": "Boost the lowest bands a few decibels at a time and listen between moves. Small changes in the deep range transform how a track feels; big swings higher up rarely help."
+        },
+        {
+          "title": "Harsh or sibilant vocals",
+          "body": "Cut gently in the upper-mid bands where sibilance and harshness live. A small cut usually clears a vocal without dulling the whole mix."
+        },
+        {
+          "title": "Muffled or distant sound",
+          "body": "Lift the presence bands that carry speech clarity, then check the result on headphones and on a phone speaker before you export."
+        },
+        {
+          "title": "Quiet podcast episode",
+          "body": "Even out a quiet voice against louder music by trimming the boomy low end, rather than pushing every band louder and risking distortion."
+        },
+        {
+          "title": "Roomy or boomy recording",
+          "body": "Cut a little in the low mids where room boom gathers; the voice or instrument moves forward without any extra volume."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Load your file",
+          "body": "Drag a file onto the page or choose one from your device: a song, a podcast episode, a voice memo. It opens straight from your own storage and starts playing in seconds; long recordings simply take a little longer to decode on older phones."
+        },
+        {
+          "title": "Shape the sound",
+          "body": "Drag any of the ten sliders and the change is audible the moment it moves. Add weight in the low bands, tame harshness in the upper mids, or bring back sparkle at the top. Every move is instant, so you can hunt by ear instead of guessing numbers."
+        },
+        {
+          "title": "Export the result",
+          "body": "When it sounds right, export. The finished file saves straight to your device, ready for your music player, your video editor or your podcast host, and the whole pass from first slider to download usually takes minutes."
+        }
+      ]
+    },
+    {
+      "id": "about-equalizer",
+      "title": "What an equalizer does",
+      "body": "An equalizer is a filter bank: it raises or lowers the volume of separate frequency bands, measured in decibels (dB), so a recording can be rebalanced without re-recording. The idea predates digital audio. [Wikipedia's overview](https://en.wikipedia.org/wiki/Audio_equalization) traces equalization from telephone lines to concert halls.",
+      "items": [
+        {
+          "title": "Frequency bands",
+          "body": "Sound splits into slices from low to high. Low bands carry bass and weight, middle bands carry voices and most instruments, high bands carry brightness and air."
+        },
+        {
+          "title": "Gain and decibels",
+          "body": "Gain is how much a band is boosted or cut, and the decibel is its unit: a 3 dB boost is clearly audible, while a 12 dB swing transforms a sound."
+        },
+        {
+          "title": "Frequency response",
+          "body": "The shape of all your band settings together is the frequency response. Flat means no change; every slider you move bends that curve toward the sound you want."
+        },
+        {
+          "title": "Graphic versus parametric",
+          "body": "A graphic equalizer gives you fixed bands on sliders, which is quick and readable. A parametric equalizer lets you place each filter anywhere and set its width, which is powerful but slower to learn."
+        },
+        {
+          "title": "Which one this is",
+          "body": "This tool is a graphic equalizer: fixed bands on sliders, tuned for quick decisions on a single file rather than surgical studio work."
+        },
+        {
+          "title": "Bass, midrange, treble",
+          "body": "The three ranges you will hear about most: bass below roughly 250 Hz, midrange where voices sit, treble above roughly 4 kHz. Every fix is a pattern across them."
+        },
+        {
+          "title": "Why real-time matters",
+          "body": "Equalizing by numbers alone is guesswork. Hearing every move as it happens, in the context of the whole track, is what lets you stop when it sounds right."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Audio Equalizer change my original file?",
+      "answer": "No. The tool works on a copy loaded in your browser, and your original stays exactly where it was, untouched. The result is a separate download, so you can always go back to the source and try a different curve."
+    },
+    {
+      "question": "Can I use it on my phone?",
+      "answer": "Yes. It runs in any recent mobile browser. Short clips and songs behave well on almost any phone; very long recordings take more memory and time to decode, so an older phone may struggle with hour-long files."
+    },
+    {
+      "question": "Is there a limit on file size or length?",
+      "answer": "There is no fixed limit set by the site, because the work happens on your device. The practical ceiling is your device's memory: a typical song is no trouble at all, while a multi-hour recording may be slow to open on a phone."
+    },
+    {
+      "question": "Which browsers does it work in?",
+      "answer": "Any recent Chrome, Edge, Firefox or Safari, on desktop or mobile. The tool runs on the audio engine those browsers have built in since 2021, as [Mozilla's developer documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) records, so anything kept reasonably up to date will run it."
+    },
+    {
+      "question": "Does it master or enhance my track automatically?",
+      "answer": "No. It is a manual graphic equalizer: every band is set by you, and nothing analyzes or improves the file on its own. That keeps you in control, and the sound you download is exactly the curve you dialed in."
+    },
+    {
+      "question": "Do I keep the rights to the processed audio?",
+      "answer": "Yes. Your source audio stays yours, and the file you download is yours to use, publish or sell. The [terms of service](/terms/) put it plainly: processing a file here transfers no rights to the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Audio Equalizer",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "Free online audio equalizer that runs in the browser: a 10-band EQ with presets and A/B preview; download the result as WAV or MP3. No upload, no sign-up.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Audio Equalizer",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Audio Equalizer change my original file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool works on a copy loaded in your browser, and your original stays exactly where it was, untouched. The result is a separate download, so you can always go back to the source and try a different curve."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it on my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It runs in any recent mobile browser. Short clips and songs behave well on almost any phone; very long recordings take more memory and time to decode, so an older phone may struggle with hour-long files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a limit on file size or length?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no fixed limit set by the site, because the work happens on your device. The practical ceiling is your device's memory: a typical song is no trouble at all, while a multi-hour recording may be slow to open on a phone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers does it work in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any recent Chrome, Edge, Firefox or Safari, on desktop or mobile. The tool runs on the audio engine those browsers have built in since 2021, so anything kept reasonably up to date will run it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it master or enhance my track automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is a manual graphic equalizer: every band is set by you, and nothing analyzes or improves the file on its own. That keeps you in control, and the sound you download is exactly the curve you dialed in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I keep the rights to the processed audio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Your source audio stays yours, and the file you download is yours to use, publish or sell. The terms of service put it plainly: processing a file here transfers no rights to the site."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
