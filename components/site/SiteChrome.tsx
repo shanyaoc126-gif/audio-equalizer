@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -12,7 +15,8 @@ function Logo({ config }: { config: ChromeConfig }) {
   </a>;
 }
 
-export function SiteHeader({ config, currentPath, action }: { config: ChromeConfig; currentPath?: string; action?: ReactNode }) {
+export function SiteHeader({ config, action }: { config: ChromeConfig; currentPath?: string; action?: ReactNode }) {
+  const currentPath = usePathname();
   return <header className="site-header">
     <div className="site-header-inner">
       <Logo config={config} />

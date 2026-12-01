@@ -18,7 +18,7 @@ import {
   renderOffline,
 } from "@/lib/audio-equalizer-engine";
 
-type EqualizerStrings = Omit<AudioEqualizerUiStrings, "presetApplied" | "channelCount"> & { presetApplied: string; channelCount: string };
+type EqualizerStrings = AudioEqualizerUiStrings;
 const token = (template: string, values: Record<string, string | number>) => template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));
 
 type Phase = "empty" | "decoding" | "ready" | "rendering" | "encoding" | "success" | "error";
@@ -321,7 +321,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
     setError("");
     setHasInteracted(true);
     try {
-      const response = await fetch("/audio/airport-lounge-kevin-macleod.mp3");
+      const response = await fetch("/audio/airport-lounge.m4a");
       if (!response.ok) throw new Error("sample unavailable");
       const total = Number(response.headers.get("content-length")) || 1;
       const bytes = await readFile(new File([await response.arrayBuffer()], "Airport Lounge - Kevin MacLeod.mp3", { type: "audio/mpeg" }), (value) => setProgress(value * 0.85));
@@ -475,7 +475,10 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
     <div
       ref={regionRef}
       className={`ae-tool ${audio ? "has-audio" : "is-empty"} ${mobileBandsOpen ? "bands-open" : ""}`}
-      data-tool-primary="browser-audio-equalizer"
+      data-tool="browser-audio-equalizer"
+      data-capability="browser-audio-equalizer"
+      data-operation="audio-equalize"
+      data-tool-primary='[data-action="export"]'
       data-tool-id="browser-audio-equalizer"
       data-state={phase}
       id="tool"
@@ -510,7 +513,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
           {isWorking && <>
             <div className="ae-progress-copy"><strong>{progressStage}</strong><span>{Math.round(progress * 100)}%</span></div>
             <div className="ae-progress" role="progressbar" aria-label={strings.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}><span style={{ transform: `scaleX(${progress})` }} /></div>
-            <div className="ae-steps" aria-label={progressStage}>
+            <div className="ae-steps" role="group" aria-label={progressStage}>
               {[strings.stageRead, strings.stageDecode, strings.stageRender, strings.stageEncode].map((stage) => <span key={stage} className={progressStage === stage ? "is-current" : ""}>{stage}</span>)}
             </div>
             <button type="button" className="ae-cancel" onClick={cancelJob}>{strings.cancel}</button>
@@ -529,7 +532,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
             {PRESETS.filter((preset) => preset.id !== "flat").map((preset) => <button key={preset.id} type="button" className={activePreset === preset.id ? "is-active" : ""} aria-pressed={activePreset === preset.id} onClick={() => applyPreset(preset.id as PresetId)}>{preset.label}</button>)}
             <button type="button" className={activePreset === "flat" ? "is-active" : ""} aria-pressed={activePreset === "flat"} onClick={() => applyPreset("flat")}>{strings.reset}</button>
           </div>
-          <div className="ae-bands" aria-label={strings.adjust}>
+          <div className="ae-bands" role="group" aria-label={strings.adjust}>
             {BAND_FREQUENCIES.map((frequency, index) => <label className="ae-band" key={frequency}>
               <output htmlFor={`ae-band-${index}`} aria-live="off">{(gains[index] ?? 0) > 0 ? "+" : ""}{(gains[index] ?? 0).toFixed(1)}<small>dB</small></output>
               <span className="ae-slider-shell">

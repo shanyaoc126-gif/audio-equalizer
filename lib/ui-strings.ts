@@ -19,12 +19,37 @@ const english = {
     contactError: "We could not store your message. Check your connection and try again.",
     contactSuccess: "Message stored. We’ll reply to the email address you provided.",
   },
+  contact: {
+    skipToForm: "Skip to contact form",
+    formTitle: "Send us a message",
+    formIntro: "Tell us what happened and where to reply. Your message is stored securely for support.",
+    name: "Name (optional)",
+    nameLabel: "Name (optional)",
+    email: "Email for our reply",
+    emailLabel: "Email address",
+    message: "How can we help?",
+    messageLabel: "Message",
+    emailInvalid: "Enter a valid email address so we can reply.",
+    messageRequired: "Write a message before sending.",
+    messageHint: "Include the browser, file type and what happened if you are reporting a problem.",
+    websiteLabel: "Website (leave blank)",
+    submit: "Send message",
+    send: "Send message",
+    sending: "Sending your message…",
+    success: "Message stored. We’ll reply to the email address you provided.",
+    error: "We could not store your message. Check your connection and try again.",
+  },
   search: {
     title: "Search",
     placeholder: "Search…",
     noResults: "No results found.",
   },
   audioEqualizer: {
+    skipToTool: "Skip to equalizer",
+    faqTitle: "Frequently asked questions",
+    faqIntro: "Straight answers about formats, processing, privacy and your files.",
+    returnLabel: "Return to the equalizer",
+    returnToTool: "Equalize your audio now",
     dropTitle: "Drop your song here",
     chooseFile: "Choose audio file",
     chooseAnother: "Choose another file",
@@ -55,7 +80,7 @@ const english = {
     stageEncode: "Encode download",
     progress: "Audio processing progress",
     presets: "EQ presets",
-    presetApplied: (name: string) => `${name} applied. Every band is still adjustable.`,
+    presetApplied: "{preset} applied. Every band is still adjustable.",
     reset: "Flat / Reset",
     adjust: "Adjust bands",
     adjustHint: "Each band moves from −12 to +12 dB. Frequency labels sit below the faders.",
@@ -89,7 +114,7 @@ const english = {
     channels: "Channels",
     stereo: "Stereo",
     mono: "Mono",
-    channelCount: (count: number) => `${count} channels`,
+    channelCount: "{count} channels",
     wavDescription: "Lossless 16-bit PCM",
     mp3Description: "128 kbps, smaller file",
     fileName: "File",
@@ -126,3 +151,5 @@ export function uiStringsFor(language: string): typeof english {
 }
 
 export type AudioEqualizerUiStrings = typeof english.audioEqualizer;
+
+export type UIStrings = ReturnType<typeof uiStringsFor>;

@@ -21,7 +21,7 @@ svg { display:block; }
 .skip-link:focus { transform:translateY(0); }
 .ae-container,.site-header-inner,.site-footer-inner,.inner-container { width:min(100%,1200px); margin-inline:auto; padding-inline:clamp(16px,4vw,32px); }
 
-.site-header { background:var(--surface); border-bottom:1px solid #d8d4c7; }
+.site-header { background:var(--surface); }
 .site-header-inner { min-height:88px; display:flex; align-items:center; gap:28px; }
 .site-brand { display:inline-flex; align-items:center; gap:11px; text-decoration:none; font-weight:700; font-size:20px; white-space:nowrap; }
 .site-logo { width:44px; height:44px; border-radius:50%; background:var(--ink); color:var(--yellow); display:grid; place-items:center; flex:none; }
@@ -174,7 +174,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 .site-footer-groups h2 { font-size:16px; margin:0 0 8px; color:var(--yellow); }
 .site-footer-groups a { min-height:32px; color:#e5e3da; text-decoration:none; }
 .site-footer-groups a:hover { text-decoration:underline; }
-.site-footer-small { border-top:1px solid #54534b; margin-top:48px; padding-top:24px; display:flex; flex-wrap:wrap; gap:12px 32px; color:#c9c7bc; font-size:13px; }
+.site-footer-small { margin-top:48px; padding-top:24px; display:flex; flex-wrap:wrap; gap:12px 32px; color:#c9c7bc; font-size:13px; }
 .site-footer-small span:nth-child(2) { margin-left:auto; }
 
 @media (min-width:1100px) {
