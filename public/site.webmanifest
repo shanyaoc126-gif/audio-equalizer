@@ -1,0 +1,16 @@
+{
+  "name": "Audio Equalizer",
+  "short_name": "Audio Equalizer",
+  "description": "Free online audio equalizer that runs entirely in your browser. Shape MP3, WAV, FLAC, OGG or AAC with 10 bands and presets, hear changes live, download the result.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4f6f1",
+  "theme_color": "#f4f6f1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

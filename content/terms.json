@@ -1,0 +1,50 @@
+{
+  "title": "Terms of Service — Audio Equalizer",
+  "description": "Audio Equalizer terms of service: the free browser tool is provided as is; you keep your audio's rights; lawful use only; independent site.",
+  "h1": "Terms of service",
+  "heroText": "These terms govern your use of Audio Equalizer. They are short because the service is simple: a free tool that processes your audio on your device. Last updated 29 November 2026.",
+  "ctas": [
+    {
+      "label": "Open the free equalizer",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Audio Equalizer is a free online equalizer that processes audio in your browser, as the [privacy policy](/privacy/) details. The service is provided as is and as available; we may change or discontinue it at any time, and we do not guarantee uninterrupted availability."
+    },
+    {
+      "id": "your-audio",
+      "title": "Your audio and your rights",
+      "body": "You keep every right you had in your audio, and the processed file you download is yours as well. You confirm that you hold the rights needed to process the files you load, and that your use of the results is lawful."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the tool for lawful material only. Do not attempt to disrupt the service, probe or overload its infrastructure, or misrepresent the tool as your own product."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "We do not warrant that the tool will be error-free, that every format will decode, or that results will fit a particular purpose. Processing is non-destructive, but keep your own backups of important audio."
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of liability",
+      "body": "To the maximum extent the law allows, the site and its operator are not liable for indirect or consequential losses arising from use of the tool, including lost data or lost profits."
+    },
+    {
+      "id": "independence",
+      "title": "Independence and trademarks",
+      "body": "Audio Equalizer is an independent tool and is not affiliated with, sponsored or endorsed by any brand mentioned on this site. Any product or preset names that evoke classic hardware describe a sound style only; those trademarks belong to their respective owners."
+    },
+    {
+      "id": "changes-terms",
+      "title": "Changes to these terms",
+      "body": "We may update these terms; the current version always lives on this page with its date. Continuing to use the tool after a change means you accept the new terms. Questions go through the [contact page](/contact/)."
+    }
+  ]
+}

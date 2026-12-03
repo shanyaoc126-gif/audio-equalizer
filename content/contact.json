@@ -1,0 +1,43 @@
+{
+  "title": "Contact — Audio Equalizer",
+  "description": "Contact Audio Equalizer: report a result that looks wrong, suggest a feature, or send a privacy request. Every message is read; here is what to include.",
+  "h1": "Contact Audio Equalizer",
+  "heroText": "Something off with a processed file, a feature you miss, a privacy question: this is the place. The form below goes straight to the person who runs Audio Equalizer, and most messages get a reply within a few days.",
+  "ctas": [
+    {
+      "label": "Open the free equalizer",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Four kinds of message get the fastest, most useful answers.",
+      "items": [
+        {
+          "title": "A result that looks or sounds wrong",
+          "body": "Tell us the file format, roughly how long the audio is, which bands or preset you used, and what you expected to hear instead."
+        },
+        {
+          "title": "A feature you are missing",
+          "body": "Describe the job you are trying to finish, such as evening out a podcast or cleaning up a voice memo, not just the button you wish existed."
+        },
+        {
+          "title": "A privacy or data request",
+          "body": "Ask to see or delete anything tied to your messages; the [privacy policy](/privacy/) lists exactly what little the site holds."
+        },
+        {
+          "title": "Rights in your files",
+          "body": "Your audio and your processed downloads remain yours; the [terms of service](/terms/) say so in plain language."
+        }
+      ]
+    },
+    {
+      "id": "cant-help",
+      "title": "What we cannot help with",
+      "body": "Because your audio never leaves your device, we cannot recover a file you did not download or redo a job after the fact. We also cannot advise on hardware or desktop software, since this tool shapes one file at a time, in your browser."
+    }
+  ]
+}
