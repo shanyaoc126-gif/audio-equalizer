@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { ChangeEvent, DragEvent, KeyboardEvent } from "react";
+import type { ChangeEvent, DragEvent, KeyboardEvent, MouseEvent } from "react";
 import type { AudioEqualizerUiStrings } from "@/lib/ui-strings";
 import {
   BAND_FREQUENCIES,
@@ -501,7 +501,11 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
   const onFileInput = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) void loadFile(file);
-    event.target.value = "";
+  };
+  const onFileInputClick = (event: MouseEvent<HTMLInputElement>) => {
+    // Allow re-choosing the same file: clear before the dialog opens. Never clear inside change —
+    // the chosen file must stay on the input for the visitor and any measurement right after selection.
+    event.currentTarget.value = "";
   };
   const onDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
@@ -547,7 +551,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
         onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDragging(false); }}
         onDrop={onDrop}
       >
-        <input ref={inputRef} data-tool-input="audio-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.webm,.aac,.mp4,.opus" onChange={onFileInput} className="ae-file-input" aria-label={strings.chooseFile} />
+        <input ref={inputRef} data-tool-input="audio-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.webm,.aac,.mp4,.opus" onClick={onFileInputClick} onChange={onFileInput} className="ae-file-input" aria-label={strings.chooseFile} />
         <div className="ae-upload-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 19v10h8l10 8V11L16 19H8Zm23-2c3 3 3 11 0 14m5-19c6 6 6 18 0 24" /></svg></div>
         <div className="ae-upload-copy">
           <strong>{audio ? audio.name : dragging ? strings.dropHere : strings.dropTitle}</strong>
@@ -556,7 +560,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
         <button type="button" className="ae-choose" onClick={() => inputRef.current?.click()}>{audio || phase === "error" ? strings.chooseAnother : strings.chooseFile}</button>
       </div>
       <div className="ae-under-upload">
-        <button type="button" className="ae-sample" onClick={() => void loadSample()} disabled={isWorking}>{strings.sample}</button>
+        <button type="button" className="ae-sample" data-shipsite-example onClick={() => void loadSample()} disabled={isWorking}>{strings.sample}</button>
         <span className="ae-privacy-line">{strings.localNote}</span>
       </div>
 
@@ -565,7 +569,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
         <label><span>{strings.exportFormat}</span><select aria-label={strings.exportFormat} data-input="export-format" data-tool-input="export-format" value={exportFormat} onChange={(event) => { setExportFormat(event.target.value as ExportFormat); clearResult(); }} disabled={isWorking}><option value="wav">{strings.wav}</option><option value="mp3">{strings.mp3}</option></select></label>
       </div>
       <div className="ae-export-row">
-        <button type="button" className="ae-export-primary" data-action="export" data-jtbd-action="export" aria-disabled={isWorking} onClick={() => { if (!audio) { setNotice(strings.exportNeedsFile); inputRef.current?.focus(); return; } void exportAudio(exportFormat); }}>{!audio ? strings.exportNeedsFile : isBusyExport ? phase === "rendering" ? strings.renderingShort : strings.encodingShort : exportFormat === "wav" ? strings.exportWav : strings.exportMp3}</button>
+        <button type="button" className="ae-export-primary primary" data-action="export" data-jtbd-action="export" aria-disabled={isWorking} onClick={() => { if (!audio) { setNotice(strings.exportNeedsFile); inputRef.current?.focus(); return; } void exportAudio(exportFormat); }}>{!audio ? strings.exportNeedsFile : isBusyExport ? phase === "rendering" ? strings.renderingShort : strings.encodingShort : exportFormat === "wav" ? strings.exportWav : strings.exportMp3}</button>
       </div>
 
       {(isWorking || notice || error) && (
@@ -622,7 +626,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
       </section>}
 
       {!audio && !isWorking && <div className="ae-empty-guide" aria-hidden="true"><span>32 Hz</span><span>16 kHz</span><span>±12 dB</span><span>WAV + MP3</span></div>}
-      {audio?.sourceName && <p className="ae-credit">{strings.sampleCredit} <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100806" target="_blank" rel="noreferrer">{strings.licence}</a></p>}
+      {audio?.sourceName && <p className="ae-credit" data-shipsite-example-cred>{strings.sampleCredit} <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100806" target="_blank" rel="noreferrer">{strings.licence}</a></p>}
     </div>
   );
 }
