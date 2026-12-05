@@ -169,7 +169,6 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
   const [position, setPosition] = useState(0);
   const [result, setResult] = useState<ExportResult | null>(null);
   const [downloadUrl, setDownloadUrl] = useState("");
-  const [mobileBandsOpen, setMobileBandsOpen] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -344,8 +343,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
       setPhase("ready");
       setProgress(1);
       setNotice(strings.fileReady);
-      if (window.matchMedia("(max-width: 700px)").matches) setMobileBandsOpen(false);
-    } catch (reason) {
+      } catch (reason) {
       if (operation !== operationRef.current) return;
       setError(makeError(reason, strings));
       setPhase("error");
@@ -531,7 +529,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
   return (
     <div
       ref={regionRef}
-      className={`ae-tool ae-panel ${audio ? "has-audio" : "is-empty"} ${mobileBandsOpen ? "bands-open" : ""}`}
+      className={`ae-tool ae-panel ${audio ? "has-audio" : "is-empty"}`}
       data-tool="browser-audio-equalizer"
       data-capability="browser-audio-equalizer"
       data-operation="audio-equalize"
@@ -589,7 +587,6 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
 
       {audio && <>
         <Waveform buffer={audio.buffer} playing={playing} position={position} strings={strings} />
-        <div className="ae-mobile-adjust"><button type="button" className="ae-adjust-toggle" aria-expanded={mobileBandsOpen} aria-controls="ae-bands" onClick={() => setMobileBandsOpen((open) => !open)}>{mobileBandsOpen ? strings.closeDetails : strings.adjust}</button></div>
         <div className="ae-bands-wrap" id="ae-bands">
           <ResponseChart gains={gains} sampleRate={audio.buffer.sampleRate} strings={strings} />
 
