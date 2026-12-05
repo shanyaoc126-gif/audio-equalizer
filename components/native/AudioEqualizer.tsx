@@ -6,8 +6,8 @@ import type { AudioEqualizerUiStrings } from "@/lib/ui-strings";
 import {
   BAND_FREQUENCIES,
   PRESETS,
+  type EqSettings,
   type ExportFormat,
-  type ExportResult,
   type PresetId,
   bandLabel,
   calculateResponse,
@@ -25,6 +25,8 @@ const token = (template: string, values: Record<string, string | number>) => tem
 type Phase = "empty" | "decoding" | "ready" | "rendering" | "encoding" | "success" | "error";
 type SourceMode = "original" | "equalized";
 type LoadedAudio = { buffer: AudioBuffer; name: string; size: number; sourceName?: string };
+type DownloadEntry = { blob: Blob; url: string; bytes: number; fileName: string };
+type SuccessState = { settings: EqSettings; primary: ExportFormat };
 
 const ACCEPTED_EXTENSIONS = ["mp3", "wav", "ogg", "flac", "m4a", "webm", "aac", "mp4", "opus"];
 const MAX_WAV_BYTES = 0xffffffff - 36;
@@ -167,8 +169,8 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
   const [sourceMode, setSourceMode] = useState<SourceMode>("equalized");
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
-  const [result, setResult] = useState<ExportResult | null>(null);
-  const [downloadUrl, setDownloadUrl] = useState("");
+  const [result, setResult] = useState<SuccessState | null>(null);
+  const [downloads, setDownloads] = useState<{ wav: DownloadEntry | null; mp3: DownloadEntry | null }>({ wav: null, mp3: null });
   const [hasInteracted, setHasInteracted] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -196,9 +198,10 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
 
   const clearResult = useCallback(() => {
     setResult(null);
-    setDownloadUrl((current) => {
-      if (current) URL.revokeObjectURL(current);
-      return "";
+    setDownloads((current) => {
+      if (current.wav) URL.revokeObjectURL(current.wav.url);
+      if (current.mp3) URL.revokeObjectURL(current.mp3.url);
+      return { wav: null, mp3: null };
     });
   }, []);
 
@@ -289,9 +292,12 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
   }, [gains, outputGain]);
 
   useEffect(() => {
-    if (!downloadUrl) return;
-    return () => URL.revokeObjectURL(downloadUrl);
-  }, [downloadUrl]);
+    if (!downloads.wav && !downloads.mp3) return;
+    return () => {
+      if (downloads.wav) URL.revokeObjectURL(downloads.wav.url);
+      if (downloads.mp3) URL.revokeObjectURL(downloads.mp3.url);
+    };
+  }, [downloads]);
 
   useEffect(() => () => {
     operationRef.current += 1;
@@ -441,21 +447,35 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
         shouldCancel: () => operation !== operationRef.current,
       });
       if (operation !== operationRef.current) return;
-      if (format === "wav" && 44 + rendered.length * rendered.numberOfChannels * 2 > MAX_WAV_BYTES) throw new Error("WAV file too large for RIFF memory");
+      // One render feeds both promised formats: the success area always offers
+      // the WAV and the MP3 download, whichever format was selected first.
+      const stem = safeFileStem(audio.name);
+      const nextDownloads: { wav: DownloadEntry | null; mp3: DownloadEntry | null } = { wav: null, mp3: null };
+      if (44 + rendered.length * Math.min(2, rendered.numberOfChannels) * 2 <= MAX_WAV_BYTES) {
+        setPhase("encoding");
+        setProgressStage(strings.encodingWav);
+        setProgress(0);
+        const wavBlob = encodeWav(rendered);
+        nextDownloads.wav = { blob: wavBlob, url: URL.createObjectURL(wavBlob), bytes: wavBlob.size, fileName: `${stem}-equalized.wav` };
+      }
+      if (operation !== operationRef.current) {
+        if (nextDownloads.wav) URL.revokeObjectURL(nextDownloads.wav.url);
+        return;
+      }
       setPhase("encoding");
-      setProgressStage(format === "wav" ? strings.encodingWav : strings.encodingMp3);
+      setProgressStage(strings.encodingMp3);
       setProgress(0);
-      const blob = format === "wav"
-        ? encodeWav(rendered)
-        : await encodeMp3(rendered, 128, (value) => {
-          if (operation !== operationRef.current) cancelled = true;
-          setProgress(value);
-        });
-      if (cancelled || operation !== operationRef.current) return;
-      const url = URL.createObjectURL(blob);
-      const exportResult = { blob, url, format, bytes: blob.size, fileName: `${safeFileStem(audio.name)}-equalized.${format}`, settings };
-      setResult(exportResult);
-      setDownloadUrl(url);
+      const mp3Blob = await encodeMp3(rendered, 128, (value) => {
+        if (operation !== operationRef.current) cancelled = true;
+        setProgress(value);
+      });
+      if (cancelled || operation !== operationRef.current) {
+        if (nextDownloads.wav) URL.revokeObjectURL(nextDownloads.wav.url);
+        return;
+      }
+      nextDownloads.mp3 = { blob: mp3Blob, url: URL.createObjectURL(mp3Blob), bytes: mp3Blob.size, fileName: `${stem}-equalized.mp3` };
+      setDownloads(nextDownloads);
+      setResult({ settings, primary: format });
       setPhase("success");
       setProgress(1);
       setNotice(strings.downloadReady);
@@ -616,14 +636,21 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
 
       {result && phase === "success" && <section className="ae-result" data-state="success" aria-label={strings.resultTitle}>
         <div><strong>{strings.resultTitle}</strong><span>{strings.resultHint}</span></div>
-        <dl><div><dt>{strings.appliedSettings}</dt><dd>{appliedLabel}; {strings.outputGain} {result.settings.outputGain > 0 ? "+" : ""}{result.settings.outputGain.toFixed(1)} dB</dd></div><div><dt>{strings.fileName}</dt><dd>{result.fileName} · {(result.bytes / 1024 / 1024).toFixed(1)} MB</dd></div></dl>
-        <a className="ae-download" data-action="download" href={downloadUrl} download={result.fileName} aria-describedby="ae-download-note">{result.format === "wav" ? strings.downloadWav : strings.downloadMp3}</a>
-          <span className="ae-download-note" id="ae-download-note">{result.format === "wav" ? strings.wavDescription : strings.mp3Description}</span>
-          <button type="button" className="ae-edit-another" onClick={editAnother}>{strings.editAnother}</button>
+        <dl><div><dt>{strings.appliedSettings}</dt><dd>{appliedLabel}; {strings.outputGain} {result.settings.outputGain > 0 ? "+" : ""}{result.settings.outputGain.toFixed(1)} dB</dd></div></dl>
+        {downloads.wav && <>
+          <a className={`ae-download${result.primary === "wav" ? "" : " is-secondary"}`} data-action="download" data-download-format="wav" href={downloads.wav.url} download={downloads.wav.fileName} aria-describedby="ae-download-note-wav">{strings.downloadWav}</a>
+          <span className="ae-download-note" id="ae-download-note-wav">{strings.wavDescription} · {(downloads.wav.bytes / 1024 / 1024).toFixed(1)} MB</span>
+        </>}
+        {!downloads.wav && <span className="ae-download-note" id="ae-download-note-wav">{strings.memoryError}</span>}
+        {downloads.mp3 && <>
+          <a className={`ae-download${result.primary === "mp3" ? "" : " is-secondary"}`} data-action="download" data-download-format="mp3" href={downloads.mp3.url} download={downloads.mp3.fileName} aria-describedby="ae-download-note-mp3">{strings.downloadMp3}</a>
+          <span className="ae-download-note" id="ae-download-note-mp3">{strings.mp3Description} · {(downloads.mp3.bytes / 1024 / 1024).toFixed(1)} MB</span>
+        </>}
+        <button type="button" className="ae-edit-another" onClick={editAnother}>{strings.editAnother}</button>
       </section>}
 
       {!audio && !isWorking && <div className="ae-empty-guide" aria-hidden="true"><span>32 Hz</span><span>16 kHz</span><span>±12 dB</span><span>WAV + MP3</span></div>}
-      {audio?.sourceName && <p className="ae-credit" data-shipsite-example-cred>{strings.sampleCredit} <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100806" target="_blank" rel="noreferrer">{strings.licence}</a></p>}
+      <p className="ae-credit" data-shipsite-example-credit>{strings.sampleCredit} <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100806" target="_blank" rel="noreferrer">{strings.licence}</a></p>
     </div>
   );
 }

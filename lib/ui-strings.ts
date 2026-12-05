@@ -58,7 +58,7 @@ const english = {
     sample: "Try a sample song",
     sampleLoading: "Loading the sample song…",
     sampleName: "Airport Lounge (sample)",
-    sampleCredit: "Airport Lounge by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0. Streamed at 64 kbps for a quick example.",
+    sampleCredit: "\"Airport Lounge\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0. Streamed at 64 kbps for a quick example.",
     licence: "Licence and source",
     fileLoaded: "Ready to adjust",
     fileReady: "Your song is ready. Adjust the bands, then export.",

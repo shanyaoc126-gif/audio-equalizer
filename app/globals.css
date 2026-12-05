@@ -44,7 +44,7 @@ svg { display:block; }
 .ae-sticker i { position:absolute; right:-26px; bottom:0; color:var(--ink); font-size:32px; font-style:normal; }
 .ae-tool-column { min-width:0; }
 .ae-tool { background:var(--white); border:3px solid var(--ink); border-radius:14px; overflow:hidden; position:relative; }
-.ae-upload { margin:20px 20px 0; min-height:104px; border:2px dashed #666357; border-radius:9px; display:flex; align-items:center; gap:16px; padding:16px; background:#fcfbf7; transition:background .15s,border-color .15s; }
+.ae-upload { margin:20px 20px 0; min-height:104px; border:2px dashed #666357; border-radius:9px; display:flex; align-items:center; gap:16px; padding:16px; background:transparent; transition:background .15s,border-color .15s; }
 .ae-upload:hover,.ae-upload.is-dragging { background:#fff6cd; border-color:var(--ink); }
 .ae-upload:focus-within,.ae-upload:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
 .ae-file-input { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
@@ -57,7 +57,7 @@ svg { display:block; }
 .ae-choose:hover,.ae-edit-another:hover,.ae-export-secondary:hover { background:var(--yellow); }
 .ae-choose:active,.ae-edit-another:active,.ae-export-secondary:active { background:#d5aa00; transform:translateY(2px); }
 .ae-under-upload { padding:10px 20px 16px; display:flex; gap:16px; align-items:flex-start; justify-content:space-between; }
-.ae-sample { background:none; color:var(--ink); min-height:32px; padding:4px 0; font-weight:700; text-decoration:underline; text-underline-offset:4px; white-space:nowrap; }
+.ae-sample { background:none; color:var(--ink); min-height:44px; padding:8px 0; font-weight:700; text-decoration:underline; text-underline-offset:4px; white-space:nowrap; }
 .ae-sample:hover { color:#685300; }
 .ae-privacy-line { font-size:13px; line-height:1.35; color:var(--muted); text-align:right; max-width:35ch; }
 .ae-empty-guide { display:flex; justify-content:space-between; gap:8px; margin:0 20px 20px; padding:14px 16px; border-radius:8px; background:var(--yellow); font-size:14px; font-weight:700; }
@@ -126,6 +126,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 .ae-download { min-height:48px; display:flex; justify-content:center; align-items:center; padding:12px 16px; background:var(--yellow); border:2px solid var(--ink); border-radius:8px; text-decoration:none; font-weight:700; }
 .ae-download:hover { background:#ffdb45; }
 .ae-download-note { display:block; margin-top:8px; font-size:13px; font-weight:400; }
+.ae-download + .ae-download { margin-top:14px; }
+.ae-download.is-secondary { background:var(--white); }
+.ae-download.is-secondary:hover { background:var(--yellow); }
 .ae-edit-another { width:100%; }
 .ae-credit { padding:0 20px 18px; color:var(--muted); font-size:12px; line-height:1.4; }
 @keyframes result-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
@@ -212,7 +215,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
   .ae-upload-copy span { font-size:13px; }
   .ae-choose { width:100%; }
   .ae-under-upload { padding:6px 12px 12px; flex-direction:column; gap:2px; }
-  .ae-sample { min-height:36px; }
+  .ae-sample { min-height:44px; }
   .ae-privacy-line { text-align:left; max-width:none; }
   .ae-empty-guide { margin:0 12px 12px; padding:10px; font-size:12px; flex-wrap:wrap; }
   .ae-feedback { margin:0 12px 12px; }
