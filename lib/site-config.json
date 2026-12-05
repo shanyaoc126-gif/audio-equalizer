@@ -127,12 +127,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/audio-equalizer-alternatives/",
+      "contentKey": "audio-equalizer-alternatives",
+      "role": "compare",
+      "title": "Audio Equalizer Alternatives: Compare Your Options",
+      "description": "Compare audio equalizer alternatives: desktop apps, extensions, hardware and online tools, with real before/after EQ output from our free browser tool.",
+      "index": true,
+      "navLabel": "Alternatives",
+      "lastModified": "2026-12-05",
+      "canonical": "/audio-equalizer-alternatives/"
     }
   ],
   "nav": [
     {
       "label": "Equalizer",
       "href": "/"
+    },
+    {
+      "label": "Alternatives",
+      "href": "/audio-equalizer-alternatives/"
     }
   ],
   "navGroups": [],
@@ -926,6 +941,10 @@
         {
           "label": "Equalizer",
           "href": "/"
+        },
+        {
+          "label": "Alternatives",
+          "href": "/audio-equalizer-alternatives/"
         },
         {
           "label": "Contact",

@@ -7,11 +7,13 @@ import type { SiteConfig } from "@/lib/site-config";
 type ChromeConfig = SiteConfig;
 
 function Logo({ config }: { config: ChromeConfig }) {
+  // Wordmark first so the header's opening aligns with the section edge the
+  // rest of the page shares; the waveform mark follows as the brand's period.
   return <a className="site-brand" href="/" aria-label={`${config.brandName} home`}>
+    <span>{config.brandName}</span>
     <span className="site-logo" aria-hidden="true">{config.brandLogo
       ? <img src={config.brandLogo} alt="" width="30" height="30" />
       : <svg viewBox="0 0 48 48"><path d="M5 25h7l5-12 7 24 6-18 5 10h8" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg>}</span>
-    <span>{config.brandName}</span>
   </a>;
 }
 

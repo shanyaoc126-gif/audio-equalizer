@@ -53,6 +53,7 @@ export function HomePage({ config, route }: NativeRouteProps) {
             ))}
           </div>
         </section>
+        <p className="alt-related">Comparing equalizer options first? Read <a href="/audio-equalizer-alternatives/">Audio Equalizer Alternatives</a>.</p>
         <section className="home-return" aria-label={clientStrings.returnLabel}>
           <a className="button button-primary" href="#tool">{clientStrings.returnToTool}</a>
         </section>

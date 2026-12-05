@@ -19,6 +19,7 @@ const english = {
     contactError: "We could not store your message. Check your connection and try again.",
     contactSuccess: "Message stored. We’ll reply to the email address you provided.",
     lastUpdated: "Last updated",
+    skipToContent: "Skip to content",
   },
   contact: {
     skipToForm: "Skip to contact form",
