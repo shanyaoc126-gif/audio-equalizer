@@ -1,0 +1,12 @@
+DM Sans (latin subset woff2, variable font)
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org). The license permits self-hosting, embedding
+and redistribution as part of any web project, provided the font software
+itself is not sold. DM Sans is a variable font: Google Fonts serves one file
+for all requested weights, so the bytes at 400.woff2, 500.woff2 and
+700.woff2 are identical; each @font-face descriptor pins its weight and the
+browser instantiates the axis accordingly. File fetched from Google Fonts
+(fonts.google.com/specimen/DM+Sans) and self-hosted here so the site loads
+no third-party font requests at run time.
