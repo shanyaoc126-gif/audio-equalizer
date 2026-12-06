@@ -1,0 +1,971 @@
+{
+  "title": "Audio Equalizer — Free Online EQ, No Upload, No Sign-up",
+  "description": "Free online audio equalizer that runs entirely in your browser. Shape MP3, WAV, FLAC, OGG or AAC with 10 bands and presets, hear changes live, download the result.",
+  "brandName": "Audio Equalizer",
+  "domain": "audio-equalizer.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Audio Equalizer — Free Online EQ, No Upload, No Sign-up",
+      "description": "Free online audio equalizer in your browser: shape bass, mids and treble with 10 bands, hear changes instantly, then download WAV or MP3. No upload, no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Equalizer",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "75fe4e5ca6498cf63352e70afc1e15db086d0fa6b9a8e0f91ac27736311898bc",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:5f3952d43f45fc102f73ebc8667c0b86a81ee3fcc76faa4a13fd18037283363b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Audio Equalizer",
+      "description": "Audio Equalizer privacy policy: audio is processed on your device and never uploaded; we collect only contact messages, aggregate statistics and local preferences.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9edbea7e37f95be2824f8368a386b2a8be68bcadf9416cf589725f6e1b667373",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:02f3804d5b359fe606611c2db0e2301217b930d636169800ba16301daacee4e3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Audio Equalizer",
+      "description": "Audio Equalizer terms of service: the free browser tool is provided as is; you keep your audio's rights; lawful use only; independent site.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "607efaceddb67c50354f46ae08a476cfb1555f7ff910708f893c3708afc374bf",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9bfc2ede6c31fc8d153b7de8bc9a1710cc5802e542681f1f122945f8e45176a4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact — Audio Equalizer",
+      "description": "Contact Audio Equalizer: report a result that looks wrong, suggest a feature, or send a privacy request. Every message is read; here is what to include.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "268e9e5de42d0e28070d4da8f67eefb0dfb03e8a7b002ac48c668ecd83e8b9c2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9ee51f65cd058ab1a6d7c982450f47ee657c07ff27c4036e30dd37305fe26981",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/audio-equalizer-alternatives/",
+      "contentKey": "audio-equalizer-alternatives",
+      "role": "compare",
+      "title": "Audio Equalizer Alternatives: Compare Your Options",
+      "description": "Compare audio equalizer alternatives: desktop apps, extensions, hardware and online tools, with real before/after EQ output from our free browser tool.",
+      "index": true,
+      "navLabel": "Alternatives",
+      "lastModified": "2026-12-06",
+      "canonical": "/audio-equalizer-alternatives/"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Equalizer",
+      "href": "/"
+    },
+    {
+      "label": "Alternatives",
+      "href": "/audio-equalizer-alternatives/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#f4f6f1",
+    "surface": "#ffffff",
+    "text": "#17211b",
+    "accent": "#145c4c",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A signal-yellow task field holding one complete white tool,",
+    "navigationModel": "A compact header with the original fader-A mark, Equalizer a",
+    "heroComposition": "A short left-aligned headline and one lede above the dominan",
+    "radiusFamily": "20px tool card, 14px upload and media, 8px controls; inner c",
+    "buttonGeometry": "Conventional rectangular controls with 8px corners, 48px min",
+    "surfaceTreatment": "White and cool grey-green fills one tone apart; no resting s",
+    "backgroundTexture": "None; the drawn frequency-response polyline is the only recu",
+    "dataDisplay": "Ten vertical faders with visible frequency, signed dB output",
+    "iconLanguage": "Simple 2.5px rounded line icons for upload, play, pause and",
+    "sectionSequence": [
+      "working-equalizer",
+      "three-operating-steps",
+      "common-listening-fixes",
+      "equalizer-concepts",
+      "frozen-questions"
+    ],
+    "density": "compact",
+    "motion": "responsive",
+    "motionMotifs": [
+      "A pressed control contracts to 98 percent for 120ms.",
+      "A real result enters with a 180ms six-pixel rise and fade.",
+      "Only the actual job value moves the progress fill."
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f4f6f1",
+      "surface": "#ffffff",
+      "text": "#17211b",
+      "accent": "#145c4c",
+      "secondary": "#f2c230",
+      "gradient": {
+        "angle": 165,
+        "from": "#d9e4dd",
+        "to": "#b1c8c0"
+      },
+      "font": "'Source Sans 3', Arial, sans-serif",
+      "headingFont": "'Instrument Sans', Arial, sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "Short left-aligned task copy on a flat signal-yellow field,",
+      "tool": "One white listening-desk card whose joined ten-band response",
+      "media": "Wide or tall documentary photographs with a quiet caption, n",
+      "prose": "A 72-character reading measure with 36px section headings an"
+    },
+    "aestheticDirection": "signal yellow listening desk",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.15
+      },
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 0.5,
+        "ease": "cubic-bezier(0.2,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Hear the change as you make it.",
+      "lede": "Shape a song, podcast or voice recording with ten bands, compare it instantly, then download the result without uploading your audio."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact task statement on the signal-yellow brand field",
+          "source": "tool",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "one bounded white listening desk with upload, ten faders, li",
+          "source": "tool",
+          "emphasis": "lead",
+          "collapse": "stack",
+          "capability": "browser-audio-equalizer"
+        },
+        {
+          "type": "group",
+          "source": "how-it-works",
+          "children": [
+            {
+              "type": "steps",
+              "variant": "three plain numbered listening actions",
+              "source": "how-it-works"
+            },
+            {
+              "type": "media",
+              "variant": "wide documentary figure beneath the operating steps",
+              "source": "how-it-works"
+            },
+            {
+              "type": "cards",
+              "variant": "five concise listening-fix notes without icon tiles",
+              "source": "how-it-works"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "about-equalizer",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "variant": "tall recording-session figure aligned with the frequency exp",
+              "source": "about-equalizer",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "single-column readable answers",
+          "source": "tool"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "compact contact introduction on the signal-yellow field",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-to-write",
+                "span": 5
+              },
+              {
+                "type": "actions",
+                "variant": "working data-shipsite-contact message form with name, email,",
+                "source": "what-to-write",
+                "emphasis": "lead",
+                "span": 7
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "cant-help",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "short legal introduction with a yellow title band",
+            "emphasis": "lead"
+          },
+          {
+            "type": "stack",
+            "variant": "anchored readable legal measure with generous paragraph rhyt",
+            "children": [
+              {
+                "type": "prose",
+                "source": "audio-stays-yours",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "what-we-collect"
+              },
+              {
+                "type": "prose",
+                "source": "retention"
+              },
+              {
+                "type": "prose",
+                "source": "cookies"
+              },
+              {
+                "type": "prose",
+                "source": "your-rights"
+              },
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet underlined route back to the equalizer",
+            "label": "Open the free equalizer"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "short legal introduction with a yellow title band",
+            "emphasis": "lead"
+          },
+          {
+            "type": "stack",
+            "variant": "anchored readable legal measure with section headings as sca",
+            "children": [
+              {
+                "type": "prose",
+                "source": "the-service"
+              },
+              {
+                "type": "prose",
+                "source": "your-audio"
+              },
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              },
+              {
+                "type": "prose",
+                "source": "no-warranty"
+              },
+              {
+                "type": "prose",
+                "source": "liability"
+              },
+              {
+                "type": "prose",
+                "source": "independence"
+              },
+              {
+                "type": "prose",
+                "source": "changes-terms"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet underlined route back to the equalizer",
+            "label": "Open the free equalizer"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "compact task statement on the signal-yellow brand field",
+            "source": "tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one bounded white listening desk with upload, ten faders, li",
+            "source": "tool",
+            "emphasis": "lead",
+            "collapse": "stack",
+            "capability": "browser-audio-equalizer"
+          },
+          {
+            "type": "group",
+            "source": "how-it-works",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "three plain numbered listening actions",
+                "source": "how-it-works"
+              },
+              {
+                "type": "media",
+                "variant": "wide documentary figure beneath the operating steps",
+                "source": "how-it-works"
+              },
+              {
+                "type": "cards",
+                "variant": "five concise listening-fix notes without icon tiles",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "about-equalizer",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "variant": "tall recording-session figure aligned with the frequency exp",
+                "source": "about-equalizer",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "single-column readable answers",
+            "source": "tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "browser-audio-equalizer",
+      "title": "Audio Equalizer",
+      "jtbd": "Load an MP3, WAV, FLAC, OGG or AAC file in the browser, shape it with a 10-band EQ (32 Hz–16 kHz, ±12 dB per band), presets and instant A/B preview, then download the processed audio as WAV or MP3 — nothing is uploaded.",
+      "inputs": [
+        {
+          "id": "audio-file",
+          "kind": "file",
+          "label": "Audio file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "a complete 3–5 minute MP3, WAV, FLAC, OGG or AAC song, podcast or voice recording, typically 4–15 MB"
+          }
+        },
+        {
+          "id": "preset",
+          "kind": "select",
+          "label": "Preset",
+          "required": true,
+          "options": [
+            {
+              "value": "flat",
+              "label": "Flat"
+            },
+            {
+              "value": "bass-boost",
+              "label": "Bass Boost"
+            },
+            {
+              "value": "treble-boost",
+              "label": "Treble Boost"
+            },
+            {
+              "value": "vocal",
+              "label": "Vocal"
+            },
+            {
+              "value": "podcast",
+              "label": "Podcast"
+            },
+            {
+              "value": "warm",
+              "label": "Warm"
+            },
+            {
+              "value": "bright",
+              "label": "Bright"
+            },
+            {
+              "value": "rock",
+              "label": "Rock"
+            },
+            {
+              "value": "electronic",
+              "label": "Electronic"
+            }
+          ]
+        },
+        {
+          "id": "band-32",
+          "kind": "number",
+          "label": "32 Hz gain in dB",
+          "required": true
+        },
+        {
+          "id": "band-64",
+          "kind": "number",
+          "label": "64 Hz gain in dB",
+          "required": true
+        },
+        {
+          "id": "band-125",
+          "kind": "number",
+          "label": "125 Hz gain in dB",
+          "required": true
+        },
+        {
+          "id": "band-250",
+          "kind": "number",
+          "label": "250 Hz gain in dB",
+          "required": true
+        },
+        {
+          "id": "band-500",
+          "kind": "number",
+          "label": "500 Hz gain in dB",
+          "required": true
+        },
+        {
+          "id": "band-1k",
+          "kind": "number",
+          "label": "1 kHz gain in dB",
+          "required": true
+        },
+        {
+          "id": "band-2k",
+          "kind": "number",
+          "label": "2 kHz gain in dB",
+          "required": true
+        },
+        {
+          "id": "band-4k",
+          "kind": "number",
+          "label": "4 kHz gain in dB",
+          "required": true
+        },
+        {
+          "id": "band-8k",
+          "kind": "number",
+          "label": "8 kHz gain in dB",
+          "required": true
+        },
+        {
+          "id": "band-16k",
+          "kind": "number",
+          "label": "16 kHz gain in dB",
+          "required": true
+        },
+        {
+          "id": "output-gain",
+          "kind": "number",
+          "label": "Output gain in dB",
+          "required": true
+        },
+        {
+          "id": "export-format",
+          "kind": "select",
+          "label": "Export format",
+          "required": true,
+          "options": [
+            {
+              "value": "wav",
+              "label": "WAV"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Equalized audio",
+        "description": "A playable processed waveform with the selected preset and band values, Play/Pause and Original/EQ comparison, followed by a downloadable WAV or MP3 rendered locally. Decoding, rendering and encoding"
+      },
+      "acceptance": [
+        {
+          "id": "wav-bass-preview-download",
+          "given": {
+            "preset": "flat",
+            "export-format": "wav"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Bass Boost"
+            },
+            {
+              "kind": "contains",
+              "value": "WAV"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "ready",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "select",
+              "target": "preset",
+              "value": "bass-boost"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Bass Boost"
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "click",
+              "target": "Original"
+            },
+            {
+              "do": "assert-attr",
+              "target": "Original",
+              "attr": "aria-pressed",
+              "equals": "true"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "download",
+              "target": "Download WAV",
+              "minBytes": 10000,
+              "type": "wav",
+              "minSeconds": 1
+            }
+          ],
+          "files": {
+            "audio-file": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "mp3-podcast-download",
+          "given": {
+            "preset": "podcast",
+            "export-format": "mp3"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Podcast"
+            },
+            {
+              "kind": "contains",
+              "value": "MP3"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "ready",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "download",
+              "target": "Download MP3",
+              "minBytes": 1000,
+              "type": "mp3",
+              "minSeconds": 1
+            }
+          ],
+          "files": {
+            "audio-file": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "unsupported-file-error",
+          "given": {
+            "preset": "flat",
+            "export-format": "wav"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Unsupported audio format"
+            },
+            {
+              "kind": "contains",
+              "value": "Choose another file"
+            }
+          ],
+          "files": {
+            "audio-file": {
+              "name": "notes.txt",
+              "mimeType": "text/plain",
+              "base64": "bm90IGF1ZGlv"
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Web Audio decodes, previews and renders on the visitor's device; WAV and MP3 encoding also runs locally. No audio bytes, file names or processed files are sent to the site or a third party."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Load an MP3, WAV, FLAC, OGG or AAC file in the browser, shape it with a 10-band EQ (32 Hz–16 kHz, ±12 dB per band), presets and instant A/B preview, then download the processed audio as WAV or MP3 — nothing is uploaded."
+    ],
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "6ec4b7aa6b12f03d295e4637a5a15f2c0a6ff276cb10e5caeac28c0ecbf2a5c2",
+  "assetPlan": [
+    {
+      "path": "/images/hands-on-mixer.png",
+      "subject": "Hands adjusting faders on a mixing console during a real listening session",
+      "purpose": "",
+      "alt": "A person's hands moving faders on an audio mixing console",
+      "source": "https://images.pexels.com/photos/8132717/pexels-photo-8132717.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/hand-using-sound-mixing-console-8132717/",
+      "license": "pexels-license",
+      "attribution": "Anna Pou via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A wide, low editorial band after the three steps, cropped at console level with natural colour and a small quiet caption; it never enters the tool's first scree",
+      "caption": "Small fader moves are easier to judge while the whole track is playing."
+    },
+    {
+      "path": "/images/podcast-recording.png",
+      "subject": "A podcaster recording speech into a microphone in a small room",
+      "purpose": "",
+      "alt": "A podcaster speaking into a microphone at a small recording desk",
+      "source": "https://images.pexels.com/photos/31213674/pexels-photo-31213674.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-professional-microphone-in-studio-setting-31213674/",
+      "license": "pexels-license",
+      "attribution": "AEN Studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A compact documentary figure paired with the listening-fix notes, softly cropped at the desk and kept in natural colour rather than styled as a product mock-up.",
+      "caption": "Speech often becomes clearer by trimming boom before adding volume."
+    },
+    {
+      "path": "/images/vocal-recording.png",
+      "subject": "A singer recording a vocal into a studio microphone",
+      "purpose": "",
+      "alt": "A singer performing into a studio microphone",
+      "source": "https://images.pexels.com/photos/8412351/pexels-photo-8412351.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-woman-wearing-a-leather-jacket-and-headphones-singing-8412351/",
+      "license": "pexels-license",
+      "attribution": "ANTONI SHKRABA production via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "about-equalizer",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A tall figure aligned to the concept prose, cropped close enough to show the performance rather than a still life of equipment.",
+      "caption": "Voices occupy the middle bands, while brightness and air live higher up."
+    },
+    {
+      "path": "/images/phone-voice-memo.png",
+      "subject": "A person recording a voice memo on a phone outdoors",
+      "purpose": "",
+      "alt": "A person holding a phone to record a voice memo outdoors",
+      "source": "https://images.pexels.com/photos/7108130/pexels-photo-7108130.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-in-blue-suit-jacket-holding-smartphone-7108130/",
+      "license": "pexels-license",
+      "attribution": "Tiger Lily via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "One small documentary frame within the lower operating gallery, cropped to the hands and phone with a quiet caption and never enlarged into a hero.",
+      "caption": "A voice memo recorded on a phone can be shaped in the same browser."
+    }
+  ],
+  "recipeCss": ":root{--background:#F4F6F1;--surface:#FFFFFF;--text:#17211B;--accent:#145C4C;--secondary:#F2C230;--muted:#526158;--control:#D8E2DA;--space-related:8px;--space-group:24px;--space-section:88px;--radius-control:8px;--radius-card:20px;--container:1200px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--background);color:var(--text);font-family:'Source Sans 3',Arial,sans-serif;font-size:17px;line-height:1.6}h1,h2,h3,.lead{font-family:'Instrument Sans',Arial,sans-serif;text-wrap:balance}h1{font-size:clamp(38px,4.4vw,60px);line-height:1.02;letter-spacing:-.035em;margin:0 0 16px}h2{font-size:36px;line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}h3{font-size:24px;line-height:1.2;margin:0 0 8px}p,li,figcaption{text-wrap:pretty}p{margin:0 0 16px}.container{width:min(var(--container),100%);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}.prose{max-width:72ch}.brand-field{background:var(--secondary)}.tool-card{background:var(--surface);border-radius:var(--radius-card);padding:clamp(16px,3vw,32px)}button,.button,select,input,textarea{font:inherit}button,.button{min-height:48px;border-radius:var(--radius-control);padding:10px 20px;border:2px solid transparent;cursor:pointer;font-weight:650;transition:background-color 160ms ease,color 160ms ease,transform 120ms ease}button:hover,.button:hover{filter:brightness(.94)}button:active,.button:active{transform:scale(.98)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--text);outline-offset:3px}.primary{background:var(--accent);color:#FFFFFF}.primary:hover{background:#0E493D;color:#FFFFFF}.primary[aria-disabled=true],button:disabled{background:#AABBB1;color:#35443B;cursor:not-allowed;filter:none}.secondary{background:#E4ECE6;color:var(--text);border-color:#7A8E81}.quiet-link{color:var(--accent);text-decoration:underline;text-underline-offset:4px;min-height:24px;display:inline-flex;align-items:center}input,select,textarea{background:#FFFFFF;color:var(--text);border:2px solid #7A8E81;border-radius:var(--radius-control);min-height:48px;padding:10px 12px;max-width:100%}input:hover,select:hover,textarea:hover{border-color:var(--accent)}input:disabled,select:disabled,textarea:disabled{background:#E6ECE7;color:#526158;cursor:not-allowed}.dropzone{border:3px dashed #527364;border-radius:14px;background:#F7FAF6;padding:24px;text-align:center}.dropzone.drag-over{border-color:var(--accent);background:#DCE9DF}input[type=range]{appearance:none;-webkit-appearance:none;border:0;background:transparent;padding:0;min-height:44px;width:100%}input[type=range]::-webkit-slider-runnable-track{height:8px;background:#C7D4CA;border-radius:8px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--accent);border:3px solid #FFFFFF}input[type=range]::-moz-range-track{height:8px;background:#C7D4CA;border-radius:8px}input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid #FFFFFF}input[type=range]:hover::-webkit-slider-thumb{background:#0E493D}input[type=range]:disabled{opacity:.55}.band-value,output{font-variant-numeric:tabular-nums;font-weight:650}.response-line{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.progress-track{height:12px;background:#DCE4DE;border-radius:8px;overflow:hidden}.progress-fill{height:100%;background:var(--accent);transition:width 180ms ease}.result-arrival{animation:result-in 180ms ease-out both}@keyframes result-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}img{display:block;max-width:100%;height:auto}figure{margin:0}figcaption{font-size:14px;color:var(--muted);margin-top:8px}@media(max-width:700px){:root{--space-section:64px}h2{font-size:30px}h3{font-size:22px}.tool-card{border-radius:14px}.bands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dropzone{padding:18px}button,.button{min-height:48px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.result-arrival{animation:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "browser-audio-equalizer"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "/fonts/source-sans-3.css",
+    "/fonts/instrument-sans.css"
+  ],
+  "ogImage": "/images/hands-on-mixer.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Equalizer",
+          "href": "/"
+        },
+        {
+          "label": "Alternatives",
+          "href": "/audio-equalizer-alternatives/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Audio Equalizer is an independent tool and is not affiliated with or endorsed by any brands mentioned. Audio is processed on your device and never uploaded.",
+  "attribution": false
+}

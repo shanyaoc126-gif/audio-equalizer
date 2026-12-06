@@ -1,0 +1,63 @@
+{
+  "title": "Privacy Policy — Audio Equalizer",
+  "description": "Audio Equalizer privacy policy: audio is processed on your device and never uploaded; we collect only contact messages, aggregate statistics and local preferences.",
+  "h1": "Privacy policy",
+  "heroText": "This policy explains what Audio Equalizer collects, what it never touches, and the choices you have. It applies to every page of this site, from the [equalizer](/) to these legal pages, and was last updated on 29 November 2026.",
+  "ctas": [
+    {
+      "label": "Open the free equalizer",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "audio-stays-yours",
+      "title": "Your audio never reaches us",
+      "body": "The equalizer runs entirely in your browser. When you load, shape or download a file, the audio is processed on your device: no audio byte is transmitted to us, and we hold no copies of what you make."
+    },
+    {
+      "id": "what-we-collect",
+      "title": "What the site collects",
+      "body": "Very little, and none of it is your audio.",
+      "items": [
+        {
+          "title": "Contact messages",
+          "body": "If you write to us, we receive your email address and your message, used only to answer you."
+        },
+        {
+          "title": "Aggregate statistics",
+          "body": "First-party, privacy-respecting counts of visits and feature use. No cross-site tracking, no advertising profiles, no third-party analytics."
+        },
+        {
+          "title": "Hosting logs",
+          "body": "Our hosting provider keeps standard short-lived technical logs, such as IP addresses, needed to serve and protect the site."
+        },
+        {
+          "title": "On-device preferences",
+          "body": "Settings such as your last used options are stored in your browser's local storage and never sent to us."
+        }
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "How long we keep things",
+      "body": "Contact messages are deleted once your matter is resolved, and in any case within 12 months. Aggregate statistics are kept in non-personal form only, and hosting logs rotate on the provider's short cycle."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies and local storage",
+      "body": "This site sets no non-essential cookies, so there is no consent banner to dismiss. Anything stored in your browser's local storage is yours to clear at any time through your browser settings."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "You can ask to access, correct or delete the personal data tied to your messages, wherever you live; if you are in the EEA or California, specific laws back those rights. Write through the [contact page](/contact/) and we will act on it."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the policy changes, the new version appears on this page with a fresh date, and material changes are signposted here before they take effect. Together with the [terms of service](/terms/), this policy governs your use of the site."
+    }
+  ]
+}

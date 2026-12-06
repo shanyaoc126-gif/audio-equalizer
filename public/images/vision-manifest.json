@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-29T13:18:22.020Z",
+  "assets": {
+    "/images/hands-on-mixer.png": {
+      "path": "/images/hands-on-mixer.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#37474a",
+        "#2b211d",
+        "#373a38",
+        "#26373a",
+        "#b8a8a5"
+      ],
+      "contentDescription": "Close-up of hands adjusting faders and knobs on an audio mixing console with red and white controls.",
+      "subjectTags": [
+        "mixing console",
+        "audio",
+        "hands",
+        "faders",
+        "studio"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T13:18:22.020Z",
+      "sourceEtag": "fa102765be8229acaecbc69cba7635fc"
+    },
+    "/images/phone-voice-memo.png": {
+      "path": "/images/phone-voice-memo.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#b4b8b3",
+        "#b2b3ac",
+        "#c7cccb",
+        "#a79485",
+        "#b9c4be"
+      ],
+      "contentDescription": "A man in a navy suit stands at an indoor office railing holding a smartphone near his mouth as if speaking into it.",
+      "subjectTags": [
+        "smartphone",
+        "voice memo",
+        "business",
+        "office",
+        "man"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T13:18:22.020Z",
+      "sourceEtag": "6b4349b82d376abba591a78f2653e36e"
+    },
+    "/images/podcast-recording.png": {
+      "path": "/images/podcast-recording.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#fcfaf9",
+        "#c9b8a5",
+        "#b7ab97",
+        "#b7a58b",
+        "#e3d3c5"
+      ],
+      "contentDescription": "Black studio microphone on an adjustable boom arm in a softly lit indoor space, with blurred foreground equipment.",
+      "subjectTags": [
+        "microphone",
+        "boom arm",
+        "podcast",
+        "recording",
+        "studio"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T13:18:22.020Z",
+      "sourceEtag": "8a93a7853ec5fb1cf58ff554d660a4ea"
+    },
+    "/images/vocal-recording.png": {
+      "path": "/images/vocal-recording.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#f4e6e5",
+        "#574846",
+        "#3d3536",
+        "#ebdcdb",
+        "#665453"
+      ],
+      "contentDescription": "A woman wearing headphones and a black jacket sings into a studio microphone with a pop filter against a plain backdrop.",
+      "subjectTags": [
+        "singer",
+        "microphone",
+        "headphones",
+        "vocals",
+        "recording"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T13:18:22.020Z",
+      "sourceEtag": "be06bee5e33b3adc8d0c0ec292b83251"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-29T13:18:22.020Z"
+  }
+}

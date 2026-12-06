@@ -1,0 +1,9 @@
+Barlow Condensed, weight 900 (latin subset woff2)
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org). The license permits self-hosting, embedding
+and redistribution as part of any web project, provided the font software
+itself is not sold. File fetched from Google Fonts
+(fonts.google.com/specimen/Barlow+Condensed) and self-hosted here so the
+site loads no third-party font requests at run time.
