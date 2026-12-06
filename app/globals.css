@@ -35,7 +35,7 @@ svg { display:block; }
 .site-open-tool:hover { background:#34342b; }
 
 .ae-hero { background:var(--yellow); padding:48px 0 32px; min-height:700px; }
-.ae-hero-grid { display:grid; grid-template-columns:minmax(360px,.78fr) minmax(0,1.22fr); gap:56px; align-items:center; }
+.ae-hero-grid { display:grid; grid-template-columns:minmax(320px,.7fr) minmax(0,1.5fr); gap:40px; align-items:center; }
 .ae-intro { position:relative; padding-bottom:84px; }
 .ae-intro h1 { font-family:"Barlow Condensed","Arial Narrow",sans-serif; font-size:clamp(80px,9.4vw,128px); font-weight:900; line-height:.84; letter-spacing:-.035em; max-width:8ch; }
 .ae-lede { margin-top:24px; font-size:20px; line-height:1.5; max-width:31ch; font-weight:500; }
@@ -270,3 +270,39 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 
 .home-content>.page-updated{max-width:1200px;margin:0 auto 32px;padding-inline:clamp(16px,4vw,32px)}
 .legal-copy{max-width:72ch;margin-inline:auto}
+.legal-hero{max-width:880px;padding:64px 0 12px}
+.legal-kicker{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--muted);margin:0}
+.legal-hero h1{font-size:clamp(30px,3.4vw,44px);line-height:1.12;margin:10px 0 16px;text-wrap:balance}
+.legal-description{font-size:17px;line-height:1.55;max-width:72ch;text-wrap:pretty}
+.legal-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 0;padding:0}
+.legal-facts div{background:var(--white);border-radius:10px;padding:14px 16px}
+.legal-facts dt{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.legal-facts dd{margin:4px 0 0;font-weight:700}
+.legal-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;padding:48px 0 80px}
+.legal-layout aside p{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin:0 0 12px}
+.legal-layout aside nav{display:grid;gap:8px}
+.legal-layout aside nav a{font-size:14px;text-underline-offset:3px}
+.legal-layout .text-link{margin-top:20px;display:inline-block}
+.legal-sections{display:grid}
+.legal-sections section{padding:64px 0;border-top:2px solid var(--ink)}
+.legal-sections section:first-child{border-top:0;padding-top:0}
+.legal-sections h2{font-size:22px;margin:0 0 10px;text-wrap:balance}
+.legal-sections p{margin:0;max-width:72ch}
+.terms-hero{max-width:820px;padding:64px 0 12px}
+.terms-hero h1{font-size:clamp(30px,3.4vw,44px);line-height:1.12;margin:0 0 16px;text-wrap:balance}
+.terms-hero p{margin:0;max-width:72ch;text-wrap:pretty}
+.terms-hero span{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
+.terms-sheet{max-width:820px;padding:8px 0 64px}
+.terms-sheet section{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding:64px 0;border-top:2px solid var(--ink)}
+.terms-sheet section:first-child{padding-top:24px}
+.terms-index{font-weight:800;font-size:15px;background:var(--yellow);border:2px solid var(--ink);border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+.terms-sheet h2{font-size:20px;margin:0 0 8px;text-wrap:balance}
+.terms-sheet section p{margin:0;max-width:72ch}
+.terms-tool-link{margin-top:24px;background:var(--white);border:3px solid var(--ink);border-radius:12px;padding:24px;display:block}
+.terms-tool-link h2{margin:0 0 8px}
+.terms-tool-link p{margin:0 0 12px}
+.contact-table{width:100%;border-collapse:collapse;margin-top:8px;background:var(--white)}
+.contact-table th,.contact-table td{border:2px solid var(--ink);padding:12px 14px;text-align:left;vertical-align:top;font-size:15px;line-height:1.55}
+.contact-table thead th{background:var(--yellow);font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:800}
+.contact-table tbody th[scope=row]{font-weight:800;font-size:15px;width:200px}
+@media(max-width:700px){.legal-layout{grid-template-columns:1fr;gap:24px}.legal-facts{grid-template-columns:1fr}.terms-sheet section{grid-template-columns:1fr;gap:10px;padding:40px 0}.contact-table th,.contact-table td{padding:10px;font-size:14px}}

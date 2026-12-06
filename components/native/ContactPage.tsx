@@ -28,11 +28,14 @@ export function ContactPage({ config, route }: NativeRouteProps) {
               <InlineCopy text={section.body} />
             </div>
             {section.items ? (
-              <div className="contact-reasons">
-                {section.items.map((item) => (
-                  <article key={item.title}><h3>{item.title}</h3><InlineCopy text={item.body ?? ""} /></article>
-                ))}
-              </div>
+              <table className="contact-table">
+                <thead><tr><th scope="col">Reason</th><th scope="col">Good to include</th></tr></thead>
+                <tbody>
+                  {section.items.map((item) => (
+                    <tr key={item.title}><th scope="row">{item.title}</th><td><InlineCopy text={item.body ?? ""} /></td></tr>
+                  ))}
+                </tbody>
+              </table>
             ) : null}
           </section>
         ))}

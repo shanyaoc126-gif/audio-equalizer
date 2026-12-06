@@ -28,14 +28,31 @@ export function HomePage({ config, route }: NativeRouteProps) {
               <InlineCopy text={section.body} />
             </div>
             {section.id === "how-it-works" ? (
-              <ol className="home-steps">
-                {section.items?.map((item) => <li key={item.title}><h3>{item.title}</h3><InlineCopy text={item.body ?? ""} /></li>)}
-              </ol>
-            ) : (
-              <div className="home-about-grid">
-                {section.items?.map((item) => <article key={item.title}><h3>{item.title}</h3><InlineCopy text={item.body ?? ""} /></article>)}
-              </div>
-            )}
+              <>
+                <ol className="home-steps">
+                  {section.steps?.map((item) => <li key={item.title}><h3>{item.title}</h3><InlineCopy text={item.body ?? ""} /></li>)}
+                </ol>
+                <div className="home-steps-flex">
+                  <div className="home-about-grid home-fixes">
+                    {section.items?.map((item) => <article key={item.title}><h3>{item.title}</h3><InlineCopy text={item.body ?? ""} /></article>)}
+                  </div>
+                  <figure className="home-figure">
+                    <img src="/images/vocal-recording.png" alt="Recording vocals into a microphone" width={867} height={1300} loading="lazy" />
+                    <figcaption>Vocal takes and voice memos are the most common files here — the same ten bands work on a song, a podcast or a memo.</figcaption>
+                  </figure>
+                </div>
+              </>
+            ) : section.id === "about-equalizer" ? (
+              <>
+                <div className="home-about-grid">
+                  {section.items?.map((item) => <article key={item.title}><h3>{item.title}</h3><InlineCopy text={item.body ?? ""} /></article>)}
+                </div>
+                <figure className="home-figure home-figure-wide">
+                  <img src="/images/hands-on-mixer.png" alt="Hands adjusting the sliders of a hardware mixing console" width={1880} height={1253} loading="lazy" />
+                  <figcaption>The classic hardware graphic EQ: fixed bands on sliders — the same layout this tool puts on your screen.</figcaption>
+                </figure>
+              </>
+            ) : null}
           </section>
         ))}
         <p className="page-updated">{uiStringsFor(config.language).common.lastUpdated} <time dateTime="2026-11-29" itemProp="dateModified">29 November 2026</time></p>
@@ -44,13 +61,19 @@ export function HomePage({ config, route }: NativeRouteProps) {
             <h2 id="home-faq-title">{clientStrings.faqTitle}</h2>
             <p>{clientStrings.faqIntro}</p>
           </div>
-          <div className="home-faq-list">
-            {content.faq.map((item) => (
-              <article key={item.question}>
-                <h3>{item.question}</h3>
-                <InlineCopy text={item.answer} />
-              </article>
-            ))}
+          <div className="home-faq-body">
+            <div className="home-faq-list">
+              {content.faq.map((item) => (
+                <article key={item.question}>
+                  <h3>{item.question}</h3>
+                  <InlineCopy text={item.answer} />
+                </article>
+              ))}
+            </div>
+            <figure className="home-figure">
+              <img src="/images/podcast-recording.png" alt="Two hosts recording a podcast with microphones" width={1880} height={1253} loading="lazy" />
+              <figcaption>Podcast episodes are a common job for a quick EQ pass: quiet voice, louder music bed.</figcaption>
+            </figure>
           </div>
         </section>
         <p className="alt-related">Comparing equalizer options first? Read <a href="/audio-equalizer-alternatives/">Audio Equalizer Alternatives</a>.</p>

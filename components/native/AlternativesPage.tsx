@@ -65,6 +65,47 @@ export function AlternativesPage({ config, route }: NativeRouteProps) {
                   <a href={SAMPLE_CREDIT_HREF} target="_blank" rel="noreferrer">{strings.licence}</a>
                 </p>
               </div>
+            ) : section.id === "comparison" ? (
+              <div>
+                <table className="alt-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Option</th>
+                      <th scope="col">The facts for a one-file job</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.items?.map((item) => (
+                      <tr key={item.title}>
+                        <th scope="row">{item.title}</th>
+                        <td><InlineCopy text={item.body ?? ""} /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <figure className="alt-figure">
+                  <img src="/images/phone-voice-memo.png" alt="Recording a voice memo on a phone, the kind of file the browser equalizer processes on mobile" loading="lazy" />
+                  <figcaption>On a phone the same three steps run in the browser: load, adjust, download — the render uses the phone's own CPU, no desktop app required.</figcaption>
+                </figure>
+              </div>
+            ) : section.id === "how-it-works" ? (
+              <ol className="alt-steps">
+                {section.items?.map((item) => (
+                  <li key={item.title}>
+                    <h3>{item.title}</h3>
+                    <InlineCopy text={item.body ?? ""} />
+                  </li>
+                ))}
+              </ol>
+            ) : section.id === "where-rivals-win" ? (
+              <div className="alt-rows">
+                {section.items?.map((item) => (
+                  <article className="alt-row" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <InlineCopy text={item.body ?? ""} />
+                  </article>
+                ))}
+              </div>
             ) : (
               <div className="alt-grid">
                 {section.items?.map((item) => (

@@ -33,7 +33,7 @@
     {
       "id": "hear-it",
       "title": "Hear it before you trust it",
-      "body": "The clips below are actual output from this tool, not a description of what it might do. Listen to the same source before and after the EQ moves.",
+      "body": "The clips below are actual output from this tool, not a description of what it might do — few audio equalizer alternatives show you their output before you commit to them. Listen to the same source before and after the EQ moves.",
       "items": [
         {
           "title": "Bass boost, +6 dB",
@@ -52,7 +52,7 @@
     {
       "id": "where-rivals-win",
       "title": "Where the alternatives genuinely win",
-      "body": "Honest scoring: each alternative is better than a browser tool at something. The question is whether that something is your job.",
+      "body": "Honest scoring: each alternative is better than a browser tool at something. The question is whether that something is your job. That is the fair way to judge audio equalizer alternatives: every camp wins a different job.",
       "items": [
         {
           "title": "Desktop software",
@@ -75,27 +75,27 @@
     {
       "id": "comparison",
       "title": "The deciding facts, side by side",
-      "body": "Everything that actually separates the options for a one-file job, in one look.",
+      "body": "Everything that actually separates the options for a one-file job, in one look. A phone can't install desktop software or an extension at all, so of the audio equalizer alternatives this browser tool is the camp that covers mobile too: it runs in any mobile browser, renders on the phone's own CPU — no WebGPU or fast GPU needed — and a 4-minute song typically finishes in well under a minute.",
       "items": [
         {
           "title": "This browser tool",
-          "body": "Install: none · Account: none · Upload: none · Formats: MP3, WAV, FLAC, OGG, AAC · Works in mobile browsers: yes · Live preview: yes · Price to do one file: free"
+          "body": "Install: none · Account: none · Upload: none · Formats: MP3, WAV, FLAC, OGG, AAC · Works in mobile browsers: yes — the whole tool, sliders to download · Live preview: yes · Price to do one file: free"
         },
         {
           "title": "Desktop software",
-          "body": "Install: required · Account: varies by app · Upload: none · Formats: broadly, but per-app · Works in mobile browsers: no (desktop only) · Live preview: yes · Price to do one file: free options exist; capable apps often paid"
+          "body": "Install: required · Account: varies by app · Upload: none · Formats: broadly, but per-app · Mobile: desktop apps can't install on a phone — phone users take the browser tool instead · Live preview: yes · Price to do one file: free options exist; capable apps often paid"
         },
         {
           "title": "Browser extensions",
-          "body": "Install: required · Account: usually none · Upload: none · Formats: n/a — affects playback, not files · Works in mobile browsers: mostly no · Live preview: yes · Price to do one file: free options exist"
+          "body": "Install: required · Account: usually none · Upload: none · Formats: n/a — affects playback, not files · Mobile: mostly no — mobile browsers don't load extensions · Live preview: yes · Price to do one file: free options exist"
         },
         {
           "title": "Hardware units",
-          "body": "Install: n/a · Account: none · Upload: none · Formats: whatever you pipe through it · Works in mobile browsers: no · Live preview: yes, by ear at the knobs · Price to do one file: the unit's purchase price"
+          "body": "Install: n/a · Account: none · Upload: none · Formats: whatever you pipe through it · Mobile: n/a — a physical unit wired into one listening setup · Live preview: yes, by ear at the knobs · Price to do one file: the unit's purchase price"
         },
         {
           "title": "Upload-based online tools",
-          "body": "Install: none · Account: varies by site · Upload: required · Formats: varies by site · Works in mobile browsers: varies by site · Live preview: varies by site · Price to do one file: often free, sometimes gated"
+          "body": "Install: none · Account: varies by site · Upload: required · Formats: varies by site · Mobile: varies by site · Live preview: varies by site · Price to do one file: often free, sometimes gated"
         }
       ]
     },
@@ -121,7 +121,7 @@
     {
       "id": "finish-the-task",
       "title": "Finish the task now",
-      "body": "If a single file is the job, skip the installs and the comparisons. The equalizer is one tab away, and your file never leaves your device."
+      "body": "If a single file is the job, skip the installs and skip weighing audio equalizer alternatives against each other. The equalizer is one tab away, and your file never leaves your device."
     }
   ],
   "faq": [

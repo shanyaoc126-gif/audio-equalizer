@@ -55,7 +55,7 @@ const english = {
     dropTitle: "Drop your song here",
     chooseFile: "Choose audio file",
     chooseAnother: "Choose another file",
-    fileHint: "MP3, WAV, OGG, FLAC, M4A or WEBM · Your file never leaves your device.",
+    fileHint: "MP3, WAV, OGG, FLAC, M4A or WEBM · never uploaded.",
     sample: "Try a sample song",
     sampleLoading: "Loading the sample song…",
     sampleName: "Airport Lounge (sample)",
