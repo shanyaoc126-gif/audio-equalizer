@@ -110,8 +110,8 @@ input[type="range"]:active::-webkit-slider-thumb { background:var(--ink); }
 .ae-play:active { background:#c29a00; transform:translateY(2px); }
 .ae-timeline { display:grid; grid-template-columns:36px 1fr 36px; align-items:center; gap:8px; font-size:12px; font-variant-numeric:tabular-nums; }
 .ae-timeline input { width:100%; min-width:0; }
-.ae-export-row { display:grid; grid-template-columns:1fr auto; gap:10px; padding:0 20px 20px; }
-.ae-export-primary { min-height:48px; padding:12px 18px; border:2px solid var(--ink); border-radius:8px; background:var(--ink); color:var(--white); font-weight:700; }
+.ae-export-row { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:0 20px 20px; }
+.ae-export-primary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:12px 18px; border:2px solid var(--ink); border-radius:8px; background:var(--ink); color:var(--white); font-weight:700; }
 .ae-export-primary:hover { background:#34342b; }
 .ae-export-primary:active { background:#000; transform:translateY(2px); }
 .ae-export-primary[aria-disabled="true"] { opacity:.58; cursor:not-allowed; }

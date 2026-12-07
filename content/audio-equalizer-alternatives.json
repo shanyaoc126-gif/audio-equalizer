@@ -83,11 +83,11 @@
         },
         {
           "title": "Desktop software",
-          "body": "Install: required · Account: varies by app · Upload: none · Formats: broadly, but per-app · Mobile: desktop apps can't install on a phone — phone users take the browser tool instead · Live preview: yes · Price to do one file: free options exist; capable apps often paid"
+          "body": "A useful trial check is whether the app exports the sample rate your destination needs. Also check whether its free version only saves projects, or exports finished audio without a watermark or time limit."
         },
         {
           "title": "Browser extensions",
-          "body": "Install: required · Account: usually none · Upload: none · Formats: n/a — affects playback, not files · Mobile: mostly no — mobile browsers don't load extensions · Live preview: yes · Price to do one file: free options exist"
+          "body": "Before installing, review the extension's requested site-access permissions and whether it runs in private windows. Its setting belongs to that browser profile, so it does not follow you to another browser or device."
         },
         {
           "title": "Hardware units",
