@@ -16,7 +16,6 @@ import {
   encodeMp3,
   encodeWav,
   renderOffline,
-  warmMp3Encoder,
 } from "@/lib/audio-equalizer-engine";
 
 type EqualizerStrings = AudioEqualizerUiStrings;
@@ -192,10 +191,6 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
   useEffect(() => { sourceModeRef.current = sourceMode; }, [sourceMode]);
   useEffect(() => { gainsRef.current = gains; }, [gains]);
   useEffect(() => { outputGainRef.current = outputGain; }, [outputGain]);
-  // The MP3 encoder chunk is small but its module eval is not; warm it on mount
-  // so the first export encodes immediately.
-  useEffect(() => { warmMp3Encoder(); }, []);
-
   const clearResult = useCallback(() => {
     setResult(null);
     setDownloads((current) => {
@@ -345,7 +340,6 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
       setAudio({ buffer, name: file.name, size: file.size });
       setPosition(0);
       offsetRef.current = 0;
-      warmMp3Encoder();
       setPhase("ready");
       setProgress(1);
       setNotice(strings.fileReady);
@@ -380,7 +374,6 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
       const buffer = await context.decodeAudioData(bytes.slice(0));
       if (operation !== operationRef.current) return;
       setAudio({ buffer, name: strings.sampleName, size: total, sourceName: "Airport Lounge — Kevin MacLeod" });
-      warmMp3Encoder();
       setPhase("ready");
       setProgress(1);
       setNotice(strings.fileReady);

@@ -1,3 +1,7 @@
+// Static import, not a dynamic one: the encoder lands in the main bundle and
+// an export never waits on a runtime chunk fetch to start encoding.
+import { Mp3Encoder } from "@breezystack/lamejs";
+
 export const BAND_FREQUENCIES = [32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000] as const;
 
 export type EqualizerGains = number[];
@@ -295,33 +299,12 @@ export async function renderOffline(
   );
 }
 
-// One loader for the MP3 encoder chunk, shared by the mount-time warm call and
-// encodeMp3 itself, so the chunk is fetched and evaluated once — a second
-// import expression would compile to its own chunk and re-fetch at click time.
-type LameModule = typeof import("@breezystack/lamejs");
-let lamePromise: Promise<LameModule> | null = null;
-
-function loadLame(): Promise<LameModule> {
-  if (!lamePromise) {
-    lamePromise = import("@breezystack/lamejs").catch((error: unknown) => {
-      lamePromise = null;
-      throw error;
-    });
-  }
-  return lamePromise;
-}
-
-export function warmMp3Encoder(): void {
-  void loadLame().catch(() => undefined);
-}
-
 /** Encode real MPEG Layer III audio in chunks, yielding so progress and cancel stay responsive. */
 export async function encodeMp3(
   buffer: AudioBuffer,
   kbps = 128,
   onProgress: (progress: number) => void = () => undefined,
 ): Promise<Blob> {
-  const { Mp3Encoder } = await loadLame();
   const channels = Math.min(2, buffer.numberOfChannels);
   const encoder = new Mp3Encoder(channels, buffer.sampleRate, kbps);
   const left = buffer.getChannelData(0);
@@ -349,7 +332,19 @@ export async function encodeMp3(
     if (block % chunksPerYield === 0 || block === totalBlocks - 1) {
       onProgress((block + 1) / (totalBlocks + 1));
       if (totalBlocks > chunksPerYield) {
-        await new Promise<void>((resolve) => window.setTimeout(resolve, 0));
+        // Yield through a MessageChannel, not setTimeout: chained DOM timers
+        // are throttled (up to a minute, intensive throttling) when the tab is
+        // hidden or occluded, which would stall the encode indefinitely. A
+        // MessageChannel task is a regular task on the message queue and never
+        // throttled, so progress and cancel stay responsive in any tab state.
+        await new Promise<void>((resolve) => {
+          const channel = new MessageChannel();
+          channel.port1.onmessage = () => {
+            channel.port1.close();
+            resolve();
+          };
+          channel.port2.postMessage(null);
+        });
       }
     }
   }
