@@ -75,7 +75,7 @@
     {
       "id": "comparison",
       "title": "The deciding facts, side by side",
-      "body": "Everything that actually separates the options for a one-file job, in one look. A phone can't install desktop software or an extension at all, so of the audio equalizer alternatives this browser tool is the camp that covers mobile too: it runs in any mobile browser, renders on the phone's own CPU — no WebGPU or fast GPU needed — and a 4-minute song typically finishes in well under a minute.",
+      "body": "Everything that actually separates the options for a one-file job, in one look. This browser tool is the only one of the audio equalizer alternatives that covers mobile too: it runs in the phone's browser with no install, and a one-file job finishes in well under a minute even on a mid-range phone.",
       "items": [
         {
           "title": "This browser tool",
