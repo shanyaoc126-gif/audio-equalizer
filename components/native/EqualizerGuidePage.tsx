@@ -1,0 +1,93 @@
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { InlineCopy } from "./InlineCopy";
+import type { NativeRouteProps } from "./registry";
+
+/** The approved equalizer guide in the site's existing editorial page family. */
+export function EqualizerGuidePage({ route, content, config }: NativeRouteProps) {
+  const primaryCta = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
+
+  return (
+    <main id="main-content" className="ae-editorial guide-page">
+      <a className="skip-link" href="#guide-content">Skip to guide</a>
+      <SiteHeader config={config} currentPath={route.path} />
+
+      <header className="alt-hero">
+        <div className="ae-container">
+          <h1>{content.h1}</h1>
+          <p className="alt-lede">{content.heroText}</p>
+          {primaryCta ? (
+            <a className="alt-cta" href={primaryCta.href}>
+              {primaryCta.label} <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
+        </div>
+      </header>
+
+      <article id="guide-content">
+        {content.sections.map((section) => (
+          <section
+            className="alt-section ae-container"
+            id={section.id}
+            key={section.id}
+            aria-labelledby={`${section.id}-title`}
+          >
+            <div className="alt-section-heading">
+              <h2 id={`${section.id}-title`}>{section.title}</h2>
+              <p><InlineCopy text={section.body} /></p>
+            </div>
+
+            {section.steps?.length ? (
+              <ol className="guide-steps">
+                {section.steps.map((item) => (
+                  <li key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p><InlineCopy text={item.body} /></p>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+
+            {section.items?.length ? (
+              <div className="alt-grid">
+                {section.items.map((item) => (
+                  <article key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p><InlineCopy text={item.body} /></p>
+                  </article>
+                ))}
+              </div>
+            ) : null}
+          </section>
+        ))}
+
+        {content.faq?.length ? (
+          <section className="alt-section alt-faq ae-container" aria-labelledby="guide-faq-title">
+            <div className="alt-section-heading">
+              <h2 id="guide-faq-title">Frequently asked questions</h2>
+            </div>
+            <div className="alt-faq-grid">
+              {content.faq.map((item) => (
+                <article key={item.question}>
+                  <h3>{item.question}</h3>
+                  <p><InlineCopy text={item.answer} /></p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <p className="alt-related">
+          Continue with <a href={primaryCta?.href ?? "/"}>{primaryCta?.label ?? "Open the equalizer"}</a>
+          {" "}or compare <a href="/audio-equalizer-alternatives/">Audio Equalizer Alternatives</a>.
+        </p>
+        {route.lastModified ? (
+          <p className="page-updated ae-container">
+            Last updated <time dateTime={route.lastModified}>{route.lastModified}</time>
+          </p>
+        ) : null}
+      </article>
+
+      <SiteFooter config={config} />
+    </main>
+  );
+}
