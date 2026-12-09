@@ -42,3 +42,6 @@
 .alt-figure img{width:100%;height:auto;display:block;border-radius:10px;border:2px solid var(--ink)}
 .alt-figure figcaption{font-size:13px;color:var(--muted);line-height:1.5}
 @media(max-width:700px){.alt-row{grid-template-columns:1fr;gap:6px}.alt-table th,.alt-table td{padding:10px;font-size:13px}}
+.guide-steps{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:26px;max-width:76ch}
+.guide-steps h3{font-size:19px;margin:0 0 6px}
+.guide-steps p{margin:0}

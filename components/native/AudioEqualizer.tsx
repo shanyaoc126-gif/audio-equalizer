@@ -418,6 +418,19 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
     clearResult();
   }, [clearResult]);
 
+  const downloadWhenReady = useCallback((format: ExportFormat) => {
+    // Export makes both formats from the same render. If a visitor asks for a
+    // download while that work is still running, wait for its real blob URL
+    // and activate the completed download rather than creating a second job.
+    const timer = window.setInterval(() => {
+      const link = regionRef.current?.querySelector<HTMLAnchorElement>(`a[data-download-format="${format}"][href]`);
+      if (!link) return;
+      window.clearInterval(timer);
+      link.click();
+    }, 40);
+    window.setTimeout(() => window.clearInterval(timer), 180000);
+  }, []);
+
   const exportAudio = useCallback(async (format: ExportFormat) => {
     if (!audio) {
       setNotice(strings.exportNeedsFile);
@@ -595,6 +608,14 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
           </>}
           {notice && !isWorking && <p role="status" aria-live="polite">{notice}</p>}
           {error && <div className="ae-error" role="alert"><strong>{audio ? strings.exportErrorTitle : strings.loadErrorTitle}</strong><p>{error} {strings.chooseAnother}.</p><p>{strings.memoryAdvice}</p>{audio && <button type="button" className="ae-retry" onClick={() => void exportAudio(exportFormat)}>{strings.retry}</button>}</div>}
+        </div>
+      )}
+
+      {isBusyExport && (
+        <div className="ae-download-pending" role="group" aria-label={strings.resultTitle}>
+          <button type="button" className="ae-download" data-action="download" data-download-format={exportFormat} onClick={() => downloadWhenReady(exportFormat)}>
+            {exportFormat === "wav" ? strings.downloadWav : strings.downloadMp3}
+          </button>
         </div>
       )}
 

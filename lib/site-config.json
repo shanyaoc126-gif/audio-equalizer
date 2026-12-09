@@ -138,6 +138,17 @@
       "navLabel": "Alternatives",
       "lastModified": "2026-12-06",
       "canonical": "/audio-equalizer-alternatives/"
+    },
+    {
+      "path": "/how-to-use-an-equalizer/",
+      "contentKey": "how-to-use-an-equalizer",
+      "role": "guide",
+      "title": "How to Use an Equalizer: A Beginner's Guide",
+      "description": "Learn how to use an equalizer: what each frequency band does, a step-by-step EQ workflow, common mistakes, and hands-on practice with the free online tool.",
+      "index": true,
+      "navLabel": "How to Use an Equalizer",
+      "lastModified": "2026-12-08",
+      "canonical": "/how-to-use-an-equalizer/"
     }
   ],
   "nav": [
@@ -148,6 +159,10 @@
     {
       "label": "Alternatives",
       "href": "/audio-equalizer-alternatives/"
+    },
+    {
+      "label": "How to Use an Equalizer",
+      "href": "/how-to-use-an-equalizer/"
     }
   ],
   "navGroups": [],
@@ -945,6 +960,10 @@
         {
           "label": "Alternatives",
           "href": "/audio-equalizer-alternatives/"
+        },
+        {
+          "label": "How to Use an Equalizer",
+          "href": "/how-to-use-an-equalizer/"
         },
         {
           "label": "Contact",

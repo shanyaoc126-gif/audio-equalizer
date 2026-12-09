@@ -2,6 +2,7 @@ import content from "../../content/audio-equalizer-alternatives.json";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { InlineCopy } from "./InlineCopy";
 import { uiStringsFor } from "../../lib/ui-strings";
+import Link from "next/link";
 import type { NativeRouteProps } from "./registry";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -122,6 +123,9 @@ export function AlternativesPage({ config, route }: NativeRouteProps) {
           <p className="page-updated">{common.lastUpdated} <time dateTime={route.lastModified} itemProp="dateModified">{updated}</time></p>
         ) : null}
         <section className="alt-section alt-faq" aria-labelledby="alt-faq-title">
+          <p className="alt-related">
+            New to EQ? Learn the controls and a practical workflow in <Link href="/how-to-use-an-equalizer/">How to Use an Equalizer</Link>.
+          </p>
           <div className="alt-section-heading">
             <h2 id="alt-faq-title">{strings.faqTitle}</h2>
             <p>{strings.faqIntro}</p>
