@@ -11,7 +11,7 @@ function requestPath(request) {
 }
 
 function visitorKey(request) {
-  const qaKey = request.headers.get("x-shipsite-qa-key");
+  const qaKey = request.headers.get("x-shipsite-qa-visit");
   return (qaKey || request.headers.get("cf-connecting-ip") || "local").slice(0, 160);
 }
 
