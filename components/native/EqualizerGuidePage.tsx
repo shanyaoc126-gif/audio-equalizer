@@ -15,11 +15,17 @@ export function EqualizerGuidePage({ route, content, config }: NativeRouteProps)
         <div className="ae-container">
           <h1>{content.h1}</h1>
           <p className="alt-lede">{renderCopy(content.heroText)}</p>
-          {primaryCta ? (
-            <a className="alt-cta" href={primaryCta.href}>
-              {primaryCta.label} <span aria-hidden="true">↗</span>
-            </a>
-          ) : null}
+          {content.ctas.map((cta, index) =>
+            cta.primary ? (
+              <a key={cta.href + index} className="alt-cta" href={cta.href}>
+                {cta.label} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <a key={cta.href + index} className="alt-cta-secondary" href={cta.href}>
+                {cta.label}
+              </a>
+            ),
+          )}
         </div>
       </header>
 

@@ -1,0 +1,99 @@
+{
+  "title": "What Is an Equalizer? Plain-English Guide (Bands & Types)",
+  "description": "A plain guide to what an equalizer does: frequency bands, EQ types explained, who needs one, and how to try it free in your browser — no upload, no sign-up.",
+  "h1": "What Is an Equalizer?",
+  "heroText": "An equalizer (EQ) adjusts the loudness of specific frequency bands in an audio track — turning the bass up, the treble down, or any slice of the sound in between. Each band's change is measured in decibels of gain: raise a band and that part of the sound gets louder, lower it and it quiets. That is the whole idea. Everything else — the sliders, the presets, the jargon — is just different ways of controlling those bands. This page explains them in plain terms, then points you to a free browser tool where you can hear it on your own audio in seconds.",
+  "ctas": [
+    {
+      "label": "Open the equalizer and try it",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the hands-on guide",
+      "href": "/how-to-use-an-equalizer/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "frequency-bands",
+      "title": "Frequency bands in everyday terms",
+      "body": "Sound is made of frequencies, from low rumbles to high sparkles, and an equalizer splits that range into bands you can control separately. Most EQs use three everyday names for them, and once you know what lives in each, you can hear a problem and know instantly which band to reach for.",
+      "items": [
+        {
+          "title": "Lows — the bass",
+          "body": "The low bands carry the weight: kick drums, bass guitar, the rumble under a voice. Boosting them makes audio feel warm and full; cutting them makes it feel light and clean. Too much boost and everything turns muddy, like listening through a wall."
+        },
+        {
+          "title": "Mids — vocals and instruments",
+          "body": "The middle bands carry most of what you actually understand in a track: voices, guitars, pianos, the body of almost every instrument. Boosting them pushes vocals and melodies forward; cutting them makes those things recede. Overdone, the mids sound harsh or 'honky'."
+        },
+        {
+          "title": "Highs — the treble",
+          "body": "The high bands carry the sparkle: cymbals, the crisp 's' sounds in speech, the sense of air in a recording. Boosting them brightens dull, muffled audio; cutting them smooths sharp, brittle sound. Too much and listening becomes tiring."
+        },
+        {
+          "title": "Boosting vs cutting",
+          "body": "Every band works the same way: up means louder, down means quieter, and zero means untouched. Because boosting one band changes its level relative to everything else, a cut on a neighbor can sound almost identical to a boost — which is why gentle moves in either direction usually beat big ones."
+        }
+      ]
+    },
+    {
+      "id": "types-of-eq",
+      "title": "The main kinds of equalizer",
+      "body": "All equalizers control the same bands — what differs is how much control you get and how the controls are laid out. You will run into three flavors, plus a shortcut that skips the theory entirely.",
+      "items": [
+        {
+          "title": "Graphic EQ — fixed sliders",
+          "body": "A graphic EQ gives you a row of sliders, each fixed to one frequency band. What you see is what you get: the slider positions draw the shape of the sound. It is the easiest kind to understand and the one most browser tools, including ours, are built on."
+        },
+        {
+          "title": "Parametric EQ — full control",
+          "body": "A parametric EQ goes deeper: for each band you can also choose which exact frequency it centers on and how wide or narrow its reach is. It is the studio engineer's tool — more precise, but with more decisions to make before you hear a difference."
+        },
+        {
+          "title": "Presets — the quick way in",
+          "body": "Presets are ready-made EQ shapes for common jobs: more bass, warmer voice, brighter track. You do not need to know which bands to touch — load the one closest to your goal, listen, and adjust from there. If the theory on this page feels like a lot, a preset is a perfectly legitimate place to start."
+        }
+      ]
+    },
+    {
+      "id": "who-needs-one",
+      "title": "Who an equalizer is for",
+      "body": "Anyone who listens to or publishes audio and wishes one part of it sounded different. In practice that means three groups, and the fix is the same for all of them: identify the band that sounds wrong and move it.",
+      "items": [
+        {
+          "title": "Music listeners",
+          "body": "If songs sound thin, muddy or dull on your headphones or speakers, an EQ reshapes them to taste — more bass for a playlist, cleaner highs for acoustic recordings — without touching anything but the frequency balance."
+        },
+        {
+          "title": "Podcasters",
+          "body": "Voice recordings often need the same help: a bit of low-end warmth, a slight lift in the mids so the voice sits forward, or a cut in the highs to tame harsh 's' sounds. An EQ fixes all three without re-recording."
+        },
+        {
+          "title": "Video makers",
+          "body": "Background music that drowns the narration, a voiceover that sounds boomy, a soundtrack that lacks punch — all of these are frequency-balance problems, and all of them are one or two band moves away from sounding right."
+        }
+      ]
+    },
+    {
+      "id": "try-it-now",
+      "title": "Hear it on your own audio now",
+      "body": "Definitions only stick once you have moved a slider and heard what changed. The equalizer on the homepage runs entirely in your browser: drag in an MP3, WAV, FLAC, OGG or AAC file, and every slider move plays back in real time — no upload, no sign-up, nothing leaves your device. Load a track you know well, try one band at a time, and the concepts on this page will stop being theory."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is an equalizer the same thing as a bass boost?",
+      "answer": "Bass boost is one specific move: raising the low bands and nothing else. An equalizer is the control panel that move lives on — it can shape the lows, the mids, the highs, or any combination, in either direction. Bass boost is a preset-like shortcut; an EQ is the full set of choices."
+    },
+    {
+      "question": "Does an equalizer actually improve sound quality?",
+      "answer": "It improves the fit between the audio and your ears, your equipment and your purpose. EQ cannot add detail that was never recorded or repair a badly damaged file, but it can make a thin track fuller, a muddy voice clearer and a dull recording brighter — which is exactly what most people mean by better sound quality."
+    },
+    {
+      "question": "My music player already has an EQ. Why use a dedicated tool?",
+      "answer": "A built-in player EQ changes what you hear while listening on that one device; it never changes the file itself. A dedicated tool works on the audio directly, so the adjusted version can be downloaded and used anywhere — in a podcast edit, a video, a ringtone — and sounds the same on every player. If you only want to tweak playback for yourself, the built-in one is fine; if you need a finished file, you want the tool."
+    }
+  ]
+}

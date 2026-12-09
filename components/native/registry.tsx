@@ -25,6 +25,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/audio-equalizer-alternatives/": AlternativesPage,
   "/how-to-use-an-equalizer/": EqualizerGuidePage,
+  "/what-is-an-equalizer/": EqualizerGuidePage,
   "/contact/": ContactPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,

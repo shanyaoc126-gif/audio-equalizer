@@ -124,7 +124,7 @@ export function AlternativesPage({ config, route }: NativeRouteProps) {
         ) : null}
         <section className="alt-section alt-faq" aria-labelledby="alt-faq-title">
           <p className="alt-related">
-            New to EQ? Learn the controls and a practical workflow in <Link href="/how-to-use-an-equalizer/">How to Use an Equalizer</Link>.
+            New to EQ? Start with <Link href="/what-is-an-equalizer/">What Is an Equalizer?</Link>, then learn the controls and a practical workflow in <Link href="/how-to-use-an-equalizer/">How to Use an Equalizer</Link>.
           </p>
           <div className="alt-section-heading">
             <h2 id="alt-faq-title">{strings.faqTitle}</h2>

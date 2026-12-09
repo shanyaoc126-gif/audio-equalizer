@@ -149,6 +149,17 @@
       "navLabel": "How to Use an Equalizer",
       "lastModified": "2026-12-08",
       "canonical": "/how-to-use-an-equalizer/"
+    },
+    {
+      "path": "/what-is-an-equalizer/",
+      "contentKey": "what-is-an-equalizer",
+      "role": "guide",
+      "title": "What Is an Equalizer? Plain-English Guide (Bands & Types)",
+      "description": "A plain guide to what an equalizer does: frequency bands, EQ types explained, who needs one, and how to try it free in your browser — no upload, no sign-up.",
+      "index": true,
+      "navLabel": "What Is an Equalizer",
+      "lastModified": "2026-12-09",
+      "canonical": "/what-is-an-equalizer/"
     }
   ],
   "nav": [
@@ -163,6 +174,10 @@
     {
       "label": "How to Use an Equalizer",
       "href": "/how-to-use-an-equalizer/"
+    },
+    {
+      "label": "What Is an Equalizer",
+      "href": "/what-is-an-equalizer/"
     }
   ],
   "navGroups": [],
@@ -964,6 +979,10 @@
         {
           "label": "How to Use an Equalizer",
           "href": "/how-to-use-an-equalizer/"
+        },
+        {
+          "label": "What Is an Equalizer",
+          "href": "/what-is-an-equalizer/"
         },
         {
           "label": "Contact",

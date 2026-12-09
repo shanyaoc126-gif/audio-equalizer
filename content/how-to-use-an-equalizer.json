@@ -14,7 +14,7 @@
     {
       "id": "what-eq-controls-do",
       "title": "What the controls actually do",
-      "body": "Every equalizer works on the same idea: sound is made of frequencies, from low rumbles to high hisses, and each slider on the EQ controls one band of that range. Nudge a band up and that part of the sound gets louder; pull it down and it quiets.",
+      "body": "Every equalizer works on the same idea: sound is made of frequencies, from low rumbles to high hisses, and each slider on the EQ controls one band of that range. Nudge a band up and that part of the sound gets louder; pull it down and it quiets. If even that idea is new, start with the [What Is an Equalizer?](/what-is-an-equalizer/) plain-English guide, then come back to the steps.",
       "items": [
         {
           "title": "Frequency bands",

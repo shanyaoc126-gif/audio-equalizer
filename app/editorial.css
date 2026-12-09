@@ -5,6 +5,7 @@
 .alt-lede{margin-top:20px;font-size:19px;line-height:1.5;max-width:66ch;font-weight:500}
 .alt-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:28px;padding:12px 22px;border:2px solid var(--ink);border-radius:9px;background:var(--ink);color:var(--white);text-decoration:none;font-weight:700}
 .alt-cta:hover{background:#34342b}
+.alt-cta-secondary{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;margin-left:20px;font-weight:700;text-underline-offset:4px}
 .alt-section{width:min(1080px,calc(100% - 48px));margin:0 auto;padding:64px 0}
 .alt-section-heading h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:900;font-size:clamp(36px,4.5vw,54px);line-height:.98;letter-spacing:-.02em;margin:0 0 14px}
 .alt-section-heading p{max-width:66ch}
