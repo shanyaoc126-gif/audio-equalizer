@@ -29,9 +29,6 @@ export function HomePage({ config, route }: NativeRouteProps) {
             </div>
             {section.id === "how-it-works" ? (
               <>
-                <ol className="home-steps">
-                  {section.steps?.map((item) => <li key={item.title}><h3>{item.title}</h3><InlineCopy text={item.body ?? ""} /></li>)}
-                </ol>
                 <div className="home-steps-flex">
                   <div className="home-about-grid home-fixes">
                     {section.items?.map((item) => <article key={item.title}><h3>{item.title}</h3><InlineCopy text={item.body ?? ""} /></article>)}
@@ -47,10 +44,6 @@ export function HomePage({ config, route }: NativeRouteProps) {
                 <div className="home-about-grid">
                   {section.items?.map((item) => <article key={item.title}><h3>{item.title}</h3><InlineCopy text={item.body ?? ""} /></article>)}
                 </div>
-                <figure className="home-figure home-figure-wide">
-                  <img src="/images/hands-on-mixer.png" alt="Hands adjusting the sliders of a hardware mixing console" width={1880} height={1253} loading="lazy" />
-                  <figcaption>The classic hardware graphic EQ: fixed bands on sliders — the same layout this tool puts on your screen.</figcaption>
-                </figure>
               </>
             ) : null}
           </section>
