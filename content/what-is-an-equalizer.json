@@ -22,19 +22,23 @@
       "items": [
         {
           "title": "Lows — the bass",
-          "body": "The low bands carry the weight: kick drums, bass guitar, the rumble under a voice. Boosting them makes audio feel warm and full; cutting them makes it feel light and clean. Too much boost and everything turns muddy, like listening through a wall."
+          "body": "The low bands — everything below roughly 250 Hz — carry the weight: kick drums, bass guitar, the rumble under a voice. Boosting them makes audio feel warm and full; cutting them makes it feel light and clean. Too much boost and everything turns muddy, like listening through a wall."
         },
         {
           "title": "Mids — vocals and instruments",
-          "body": "The middle bands carry most of what you actually understand in a track: voices, guitars, pianos, the body of almost every instrument. Boosting them pushes vocals and melodies forward; cutting them makes those things recede. Overdone, the mids sound harsh or 'honky'."
+          "body": "The middle bands, roughly 250 Hz to 4 kHz, carry most of what you actually understand in a track: voices, guitars, pianos, the body of almost every instrument. Boosting them pushes vocals and melodies forward; cutting them makes those things recede. Overdone, the mids sound harsh or 'honky'."
         },
         {
           "title": "Highs — the treble",
-          "body": "The high bands carry the sparkle: cymbals, the crisp 's' sounds in speech, the sense of air in a recording. Boosting them brightens dull, muffled audio; cutting them smooths sharp, brittle sound. Too much and listening becomes tiring."
+          "body": "The high bands, above roughly 4 kHz, carry the sparkle: cymbals, the crisp 's' sounds in speech, the sense of air in a recording. Boosting them brightens dull, muffled audio; cutting them smooths sharp, brittle sound. Too much and listening becomes tiring."
         },
         {
           "title": "Boosting vs cutting",
-          "body": "Every band works the same way: up means louder, down means quieter, and zero means untouched. Because boosting one band changes its level relative to everything else, a cut on a neighbor can sound almost identical to a boost — which is why gentle moves in either direction usually beat big ones."
+          "body": "Every band works the same way: up means louder, down means quieter, and zero means untouched. Because boosting one band changes its level relative to everything else, a cut on a neighbor can sound almost identical to a boost — which is why gentle moves in either direction usually beat big ones. Gain is measured in decibels: a 3 dB boost is clearly audible, a 12 dB swing transforms a sound."
+        },
+        {
+          "title": "Frequency response",
+          "body": "The shape of all your band settings together is the frequency response. Flat means no change; every slider you move bends that curve toward the sound you want."
         }
       ]
     },
