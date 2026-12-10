@@ -1,4 +1,76 @@
 {
+  "/images/api-10band-eq-console.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "variants": [
+      {
+        "src": "/images/derived/api-10band-eq-console.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/api-10band-eq-console.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/api-10band-eq-console.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/api-10band-eq-console.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/api-10band-eq-console.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/api-10band-eq-console.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/graphic-equalizer.jpg": {
+    "width": 1632,
+    "height": 1224,
+    "variants": [
+      {
+        "src": "/images/derived/graphic-equalizer.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/graphic-equalizer.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/graphic-equalizer.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/graphic-equalizer.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/graphic-equalizer.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/graphic-equalizer.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/hands-on-mixer.png": {
     "width": 1880,
     "height": 1253,
@@ -103,6 +175,32 @@
       {
         "src": "/images/derived/podcast-recording.w1440.webp",
         "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/ssl-studio-console.jpg": {
+    "width": 1351,
+    "height": 900,
+    "variants": [
+      {
+        "src": "/images/derived/ssl-studio-console.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/ssl-studio-console.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/ssl-studio-console.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/ssl-studio-console.w960.webp",
+        "width": 960,
         "format": "webp"
       }
     ]
