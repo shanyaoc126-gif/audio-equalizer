@@ -3,8 +3,28 @@ import { InlineCopy } from "./InlineCopy";
 import type { NativeRouteProps } from "./registry";
 
 /** The approved equalizer guide in the site's existing editorial page family. */
+const GUIDE_FIGURES: Record<string, { src: string; alt: string; caption: string; width: number; height: number }> = {
+  "/how-to-use-an-equalizer/": {
+    src: "/images/api-10band-eq-console.jpg",
+    alt: "Studio console with an API 560 ten-band graphic equalizer, the hardware counterpart of this tool's ten sliders",
+    caption:
+      "A ten-band graphic EQ in a studio console — the same band-by-band shaping this guide's steps build, on hardware. Photo: piqsels.com via Wikimedia Commons, CC0.",
+    width: 1920,
+    height: 1280,
+  },
+  "/what-is-an-equalizer/": {
+    src: "/images/graphic-equalizer.jpg",
+    alt: "Hardware graphic equalizer with one vertical slider per frequency band",
+    caption:
+      "A graphic equalizer: one slider per frequency band — up boosts the band, down cuts it. Photo: Rodrigocd via Wikimedia Commons, public domain.",
+    width: 1632,
+    height: 1224,
+  },
+};
+
 export function EqualizerGuidePage({ route, content, config }: NativeRouteProps) {
   const primaryCta = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
+  const guideFigure = GUIDE_FIGURES[route.path];
 
   return (
     <main id="main-content" className="ae-editorial guide-page">
@@ -30,6 +50,18 @@ export function EqualizerGuidePage({ route, content, config }: NativeRouteProps)
       </header>
 
       <article id="guide-content">
+        {guideFigure ? (
+          <figure className="alt-figure guide-figure">
+            <img
+              src={guideFigure.src}
+              alt={guideFigure.alt}
+              width={guideFigure.width}
+              height={guideFigure.height}
+              loading="lazy"
+            />
+            <figcaption>{guideFigure.caption}</figcaption>
+          </figure>
+        ) : null}
         {content.sections.map((section) => (
           <section
             className="alt-section ae-container"
