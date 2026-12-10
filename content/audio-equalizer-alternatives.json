@@ -2,7 +2,7 @@
   "title": "Audio Equalizer Alternatives: Compare Your Options",
   "description": "Compare audio equalizer alternatives: desktop apps, extensions, hardware and online tools, with real before/after EQ output from our free browser tool.",
   "h1": "Audio Equalizer Alternatives",
-  "heroText": "Every equalizer falls into one of four camps: desktop software you install, browser extensions you add, hardware units you buy, and online tools you visit. Desktop software suits people who want system-wide EQ across every app, extensions suit people who live inside one browser, hardware suits producers with fixed listening setups. But if your job is to reshape the frequencies of one audio file right now and walk away with it, none of those camps beats opening a browser tab and being done in a minute.",
+  "heroText": "Every equalizer falls into one of four camps: desktop software you install, browser extensions you add, hardware units you buy, and online tools you visit. Desktop software suits people who want system-wide EQ across every app, extensions suit people who live inside one browser, hardware suits producers with fixed listening setups. But each camp also has a track record of letting people down — updates that break the app, exports that fail after you paid, free tiers that quietly cap your file. If your job is to reshape the frequencies of one audio file right now and walk away with it, this page shows you exactly what users say goes wrong elsewhere, and why a browser tool sidesteps all of it.",
   "ctas": [
     {
       "label": "Open the equalizer",
@@ -11,6 +11,25 @@
     }
   ],
   "sections": [
+    {
+      "id": "known-issues",
+      "title": "What users actually report about the popular options",
+      "body": "These are recurring complaints from public user reports, not our claims — and they are the exact reasons a no-install browser tool exists. If you have been burned by one of these, the equalizer here is the contrast case: nothing installs, nothing updates underneath you, nothing uploads.",
+      "items": [
+        {
+          "title": "FxSound desktop app",
+          "body": "Users report the app crashes on startup after updates (unhandled exception 0xC0000005), leaving people stuck on old versions they cannot update past. An update also forced one shared volume across all output devices — switching from speakers to headphones blasted users' ears, and some rolled back calling it a hearing hazard."
+        },
+        {
+          "title": "Kapwing Equalize Audio (online)",
+          "body": "Users report exports come out broken or glitched even after paying — the core job fails at the last step. The free tier silently caps export length (down to about a minute), so the cap only appears at export, and users report refund requests refused."
+        },
+        {
+          "title": "Why these keep happening",
+          "body": "Installed apps ship updates that can break working setups; upload-based sites gate the final export step behind paid tiers. A browser tool that runs on your device has no update to roll back, no upload to fail, and no export gate: adjust, listen live, download."
+        }
+      ]
+    },
     {
       "id": "how-it-works",
       "title": "Equalize one file in three steps",
