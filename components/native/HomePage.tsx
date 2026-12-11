@@ -2,6 +2,7 @@ import content from "../../content/home.json";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { AudioEqualizer } from "./AudioEqualizer";
 import { InlineCopy } from "./InlineCopy";
+import { ToolVisitTracker } from "../../lib/first-party-analytics";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -17,7 +18,7 @@ export function HomePage({ config, route }: NativeRouteProps) {
             <h1 id="home-title">{content.h1}</h1>
             <p className="ae-lede"><InlineCopy text={content.heroText} /></p>
           </div>
-          <div className="home-tool"><AudioEqualizer strings={clientStrings} /></div>
+          <div className="home-tool"><ToolVisitTracker /><AudioEqualizer strings={clientStrings} /></div>
         </div>
       </section>
       <div className="home-content">
