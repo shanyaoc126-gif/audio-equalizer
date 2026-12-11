@@ -21,7 +21,7 @@
     {
       "id": "tool",
       "title": "The tool",
-      "body": "Everything you need sits on one screen: ten sliders, a row of presets and an instant A/B preview. A file that refuses to load is worth a note through the [contact page](/contact/); say what format it was.",
+      "body": "The visitor uses a ten-band real-time equalizer right in the browser: hear every change instantly, preview before you export to WAV or MP3, with no upload, no account and no watermark — the whole task happens on this page.",
       "items": [
         {
           "title": "Ten bands, 32 Hz to 16 kHz",
@@ -116,28 +116,12 @@
   ],
   "faq": [
     {
-      "question": "Does Audio Equalizer change my original file?",
-      "answer": "No. The tool works on a copy loaded in your browser, and your original stays exactly where it was, untouched. The result is a separate download, so you can always go back to the source and try a different curve."
+      "answer": "No. Nothing on the page shortens a file: every sample that goes in comes out. A whole song or episode exports in full, whether you save WAV or MP3.",
+      "question": "Will my file be cut short?"
     },
     {
-      "question": "Can I use it on my phone?",
-      "answer": "Yes. It runs in any recent mobile browser. Short clips and songs behave well on almost any phone; very long recordings take more memory and time to decode, so an older phone may struggle with hour-long files."
-    },
-    {
-      "question": "Is there a limit on file size or length?",
-      "answer": "There is no fixed limit set by the site, because the work happens on your device. The practical ceiling is your device's memory: a typical song is no trouble at all, while a multi-hour recording may be slow to open on a phone."
-    },
-    {
-      "question": "Which browsers does it work in?",
-      "answer": "Any recent Chrome, Edge, Firefox or Safari, on desktop or mobile. The tool runs on the audio engine those browsers have built in since 2015, as [Mozilla's developer documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) records, so anything kept reasonably up to date will run it."
-    },
-    {
-      "question": "Does it master or enhance my track automatically?",
-      "answer": "No. It is a manual graphic equalizer: every band is set by you, and nothing analyzes or improves the file on its own. That keeps you in control, and the sound you download is exactly the curve you dialed in."
-    },
-    {
-      "question": "Do I keep the rights to the processed audio?",
-      "answer": "Yes. Your source audio stays yours, and the file you download is yours to use, publish or sell. The [terms of service](/terms/) put it plainly: processing a file here transfers no rights to the site."
+      "answer": "WAV keeps full quality and produces larger files; MP3 keeps the sound close while making the file far smaller and easier to share. Preview first, and pick MP3 when size matters more than bit-perfect output.",
+      "question": "How do I choose the export format and sound quality?"
     }
   ],
   "schema": {
