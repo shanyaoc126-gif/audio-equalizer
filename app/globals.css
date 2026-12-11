@@ -278,7 +278,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 .legal-facts div{background:var(--white);border-radius:10px;padding:14px 16px}
 .legal-facts dt{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:800}
 .legal-facts dd{margin:4px 0 0;font-weight:700}
-.legal-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;padding:48px 0 80px}
+.legal-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;align-items:start;padding:48px 0 80px}
 .legal-layout aside p{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin:0 0 12px}
 .legal-layout aside nav{display:grid;gap:8px}
 .legal-layout aside nav a{font-size:14px;text-underline-offset:3px}
