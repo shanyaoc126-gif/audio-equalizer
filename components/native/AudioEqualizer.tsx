@@ -34,11 +34,14 @@ function safeFileStem(name: string) {
   return name.replace(/\.[^.]+$/, "").replace(/[^a-z0-9_-]+/gi, "-").replace(/^-+|-+$/g, "") || "audio";
 }
 
-function makeError(error: unknown, strings: EqualizerStrings) {
+type Failure = { message: string; reason: string };
+
+function makeFailure(error: unknown, strings: EqualizerStrings): Failure {
   const message = error instanceof Error ? error.message.toLowerCase() : "";
-  if (message.includes("memory") || message.includes("allocation") || message.includes("too large")) return strings.memoryError;
-  if (message.includes("decode") || message.includes("encoding") || message.includes("supported")) return strings.decodeError;
-  return strings.genericError;
+  if (message.includes("memory") || message.includes("allocation")) return { message: strings.memoryError, reason: "out_of_memory" };
+  if (message.includes("too large")) return { message: strings.memoryError, reason: "too_large" };
+  if (message.includes("decode") || message.includes("encoding") || message.includes("supported")) return { message: strings.decodeError, reason: "decode_failed" };
+  return { message: strings.genericError, reason: "unknown" };
 }
 
 function validateFile(file: File, strings: EqualizerStrings) {
@@ -163,6 +166,8 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
   const [progress, setProgress] = useState(0);
   const [progressStage, setProgressStage] = useState("");
   const [error, setError] = useState("");
+  const [failReason, setFailReason] = useState("");
+  const [cancelled, setCancelled] = useState(false);
   const [notice, setNotice] = useState("");
   const [dragging, setDragging] = useState(false);
   const [sourceMode, setSourceMode] = useState<SourceMode>("equalized");
@@ -273,7 +278,9 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
       setPlaying(true);
       positionFrameRef.current = requestAnimationFrame(updatePosition);
     } catch (reason) {
-      setError(makeError(reason, strings));
+      const failure = makeFailure(reason, strings);
+      setError(failure.message);
+      setFailReason(failure.reason);
       setPhase("error");
     }
   }, [audio, stopPlayback, strings, updatePosition]);
@@ -304,6 +311,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
     const validation = validateFile(file, strings);
     if (validation) {
       setError(validation);
+      setFailReason("unsupported_format");
       setPhase("error");
       return;
     }
@@ -311,7 +319,9 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
     stopPlayback(true);
     clearResult();
     setError("");
+    setFailReason("");
     setNotice("");
+    setCancelled(false);
     setPhase("decoding");
     setProgress(0.02);
     setProgressStage(strings.stageRead);
@@ -345,7 +355,9 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
       setNotice(strings.fileReady);
       } catch (reason) {
       if (operation !== operationRef.current) return;
-      setError(makeError(reason, strings));
+      const failure = makeFailure(reason, strings);
+      setError(failure.message);
+      setFailReason(failure.reason);
       setPhase("error");
     }
   }, [clearResult, stopPlayback, strings]);
@@ -358,6 +370,8 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
     setProgress(0.02);
     setProgressStage(strings.stageRead);
     setError("");
+    setFailReason("");
+    setCancelled(false);
     setHasInteracted(true);
     try {
       const response = await fetch("/audio/airport-lounge.m4a");
@@ -379,7 +393,9 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
       setNotice(strings.fileReady);
     } catch (reason) {
       if (operation !== operationRef.current) return;
-      setError(makeError(reason, strings));
+      const failure = makeFailure(reason, strings);
+      setError(failure.message);
+      setFailReason(failure.reason);
       setPhase("error");
     }
   }, [clearResult, stopPlayback, strings]);
@@ -389,6 +405,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
     setPhase(audio ? "ready" : "empty");
     setNotice(strings.cancelled);
     setError("");
+    setCancelled(true);
     setProgress(0);
   }, [audio, strings]);
 
@@ -399,6 +416,8 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
     setPhase("empty");
     setNotice("");
     setError("");
+    setFailReason("");
+    setCancelled(false);
     setProgress(0);
     regionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [clearResult, stopPlayback]);
@@ -440,7 +459,9 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
     const operation = ++operationRef.current;
     clearResult();
     setError("");
+    setFailReason("");
     setNotice("");
+    setCancelled(false);
     setPhase("rendering");
     setProgress(0.02);
     setProgressStage(strings.stageRender);
@@ -487,7 +508,9 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
       setNotice(strings.downloadReady);
     } catch (reason) {
       if (operation !== operationRef.current) return;
-      setError(makeError(reason, strings));
+      const failure = makeFailure(reason, strings);
+      setError(failure.message);
+      setFailReason(failure.reason);
       setPhase("error");
     }
   }, [audio, clearResult, gains, outputGain, strings]);
@@ -544,6 +567,14 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
     }
   };
   const isWorking = phase === "decoding" || phase === "rendering" || phase === "encoding";
+  // Funnel vocabulary the measurement kit reads (lib/shipsite-steps.ts TOOL_FRAME):
+  // loading/working count a started run, success/ready a finished one, and
+  // data-error carries the reason the run did not finish.
+  const frameState = cancelled
+    ? "error"
+    : phase === "decoding" ? "loading"
+    : phase === "rendering" || phase === "encoding" ? "working"
+    : phase;
   const isBusyExport = phase === "rendering" || phase === "encoding";
   const playLabel = playing
     ? sourceMode === "original" ? strings.pauseOriginal : strings.pauseEqualized
@@ -555,13 +586,14 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
   return (
     <div
       ref={regionRef}
-      className={`ae-tool ae-panel ${audio ? "has-audio" : "is-empty"}`}
+      className={`ae-tool ss-tool ae-panel ${audio ? "has-audio" : "is-empty"}`}
       data-tool="browser-audio-equalizer"
       data-capability="browser-audio-equalizer"
       data-operation="audio-equalize"
       data-tool-primary='[data-action="export"]'
       data-tool-id="browser-audio-equalizer"
-      data-state={phase}
+      data-state={frameState}
+      data-error={cancelled ? "cancelled" : failReason || undefined}
       id="tool"
     >
       <div
@@ -652,12 +684,12 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
         <div><strong>{strings.resultTitle}</strong><span>{strings.resultHint}</span></div>
         <dl><div><dt>{strings.appliedSettings}</dt><dd>{appliedLabel}; {strings.outputGain} {result.settings.outputGain > 0 ? "+" : ""}{result.settings.outputGain.toFixed(1)} dB</dd></div></dl>
         {downloads.wav && <>
-          <a className={`ae-download${result.primary === "wav" ? "" : " is-secondary"}`} data-action="download" data-download-format="wav" href={downloads.wav.url} download={downloads.wav.fileName} aria-describedby="ae-download-note-wav">{strings.downloadWav}</a>
+          <a className={`ae-download${result.primary === "wav" ? "" : " is-secondary"}`} data-action="download" data-download-format="wav" data-shipsite-export="wav" href={downloads.wav.url} download={downloads.wav.fileName} aria-describedby="ae-download-note-wav">{strings.downloadWav}</a>
           <span className="ae-download-note" id="ae-download-note-wav">{strings.wavDescription} · {(downloads.wav.bytes / 1024 / 1024).toFixed(1)} MB</span>
         </>}
         {!downloads.wav && <span className="ae-download-note" id="ae-download-note-wav">{strings.memoryError}</span>}
         {downloads.mp3 && <>
-          <a className={`ae-download${result.primary === "mp3" ? "" : " is-secondary"}`} data-action="download" data-download-format="mp3" href={downloads.mp3.url} download={downloads.mp3.fileName} aria-describedby="ae-download-note-mp3">{strings.downloadMp3}</a>
+          <a className={`ae-download${result.primary === "mp3" ? "" : " is-secondary"}`} data-action="download" data-download-format="mp3" data-shipsite-export="mp3" href={downloads.mp3.url} download={downloads.mp3.fileName} aria-describedby="ae-download-note-mp3">{strings.downloadMp3}</a>
           <span className="ae-download-note" id="ae-download-note-mp3">{strings.mp3Description} · {(downloads.mp3.bytes / 1024 / 1024).toFixed(1)} MB</span>
         </>}
         <button type="button" className="ae-edit-another" onClick={editAnother}>{strings.editAnother}</button>

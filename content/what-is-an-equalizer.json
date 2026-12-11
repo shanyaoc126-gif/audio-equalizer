@@ -45,7 +45,7 @@
     {
       "id": "types-of-eq",
       "title": "The main kinds of equalizer",
-      "body": "All equalizers control the same bands — what differs is how much control you get and how the controls are laid out. You will run into three flavors, plus a shortcut that skips the theory entirely.",
+      "body": "All equalizers control the same bands — what differs is how much control you get and how the controls are laid out. You will run into three flavors, plus a shortcut that skips the theory entirely. If you would rather compare ready-made tools than EQ types, the [audio equalizer alternatives](/audio-equalizer-alternatives/) page lays out the main options and who each one fits.",
       "items": [
         {
           "title": "Graphic EQ — fixed sliders",

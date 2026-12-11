@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/site-config";
 
 type ChromeConfig = SiteConfig;
@@ -27,6 +28,8 @@ export function SiteHeader({ config, action }: { config: ChromeConfig; currentPa
       </nav>
       <div className="site-header-action">{action ?? <a className="site-open-tool" href="/#tool">Open the equalizer</a>}</div>
     </div>
+    {/* The measurement kit's mount: page views and the funnel watchers. */}
+    <SiteEvents />
   </header>;
 }
 
