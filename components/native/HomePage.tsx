@@ -22,14 +22,22 @@ export function HomePage({ config, route }: NativeRouteProps) {
         </div>
       </section>
       <div className="home-content">
-        {content.sections.filter((section) => section.id !== "tool").map((section) => (
-          <section key={section.id} id={section.id} className={`home-section home-${section.id}`} data-content-section={section.id}>
+        {content.sections.map((section) => (
+          <section key={section.id} id={section.id === "tool" ? "tool-overview" : section.id} className={`home-section home-${section.id}`} data-content-section={section.id}>
             <div className="home-section-heading">
               <h2>{section.title}</h2>
               <InlineCopy text={section.body} />
             </div>
             {section.id === "how-it-works" ? (
               <>
+                <ol className="home-steps">
+                  {section.steps?.map((step) => (
+                    <li key={step.title}>
+                      <h3>{step.title}</h3>
+                      <InlineCopy text={step.body ?? ""} />
+                    </li>
+                  ))}
+                </ol>
                 <div className="home-steps-flex">
                   <div className="home-about-grid home-fixes">
                     {section.items?.map((item) => <article key={item.title}><h3>{item.title}</h3><InlineCopy text={item.body ?? ""} /></article>)}
@@ -40,7 +48,7 @@ export function HomePage({ config, route }: NativeRouteProps) {
                   </figure>
                 </div>
               </>
-            ) : section.id === "about-equalizer" ? (
+            ) : section.id === "about-equalizer" || section.id === "tool" ? (
               <>
                 <div className="home-about-grid">
                   {section.items?.map((item) => <article key={item.title}><h3>{item.title}</h3><InlineCopy text={item.body ?? ""} /></article>)}
