@@ -113,6 +113,66 @@
           "body": "Once you can shape one file by ear, the question of which tool camp fits you — browser tool, desktop app, extension or hardware — is worth answering. The comparison page walks through the audio equalizer alternatives honestly, so you can confirm a browser tool is your fit or know exactly when it isn't."
         }
       ]
+    },
+    {
+      "id": "changes-stay-in-your-copy",
+      "title": "Changes touch only a copy of your file",
+      "body": "The tool behind every step on this page is the homepage's in-browser 10-band equalizer: you load a local file, audition every slider move in real time, then export WAV or MP3 when it sounds right. Nothing is uploaded at any point, and every change happens on a copy of the sound in memory — the original file on your disk is never rewritten. That is what equalization is: [Wikipedia's overview of audio equalization](https://en.wikipedia.org/wiki/Audio_equalization) describes it as reshaping the balance of an existing signal, not replacing the recording. Knowing how to EQ without risk changes how you work: you can experiment freely, because the worst outcome of any experiment is a sound you don't like, not a file you have lost.",
+      "items": [
+        {
+          "title": "Your original always survives",
+          "body": "Close the tab without exporting and nothing at all has happened to your file. Export and you get a new, equalized file next to it — the original stays exactly as it was. There is no save-over, no in-place edit, and no account that could hold a modified version of your audio."
+        },
+        {
+          "title": "Experimenting is the point",
+          "body": "Because the copy absorbs every mistake, bold moves cost nothing. Try an extreme bass boost just to hear where it breaks, then pull it back. The fastest way to learn how to EQ is to test limits on a file that cannot be damaged."
+        }
+      ]
+    },
+    {
+      "id": "device-volume-untouched",
+      "title": "Your device and headphone volume are never changed",
+      "body": "A common worry, worth settling before any EQ practice: does moving equalizer sliders turn your computer's or headphones' volume up or down? No. The sliders shape the audio data itself, inside the page — the operating system's master volume, your speakers and your headphones are separate controls the tool never touches. If playback feels louder after a bass boost, that is extra low-frequency energy in the track, not a system change; turn the track's own volume down in the player instead of reaching for the device knob. Under the hood this is ordinary Web Audio gain staging, the mechanism [MDN's Web Audio API documentation](https://developer.mozilla.org/en-US/docs/Web/API/GainNode) describes: gain applied to the signal in the audio path, never to the system mixer.",
+      "items": [
+        {
+          "title": "Loudness you hear vs loudness you set",
+          "body": "EQ settings redistribute energy between bands, so the overall level can seem to rise even at zero gain on the master. That perceived loudness is the music's own balance shifting — your hardware volume is exactly where you left it."
+        },
+        {
+          "title": "Safe listening while you compare",
+          "body": "Because A/B checks happen quickly and repeatedly, set a comfortable listening level once before you start. The tool will never push it higher behind your back."
+        }
+      ]
+    },
+    {
+      "id": "download-matches-your-preview",
+      "title": "Step 5, revisited: what you download is what you just heard",
+      "body": "Step 5 of the workflow above — download the result — deserves a closer look, because it is where people expect a catch. There isn't one. The export renders the same 10-band curve you auditioned live, so the equalizer workflow ends where the preview ended: the WAV or MP3 you download carries your EQ settings exactly as you heard them, band for band. Nothing is re-guessed, watered down or 'improved' at export time.",
+      "items": [
+        {
+          "title": "Same curve, rendered offline",
+          "body": "During preview, each slider move is applied to playback in real time; at export, the identical filter curve is rendered onto the file in one pass. The two paths share the same processing, which is why no gap opens up between the last thing you heard and the first thing you download."
+        },
+        {
+          "title": "Choose the format that fits the job",
+          "body": "WAV keeps every sample untouched for further editing; MP3 keeps files small for sharing and players. Either way the frequency balance you dialed in is baked into the file itself, so it sounds the same on every device — no app or player EQ required."
+        }
+      ]
+    },
+    {
+      "id": "verify-the-download-yourself",
+      "title": "Verify it yourself: compare the download with the original",
+      "body": "You don't have to take the tool's word for any of this — the check takes under a minute, and it is the habit that turns good EQ settings into a reliable ear. Keep the original file and the export side by side, play a distinctive passage from each, and switch between them a few times. You should hear exactly the difference you heard in the preview: the move you made, and nothing else.",
+      "items": [
+        {
+          "title": "A three-step A/B check",
+          "body": "1) Pick a ten-second stretch with the problem you were fixing — a chorus, a spoken sentence. 2) Play it from the original, then from the export, back to back. 3) Confirm the change is the one you intended and the level feels even. If both files were open in tabs, mute one while the other plays so the comparison is clean."
+        },
+        {
+          "title": "What a mismatch would mean",
+          "body": "If the export ever sounded different from the preview, the honest response is to re-render, not to accept it. In practice the preview and export share one rendering path precisely so this check always passes — but verifying it yourself once is how EQ practice builds real trust in your own ears."
+        }
+      ]
     }
   ],
   "faq": [
@@ -131,6 +191,14 @@
     {
       "question": "Can I practice without installing anything?",
       "answer": "Yes. The free equalizer on the homepage runs entirely in your browser: drag in an MP3, WAV, FLAC, OGG or AAC file, move the sliders with real-time preview, and download the result. No install, no account, and the file never leaves your device."
+    },
+    {
+      "question": "Does an equalizer change my computer's volume?",
+      "answer": "No. EQ practice reshapes the balance between frequency bands inside the file being played — it never touches your system or headphone volume. That is why the homepage in-browser 10-band equalizer can let you audition boosts and cuts freely: nothing is uploaded, the device volume is never altered, and the change happens only on a copy of the audio in memory until you export WAV or MP3."
+    },
+    {
+      "question": "Why does the export sound the same as the preview?",
+      "answer": "Because it is the same equalizer workflow, applied twice to the same data. The export renders the exact 10-band curve you auditioned live — band for band, no re-guessing — so the WAV or MP3 you download carries precisely what you heard. To convince yourself, keep the original next to the download and compare a distinctive passage from each; you will hear only the moves you made."
     }
   ]
 }
