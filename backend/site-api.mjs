@@ -39,6 +39,61 @@ function cleanProps(value) {
   return result;
 }
 
+// The API's own schema, identical to migrations/0001-0003. Migrations cover a
+// database deployed by hand; a fresh one (a clean local environment, a new
+// binding) reaches this route before any migration ran, so the route ensures
+// its own tables rather than failing on the first visitor. The base shapes are
+// 0001's, then 0002's path column is added only when it is missing, so a
+// database migrated by the files and one ensured here end up the same.
+const SCHEMA_STATEMENTS = [
+  `CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL DEFAULT '',
+    email TEXT NOT NULL,
+    message TEXT NOT NULL,
+    payload TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+  )`,
+  `CREATE INDEX IF NOT EXISTS shipsite_contact_messages_created_at
+    ON shipsite_contact_messages(created_at)`,
+  `CREATE TABLE IF NOT EXISTS shipsite_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts TEXT NOT NULL,
+    name TEXT NOT NULL,
+    props TEXT NOT NULL DEFAULT '{}',
+    path TEXT NOT NULL DEFAULT '',
+    ua TEXT NOT NULL DEFAULT '',
+    sid TEXT NOT NULL DEFAULT ''
+  )`,
+  `CREATE INDEX IF NOT EXISTS shipsite_events_name_ts
+    ON shipsite_events(name, ts)`,
+  `CREATE TABLE IF NOT EXISTS shipsite_rate_limits (
+    rate_key TEXT PRIMARY KEY,
+    window_started_at INTEGER NOT NULL,
+    request_count INTEGER NOT NULL
+  )`,
+];
+
+const schemaReady = new WeakMap();
+
+async function ensureSchema(env) {
+  let ready = schemaReady.get(env.DB);
+  if (!ready) {
+    ready = (async () => {
+      for (const statement of SCHEMA_STATEMENTS) {
+        await env.DB.prepare(statement).run();
+      }
+      try {
+        await env.DB.prepare(`ALTER TABLE shipsite_contact_messages ADD COLUMN path TEXT NOT NULL DEFAULT ''`).run();
+      } catch {
+        // Already there (0002 applied, or a previous ensure): that is the goal.
+      }
+    })();
+    schemaReady.set(env.DB, ready);
+  }
+  await ready;
+}
+
 /** D1-backed fixed-window limiting; QA supplies its own key so runs stay isolated. */
 async function withinLimit(env, request, scope, limit, windowSeconds) {
   const now = Math.floor(Date.now() / 1000);
@@ -111,6 +166,7 @@ export async function handleSiteApi(request, env) {
   if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
   if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
   try {
+    await ensureSchema(env);
     if (path === "/api/_site/contact") return await contact(request, env);
     return await event(request, env);
   } catch (error) {

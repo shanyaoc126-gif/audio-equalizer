@@ -2,17 +2,19 @@
   "title": "Audio Equalizer — Free Online EQ, No Upload, No Sign-up",
   "description": "Free online audio equalizer in your browser: shape bass, mids and treble with 10 bands, hear changes instantly, then download WAV or MP3. No upload, no sign-up.",
   "h1": "Free Online Audio Equalizer",
-  "heroText": "A free online 10-band audio equalizer: load a song, podcast or voice memo, shape it with presets or sliders, hear every change, and download WAV or MP3 — nothing is uploaded.",
+  "heroText": "Audio Equalizer is a free online tool that runs entirely in your browser. Load a song, podcast or voice recording, shape its bass, midrange and treble, then download the finished file. There is no upload step, no account, no watermark and no ads. Your audio stays on your device, and the result is yours to keep, as the [privacy policy](/privacy/) spells out.",
   "ctas": [
     {
       "label": "Choose an audio file",
       "href": "/",
-      "primary": true
+      "primary": true,
+      "action": "link"
     },
     {
       "label": "See how it works",
       "href": "/#how-it-works",
-      "primary": false
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
@@ -38,7 +40,21 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps from raw file to finished download — load, shape, export — with nothing to install and no waiting room. The detailed walkthrough, with fixes for the most common problems, is in [How to Use an Equalizer](/how-to-use-an-equalizer/).",
+      "body": "Three steps from raw file to finished download: nothing to install, and no waiting room.",
+      "steps": [
+        {
+          "title": "Load your file",
+          "body": "Drag a file onto the page or choose one from your device: a song, a podcast episode, a voice memo. It opens straight from your own storage and starts playing in seconds; long recordings simply take a little longer to decode on older phones."
+        },
+        {
+          "title": "Shape the sound",
+          "body": "Drag any of the ten sliders and the change is audible the moment it moves. Add weight in the low bands, tame harshness in the upper mids, or bring back sparkle at the top. Every move is instant, so you can hunt by ear instead of guessing numbers."
+        },
+        {
+          "title": "Export the result",
+          "body": "When it sounds right, export. The finished file saves straight to your device, ready for your music player, your video editor or your podcast host, and the whole pass from first slider to download usually takes minutes."
+        }
+      ],
       "items": [
         {
           "title": "Thin or weak bass",
@@ -65,15 +81,31 @@
     {
       "id": "about-equalizer",
       "title": "What an equalizer does",
-      "body": "An equalizer is a filter bank: it raises or lowers the volume of separate frequency bands, measured in decibels (dB), so a recording can be rebalanced without re-recording. The idea predates digital audio. [Wikipedia's overview](https://en.wikipedia.org/wiki/Audio_equalization) traces equalization from telephone lines to concert halls. The full plain-English explainer — every band, the decibel, the EQ types — is on [What Is an Equalizer?](/what-is-an-equalizer/).",
+      "body": "An equalizer is a filter bank: it raises or lowers the volume of separate frequency bands, measured in decibels (dB), so a recording can be rebalanced without re-recording. The idea predates digital audio. [Wikipedia's overview](https://en.wikipedia.org/wiki/Audio_equalization) traces equalization from telephone lines to concert halls.",
       "items": [
+        {
+          "title": "Frequency bands",
+          "body": "Sound splits into slices from low to high. Low bands carry bass and weight, middle bands carry voices and most instruments, high bands carry brightness and air."
+        },
         {
           "title": "Gain and decibels",
           "body": "Gain is how much a band is boosted or cut, and the decibel is its unit: a 3 dB boost is clearly audible, while a 12 dB swing transforms a sound."
         },
         {
+          "title": "Frequency response",
+          "body": "The shape of all your band settings together is the frequency response. Flat means no change; every slider you move bends that curve toward the sound you want."
+        },
+        {
+          "title": "Graphic versus parametric",
+          "body": "A graphic equalizer gives you fixed bands on sliders, which is quick and readable. A parametric equalizer lets you place each filter anywhere and set its width, which is powerful but slower to learn."
+        },
+        {
           "title": "Which one this is",
           "body": "This tool is a graphic equalizer: fixed bands on sliders, tuned for quick decisions on a single file rather than surgical studio work."
+        },
+        {
+          "title": "Bass, midrange, treble",
+          "body": "The three ranges you will hear about most: bass below roughly 250 Hz, midrange where voices sit, treble above roughly 4 kHz. Every fix is a pattern across them."
         },
         {
           "title": "Why real-time matters",
