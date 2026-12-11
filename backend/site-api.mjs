@@ -1,5 +1,4 @@
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
-const OWN_EVENT_NAMES = new Set(["task_start", "task_complete", "export", "task_error"]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function json(body, status = 200) {
@@ -88,7 +87,7 @@ async function event(request, env) {
     return json({ ok: false, error: "invalid_event" }, 400);
   }
   const name = value.name.slice(0, 64);
-  if (!/^[a-z][a-z0-9_]{0,63}$/.test(name) || OWN_EVENT_NAMES.has(name) || ["purchase", "refund", "checkout_started", "checkout_completed"].includes(name)) {
+  if (!/^[a-z][a-z0-9_]{0,63}$/.test(name) || ["purchase", "refund", "checkout_started", "checkout_completed"].includes(name)) {
     return json({ ok: false, error: "invalid_event_name" }, 400);
   }
   if (!await withinLimit(env, request, "event", 120, 60)) return json({ ok: false, error: "rate_limited" }, 429);
