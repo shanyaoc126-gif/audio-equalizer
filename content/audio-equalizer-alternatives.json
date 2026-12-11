@@ -27,6 +27,29 @@
       ]
     },
     {
+      "id": "choosing-checklist",
+      "title": "The pre-payment checklist for paid tools",
+      "body": "If you do end up paying for an audio equalizer alternative, run this checklist first — each point is a failure users have already hit and reported on the popular options.",
+      "items": [
+        {
+          "title": "Export before you pay",
+          "body": "Equalize and export a full test file on the free tier before entering any card details. Some upload-based online tools only reveal a hidden length cap — or produce a broken export — at the export step, after payment."
+        },
+        {
+          "title": "Check what 'free' actually exports",
+          "body": "On desktop software, confirm the free tier exports finished audio and not only a saved project file. Several desktop EQ apps save projects free but gate the exported result."
+        },
+        {
+          "title": "Read the refund terms before, not after",
+          "body": "Users report refund requests refused after a paid export failed. Know the refund window and its conditions before you pay, not after the tool fails you."
+        },
+        {
+          "title": "Desktop or browser: know where the effect lives",
+          "body": "A desktop EQ changes your system audio for every app; a browser EQ processes one file into a downloadable result. If your job is one fixed file, install nothing — that is what this site's tool does, free, in the browser."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "Equalize one file in three steps",
       "body": "The whole job in this site's browser tool: drop an MP3, WAV, FLAC, OGG or AAC file on the page, shape bass, mids and treble with the 10 band sliders while you listen live, then download the equalized file — no upload, no account, nothing leaves your device. The full walkthrough, with the moves for vocals, music and podcasts, is in [How to Use an Equalizer](/how-to-use-an-equalizer/).",
