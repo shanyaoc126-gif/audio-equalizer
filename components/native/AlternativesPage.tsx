@@ -85,11 +85,11 @@ export function AlternativesPage({ config, route }: NativeRouteProps) {
                   </tbody>
                 </table>
                 <figure className="alt-figure">
-                  <img src="/images/phone-voice-memo.png" alt="Recording a voice memo on a phone, the kind of file the browser equalizer processes on mobile" loading="lazy" />
+                  <img src="/images/phone-voice-memo.png" alt="Recording a voice memo on a phone, the kind of file the browser equalizer processes on mobile" width={1880} height={1253} loading="lazy" />
                   <figcaption>On a phone the same three steps run in the browser: load, adjust, download — the render uses the phone's own CPU, no desktop app required.</figcaption>
                 </figure>
               </div>
-            ) : section.id === "how-it-works" ? (
+            ) : section.id === "how-it-works" && section.items?.length ? (
               <ol className="alt-steps">
                 {section.items?.map((item) => (
                   <li key={item.title}>

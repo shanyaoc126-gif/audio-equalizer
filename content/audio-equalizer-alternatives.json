@@ -2,7 +2,7 @@
   "title": "Audio Equalizer Alternatives: Compare Your Options",
   "description": "Compare audio equalizer alternatives: desktop apps, extensions, hardware and online tools, with real before/after EQ output from our free browser tool.",
   "h1": "Audio Equalizer Alternatives",
-  "heroText": "Every equalizer falls into one of four camps: desktop software you install, browser extensions you add, hardware units you buy, and online tools you visit. Desktop software suits people who want system-wide EQ across every app, extensions suit people who live inside one browser, hardware suits producers with fixed listening setups. But each camp also has a track record of letting people down — updates that break the app, exports that fail after you paid, free tiers that quietly cap your file. If your job is to reshape the frequencies of one audio file right now and walk away with it, this page shows you exactly what users say goes wrong elsewhere, and why a browser tool sidesteps all of it.",
+  "heroText": "Every equalizer falls into one of four camps: desktop software you install, browser extensions you add, hardware units you buy, and online tools you visit. Each wins a different job — system-wide EQ, per-tab correction, a fixed studio chain, or fixing one file. If your job is reshaping one audio file right now, the deciding facts and real before/after output are below.",
   "ctas": [
     {
       "label": "Open the equalizer",
@@ -14,45 +14,28 @@
     {
       "id": "known-issues",
       "title": "What users actually report about the popular options",
-      "body": "These are recurring complaints from public user reports, not our claims — and they are the exact reasons a no-install browser tool exists. If you have been burned by one of these, the equalizer here is the contrast case: nothing installs, nothing updates underneath you, nothing uploads.",
+      "body": "Recurring complaints from public user reports — and the exact reasons a no-install browser tool exists: nothing installs, nothing updates underneath you, nothing uploads.",
       "items": [
         {
           "title": "FxSound desktop app",
-          "body": "Users report the app crashes on startup after updates (unhandled exception 0xC0000005), leaving people stuck on old versions they cannot update past. An update also forced one shared volume across all output devices — switching from speakers to headphones blasted users' ears, and some rolled back calling it a hearing hazard."
+          "body": "Users report startup crashes after updates (0xC0000005) and one update that forced a shared volume across all output devices — some rolled back calling it a hearing hazard."
         },
         {
           "title": "Kapwing Equalize Audio (online)",
-          "body": "Users report exports come out broken or glitched even after paying — the core job fails at the last step. The free tier silently caps export length (down to about a minute), so the cap only appears at export, and users report refund requests refused."
-        },
-        {
-          "title": "Why these keep happening",
-          "body": "Installed apps ship updates that can break working setups; upload-based sites gate the final export step behind paid tiers. A browser tool that runs on your device has no update to roll back, no upload to fail, and no export gate: adjust, listen live, download."
+          "body": "Users report exports come out broken even after paying, and the free tier silently caps export length — the core job fails at the last step."
         }
       ]
     },
     {
       "id": "how-it-works",
       "title": "Equalize one file in three steps",
-      "body": "This is the whole job, start to finish, in this site's browser tool. No upload, no sign-up — the file is processed on your device and never leaves it.",
-      "items": [
-        {
-          "title": "1. Drag in your audio file",
-          "body": "Drop an MP3, WAV, FLAC, OGG or AAC file onto the page. It loads locally in your browser — nothing is sent to a server."
-        },
-        {
-          "title": "2. Adjust the sliders and listen live",
-          "body": "Drag the frequency-band sliders to shape bass, mids and treble, or pick a preset. You hear every change in real time as you make it."
-        },
-        {
-          "title": "3. Download the processed file",
-          "body": "Happy with the sound? Export the equalized version straight from the page and it's yours."
-        }
-      ]
+      "body": "The whole job in this site's browser tool: drop an MP3, WAV, FLAC, OGG or AAC file on the page, shape bass, mids and treble with the 10 band sliders while you listen live, then download the equalized file — no upload, no account, nothing leaves your device. The full walkthrough, with the moves for vocals, music and podcasts, is in [How to Use an Equalizer](/how-to-use-an-equalizer/).",
+      "items": []
     },
     {
       "id": "hear-it",
       "title": "Hear it before you trust it",
-      "body": "The clips below are actual output from this tool, not a description of what it might do — few audio equalizer alternatives show you their output before you commit to them. Listen to the same source before and after the EQ moves.",
+      "body": "The clips below are actual output from this tool — the same source before and after each EQ move. Few audio equalizer alternatives show you their output before you commit to them.",
       "items": [
         {
           "title": "Bass boost, +6 dB",
@@ -71,30 +54,30 @@
     {
       "id": "where-rivals-win",
       "title": "Where the alternatives genuinely win",
-      "body": "Honest scoring: each alternative is better than a browser tool at something. The question is whether that something is your job. That is the fair way to judge audio equalizer alternatives: every camp wins a different job.",
+      "body": "Honest scoring, the fair way to judge audio equalizer alternatives: each camp is better than a browser tool at something — the question is whether that something is your job.",
       "items": [
         {
           "title": "Desktop software",
-          "body": "It equalizes everything on the machine at once — every app, every output device — and runs even offline. What it costs you: an install, and it changes audio system-wide rather than producing one fixed file for one clip."
+          "body": "Wins at: EQ over every app and output on the machine, even offline — at the cost of an install, and it never produces one fixed file."
         },
         {
           "title": "Browser extensions",
-          "body": "They sit on top of streaming sites and correct the sound of whatever plays in that tab, continuously. What it costs you: an install in each browser, and the effect lives in the tab — you don't get a processed file out of it."
+          "body": "Wins at: continuous correction of one browser tab — at the cost of an install per browser, and no processed file out."
         },
         {
           "title": "Hardware units",
-          "body": "Physical knobs, dedicated processors, no computer involved at all. What it costs you: the purchase, a place in your signal chain, and it's tied to that one listening setup."
+          "body": "Wins at: physical knobs with no computer in the chain — at the cost of the purchase and one fixed listening setup."
         },
         {
           "title": "Upload-based online tools",
-          "body": "They run in a browser like this site does. What it costs you: waiting for your file to upload and come back — and handing the audio to someone else's server."
+          "body": "Wins at: nothing a browser tool doesn't also do — at the cost of the upload wait and your audio on someone else's server."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "The deciding facts, side by side",
-      "body": "Everything that actually separates the options for a one-file job, in one look. This browser tool is the only one of the audio equalizer alternatives that covers mobile too: it runs in the phone's browser with no install, and a one-file job finishes in well under a minute even on a mid-range phone.",
+      "body": "Everything that actually separates the options for a one-file job, in one look. This browser tool is the only one of the audio equalizer alternatives that covers mobile too.",
       "items": [
         {
           "title": "This browser tool",
@@ -102,11 +85,11 @@
         },
         {
           "title": "Desktop software",
-          "body": "A useful trial check is whether the app exports the sample rate your destination needs. Also check whether its free version only saves projects, or exports finished audio without a watermark or time limit."
+          "body": "Install: required on a desktop computer · Produces a fixed file: no — it changes system audio · For phone visitors: use this site's browser tool instead · Price: check whether a free tier exports finished audio or only saves projects"
         },
         {
           "title": "Browser extensions",
-          "body": "Before installing, review the extension's requested site-access permissions and whether it runs in private windows. Its setting belongs to that browser profile, so it does not follow you to another browser or device."
+          "body": "Install: one per browser · Produces a fixed file: no — the effect lives in the tab · Mobile: varies · Price: free; review the site-access permissions before installing"
         },
         {
           "title": "Hardware units",
@@ -150,19 +133,11 @@
     },
     {
       "question": "Does equalizing online lose audio quality?",
-      "answer": "Not inherently. EQ is a mathematical adjustment of frequency levels; done in a browser at full resolution, the processed file keeps the quality of the source. What matters is whether the tool uploads and re-encodes your audio unnecessarily — this site processes locally in your browser, so the file never leaves your device."
+      "answer": "Not inherently. EQ is a mathematical adjustment of frequency levels; done at full resolution, the processed file keeps the quality of the source. What matters is whether the tool uploads and re-encodes your audio unnecessarily — this site processes locally in your browser, so the file never leaves your device."
     },
     {
       "question": "What formats can I equalize without installing anything?",
       "answer": "Here: MP3, WAV, FLAC, OGG and AAC, all handled end to end — load, adjust, preview and download — in a regular desktop or mobile browser, with no install and no account."
-    },
-    {
-      "question": "What's the best free audio equalizer?",
-      "answer": "For one file that needs fixing right now, a browser equalizer is the fastest free option: this tool gives you 10 frequency bands, live preview and an instant download, with no install and no account. For EQ that runs continuously over everything you play, an installed app or a browser extension is the better camp — that is a standing preference, not a one-file job."
-    },
-    {
-      "question": "Can I boost bass and treble at the same time?",
-      "answer": "Yes. The 10 bands are independent sliders, so you can lift the low bands for bass and the high bands for treble in the same pass and hear the combined result live before you download. Keep total boosts moderate — cutting a problem band is often cleaner than boosting everything around it."
     }
   ]
 }
