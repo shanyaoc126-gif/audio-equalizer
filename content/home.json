@@ -80,36 +80,20 @@
     },
     {
       "id": "about-equalizer",
-      "title": "What an equalizer does",
-      "body": "An equalizer is a filter bank: it raises or lowers the volume of separate frequency bands, measured in decibels (dB), so a recording can be rebalanced without re-recording. The idea predates digital audio. [Wikipedia's overview](https://en.wikipedia.org/wiki/Audio_equalization) traces equalization from telephone lines to concert halls.",
+      "title": "EQ essentials for this online equalizer",
+      "body": "Need an audio equalizer online free to try? Start with the few ideas below, then follow either guide when you want more detail.",
       "items": [
         {
-          "title": "Frequency bands",
-          "body": "Sound splits into slices from low to high. Low bands carry bass and weight, middle bands carry voices and most instruments, high bands carry brightness and air."
+          "title": "EQ, in plain terms",
+          "body": "An equalizer (EQ) adjusts the balance of low, middle and high frequencies in a sound. It can make a voice clearer, bass softer or treble less sharp without changing the original file. Read [what an equalizer is](/what-is-an-equalizer/) for the full explainer."
         },
         {
-          "title": "Gain and decibels",
-          "body": "Gain is how much a band is boosted or cut, and the decibel is its unit: a 3 dB boost is clearly audible, while a 12 dB swing transforms a sound."
+          "title": "Bands and gain, in one minute",
+          "body": "Each of the ten bands controls a different frequency range. Move its gain up to boost that range or down to cut it, then listen before making another small change. Presets offer a starting point you can adjust in real time. Follow the [hands-on equalizer guide](/how-to-use-an-equalizer/) to practise."
         },
         {
-          "title": "Frequency response",
-          "body": "The shape of all your band settings together is the frequency response. Flat means no change; every slider you move bends that curve toward the sound you want."
-        },
-        {
-          "title": "Graphic versus parametric",
-          "body": "A graphic equalizer gives you fixed bands on sliders, which is quick and readable. A parametric equalizer lets you place each filter anywhere and set its width, which is powerful but slower to learn."
-        },
-        {
-          "title": "Which one this is",
-          "body": "This tool is a graphic equalizer: fixed bands on sliders, tuned for quick decisions on a single file rather than surgical studio work."
-        },
-        {
-          "title": "Bass, midrange, treble",
-          "body": "The three ranges you will hear about most: bass below roughly 250 Hz, midrange where voices sit, treble above roughly 4 kHz. Every fix is a pattern across them."
-        },
-        {
-          "title": "Why real-time matters",
-          "body": "Equalizing by numbers alone is guesswork. Hearing every move as it happens, in the context of the whole track, is what lets you stop when it sounds right."
+          "title": "Why local processing and instant A/B matter",
+          "body": "This free online equalizer loads and processes audio in your browser, so the file is never sent to a server. Changes play immediately, and Original / Adjusted lets you compare the EQ with the untouched source at the same point. That makes small improvements easier to judge. Export the version you prefer as WAV or MP3."
         }
       ]
     }

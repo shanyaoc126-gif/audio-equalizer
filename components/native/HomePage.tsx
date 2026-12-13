@@ -57,7 +57,7 @@ export function HomePage({ config, route }: NativeRouteProps) {
             ) : null}
           </section>
         ))}
-        <p className="page-updated">{uiStringsFor(config.language).common.lastUpdated} <time dateTime="2026-11-29" itemProp="dateModified">29 November 2026</time></p>
+        <p className="page-updated">{uiStringsFor(config.language).common.lastUpdated} <time dateTime="2026-12-13" itemProp="dateModified">13 December 2026</time></p>
         <section className="home-faq" aria-labelledby="home-faq-title">
           <div className="home-section-heading">
             <h2 id="home-faq-title">{clientStrings.faqTitle}</h2>
