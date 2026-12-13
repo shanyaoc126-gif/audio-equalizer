@@ -584,6 +584,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
   const duration = audio?.buffer.duration ?? 0;
 
   return (
+    <>
     <div
       ref={regionRef}
       className={`ae-tool ss-tool ae-panel ${audio ? "has-audio" : "is-empty"}`}
@@ -617,7 +618,6 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
       </div>
       <div className="ae-under-upload">
         <button type="button" className="ae-sample" data-shipsite-example onClick={() => void loadSample()} disabled={isWorking}>{strings.sample}</button>
-        <span className="ae-privacy-line">{strings.localNote}</span>
       </div>
 
       <div className="ae-selects">
@@ -696,7 +696,11 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
       </section>}
 
       {!audio && !isWorking && <div className="ae-empty-guide" aria-hidden="true"><span>32 Hz</span><span>16 kHz</span><span>±12 dB</span><span>WAV + MP3</span></div>}
+    </div>
+    <div className="ae-tool-notes">
+      <p className="ae-privacy-line">{strings.localNote}</p>
       <p className="ae-credit" data-shipsite-example-credit>{strings.sampleCredit} <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100806" target="_blank" rel="noreferrer">{strings.licence}</a></p>
     </div>
+    </>
   );
 }

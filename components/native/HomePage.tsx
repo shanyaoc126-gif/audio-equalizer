@@ -16,9 +16,12 @@ export function HomePage({ config, route }: NativeRouteProps) {
         <div className="ae-container ae-hero-grid">
           <div className="ae-intro">
             <h1 id="home-title">{content.h1}</h1>
+          </div>
+          <div className="home-tool">
+            <ToolVisitTracker />
+            <AudioEqualizer strings={clientStrings} />
             <p className="ae-lede"><InlineCopy text={content.heroText} /></p>
           </div>
-          <div className="home-tool"><ToolVisitTracker /><AudioEqualizer strings={clientStrings} /></div>
         </div>
       </section>
       <div className="home-content">
