@@ -53,7 +53,7 @@ export function WhatIsEqualizerPage({ route, content, config }: NativeRouteProps
         </figure>
 
         {content.sections.map((section) =>
-          section.id === "try-the-tool" ? (
+          section.id === "try-it-now" ? (
             <WhatIsToolSection section={section} strings={clientStrings} key={section.id} />
           ) : (
             <section
