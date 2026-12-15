@@ -47,3 +47,17 @@
 .guide-steps{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:26px;max-width:76ch}
 .guide-steps h3{font-size:19px;margin:0 0 6px}
 .guide-steps p{margin:0}
+.band-map-figure{max-width:760px;width:100%;justify-items:stretch}
+.band-map-figure svg{width:100%;height:auto;display:block}
+.band-map-figure text{fill:var(--ink)}
+.band-region{stroke:var(--ink);stroke-width:2}
+.band-lows{fill:var(--surface)}
+.band-mids{fill:var(--white)}
+.band-highs{fill:var(--yellow)}
+.band-title{font-weight:800;font-size:15px}
+.band-ex{font-size:12.5px}
+.band-axis{stroke:var(--ink);stroke-width:2}
+.band-tick{stroke:var(--ink);stroke-width:2}
+.band-tick-label{font-size:12px;fill:var(--muted)}
+.band-axis-note{font-size:12px;fill:var(--muted)}
+.alt-tool-embed{margin-top:26px}

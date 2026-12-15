@@ -12,14 +12,6 @@ const GUIDE_FIGURES: Record<string, { src: string; alt: string; caption: string;
     width: 1920,
     height: 1280,
   },
-  "/what-is-an-equalizer/": {
-    src: "/images/graphic-equalizer.jpg",
-    alt: "Hardware graphic equalizer with one vertical slider per frequency band",
-    caption:
-      "A graphic equalizer: one slider per frequency band — up boosts the band, down cuts it. Photo: Rodrigocd via Wikimedia Commons, public domain.",
-    width: 1632,
-    height: 1224,
-  },
 };
 
 export function EqualizerGuidePage({ route, content, config }: NativeRouteProps) {

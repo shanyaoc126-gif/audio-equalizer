@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Open the equalizer and try it",
-      "href": "/",
+      "href": "#try-the-tool",
       "primary": true
     },
     {
@@ -16,74 +16,90 @@
   ],
   "sections": [
     {
-      "id": "frequency-bands",
-      "title": "Frequency bands in everyday terms",
-      "body": "Sound is made of frequencies, from low rumbles to high sparkles, and an equalizer splits that range into bands you can control separately. Most EQs use three everyday names for them, and once you know what lives in each, you can hear a problem and know instantly which band to reach for.",
+      "id": "what-is-an-equalizer",
+      "title": "What is an equalizer? The definition in plain terms",
+      "body": "The equalizer definition, in one sentence: an equalizer is a tool that changes the loudness of individual frequency bands in an audio signal, so you can reshape the balance of the sound — more bass, clearer voice, softer treble — without re-recording anything. That is the whole of what an equalizer is. Every equalizer, from a car stereo's Bass/Mid/Treble knobs to a studio's 30-band rack unit, works on this one idea: the sound is divided into bands, and each band gets its own volume control. So what is an equalizer for? Whenever one part of a track sounds wrong — thin, muddy, dull, harsh — the equalizer is the control that moves just that part and leaves the rest alone. [Wikipedia's overview of audio equalization](https://en.wikipedia.org/wiki/Audio_equalization) traces the same concept from early telephone lines to today's players: reshape the balance of an existing signal, never replace it.",
       "items": [
         {
-          "title": "Lows — the bass",
-          "body": "The low bands — everything below roughly 250 Hz — carry the weight: kick drums, bass guitar, the rumble under a voice. Boosting them makes audio feel warm and full; cutting them makes it feel light and clean. Too much boost and everything turns muddy, like listening through a wall."
+          "title": "What it changes",
+          "body": "The loudness of each frequency band relative to the others — the balance of lows, mids and highs inside one track."
         },
         {
-          "title": "Mids — vocals and instruments",
-          "body": "The middle bands, roughly 250 Hz to 4 kHz, carry most of what you actually understand in a track: voices, guitars, pianos, the body of almost every instrument. Boosting them pushes vocals and melodies forward; cutting them makes those things recede. Overdone, the mids sound harsh or 'honky'."
+          "title": "What it does not change",
+          "body": "The notes, the words, the tempo, the file itself. An EQ reshapes what is already there; it cannot add or repair content."
         },
         {
-          "title": "Highs — the treble",
-          "body": "The high bands, above roughly 4 kHz, carry the sparkle: cymbals, the crisp 's' sounds in speech, the sense of air in a recording. Boosting them brightens dull, muffled audio; cutting them smooths sharp, brittle sound. Too much and listening becomes tiring."
-        },
-        {
-          "title": "Boosting vs cutting",
-          "body": "Every band works the same way: up means louder, down means quieter, and zero means untouched. Because boosting one band changes its level relative to everything else, a cut on a neighbor can sound almost identical to a boost — which is why gentle moves in either direction usually beat big ones. Gain is measured in decibels: a 3 dB boost is clearly audible, a 12 dB swing transforms a sound."
-        },
-        {
-          "title": "Frequency response",
-          "body": "The shape of all your band settings together is the frequency response. Flat means no change; every slider you move bends that curve toward the sound you want."
+          "title": "Where you meet one",
+          "body": "In your music player, your car stereo, your video editor — and in the free browser tool below, with ten sliders and your own file."
         }
       ]
     },
     {
-      "id": "types-of-eq",
-      "title": "The main kinds of equalizer",
-      "body": "All equalizers control the same bands — what differs is how much control you get and how the controls are laid out. You will run into three flavors, plus a shortcut that skips the theory entirely. If you would rather compare ready-made tools than EQ types, the [audio equalizer alternatives](/audio-equalizer-alternatives/) page lays out the main options and who each one fits.",
+      "id": "frequency-bands",
+      "title": "Frequency bands in one picture",
+      "body": "An equalizer splits the audible range — from about 20 Hz to 20,000 Hz — into bands you control separately, and the everyday names for those regions are always the same three: lows, mids and highs. The map below shows what lives where. That picture is the whole definition angle you need: when something in a track sounds wrong, the band that carries it is where the fix lives. What moving each slider actually does to the sound — when to boost, when to cut, and how to decide — is the practical half, and it is the [guide to how to use an equalizer](/how-to-use-an-equalizer/), not this page, that walks through it step by step.",
+      "items": [
+        {
+          "title": "Lows — roughly below 250 Hz",
+          "body": "The bass region: kick drums, bass guitar, the rumble under a voice."
+        },
+        {
+          "title": "Mids — roughly 250 Hz to 4 kHz",
+          "body": "The region voices, guitars and pianos live in — most of what you understand in a track."
+        },
+        {
+          "title": "Highs — roughly above 4 kHz",
+          "body": "The sparkle: cymbals, the crisp 's' sounds in speech, the sense of air in a recording."
+        }
+      ]
+    },
+    {
+      "id": "eq-vs-bass-boost",
+      "title": "EQ vs bass boost: the difference, settled here",
+      "body": "Because the two get confused constantly, this page is the one place on the site that settles it. Bass boost is one specific move: raising the low bands and nothing else. An equalizer is the control panel that move lives on — it can shape the lows, the mids, the highs, or any combination, in either direction. So: every bass boost is an equalizer move, but an equalizer is far more than a bass boost. If all you want is more low end, a bass boost preset is the shortcut; if you want to fix a muddy voice, tame harsh highs or reshape a whole track, that job needs the full panel.",
+      "items": [
+        {
+          "title": "Bass boost — one move",
+          "body": "Raises the low bands, nothing else. A preset-like shortcut for 'I want more weight'."
+        },
+        {
+          "title": "An equalizer — every move",
+          "body": "Controls every band, up and down: more bass, less boxiness, brighter highs, or any combination you hear the need for."
+        }
+      ]
+    },
+    {
+      "id": "types-of-equalizers",
+      "title": "Types of equalizers: graphic, parametric, shelf and peak/notch",
+      "body": "All equalizers control the same bands — the types of equalizers differ in how much control you get and how it is laid out. The classic graphic vs parametric equalizer question is really a question of ease against precision: a graphic EQ fixes each slider to one band so what you see is what you get, while a parametric EQ lets you also choose the center frequency and width of every band. Shelf and peak/notch describe the shape a single band takes rather than a whole panel — you will meet them inside parametric EQs and presets. If you would rather compare ready-made tools than EQ types, the [audio equalizer alternatives](/audio-equalizer-alternatives/) page lays out the main options and who each one fits.",
       "items": [
         {
           "title": "Graphic EQ — fixed sliders",
-          "body": "A graphic EQ gives you a row of sliders, each fixed to one frequency band. What you see is what you get: the slider positions draw the shape of the sound. It is the easiest kind to understand and the one most browser tools, including ours, are built on."
+          "body": "A row of sliders, each fixed to one frequency band. The slider positions draw the shape of the sound. It is the easiest kind to understand and the one most browser tools, including ours, are built on."
         },
         {
           "title": "Parametric EQ — full control",
-          "body": "A parametric EQ goes deeper: for each band you can also choose which exact frequency it centers on and how wide or narrow its reach is. It is the studio engineer's tool — more precise, but with more decisions to make before you hear a difference."
+          "body": "For each band you also choose which exact frequency it centers on and how wide or narrow its reach is. It is the studio engineer's tool — more precise, but with more decisions to make before you hear a difference."
         },
         {
-          "title": "Presets — the quick way in",
-          "body": "Presets are ready-made EQ shapes for common jobs: more bass, warmer voice, brighter track. You do not need to know which bands to touch — load the one closest to your goal, listen, and adjust from there. If the theory on this page feels like a lot, a preset is a perfectly legitimate place to start."
+          "title": "Shelf EQ — everything past a line",
+          "body": "A shelf band raises or lowers everything above (or below) one frequency by the same amount — the natural shape for 'brighten the whole top end' or 'remove the deepest rumble'."
+        },
+        {
+          "title": "Peak/notch — one narrow region",
+          "body": "A peak band boosts or cuts one narrow region around a center frequency; a deep, narrow notch removes it almost entirely — the surgical tool for a ringing resonance or an unwanted hum."
         }
       ]
     },
     {
-      "id": "who-needs-one",
-      "title": "Who an equalizer is for",
-      "body": "Anyone who listens to or publishes audio and wishes one part of it sounded different. In practice that means three groups, and the fix is the same for all of them: identify the band that sounds wrong and move it.",
-      "items": [
-        {
-          "title": "Music listeners",
-          "body": "If songs sound thin, muddy or dull on your headphones or speakers, an EQ reshapes them to taste — more bass for a playlist, cleaner highs for acoustic recordings — without touching anything but the frequency balance."
-        },
-        {
-          "title": "Podcasters",
-          "body": "Voice recordings often need the same help: a bit of low-end warmth, a slight lift in the mids so the voice sits forward, or a cut in the highs to tame harsh 's' sounds. An EQ fixes all three without re-recording."
-        },
-        {
-          "title": "Video makers",
-          "body": "Background music that drowns the narration, a voiceover that sounds boomy, a soundtrack that lacks punch — all of these are frequency-balance problems, and all of them are one or two band moves away from sounding right."
-        }
-      ]
+      "id": "try-the-tool",
+      "title": "Open the tool in your browser and try it",
+      "body": "Definitions only stick once you have moved a slider and heard what changed. The ten-band equalizer below runs entirely in this page: drag in an MP3, WAV, FLAC, OGG or AAC file — or try the sample song — and every slider move plays back in real time. No upload, no sign-up, no account, and nothing to buy: every band is free, exactly as it is on the homepage. Load a track you know well, try one band at a time, and the concepts on this page will stop being theory. Under the hood each band is a Web Audio filter — [MDN's BiquadFilterNode documentation](https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode) describes the same peaking, shelf and low/high filters the types above name."
     },
     {
-      "id": "try-it-now",
-      "title": "Hear it on your own audio now",
-      "body": "Definitions only stick once you have moved a slider and heard what changed. The equalizer on the homepage runs entirely in your browser: drag in an MP3, WAV, FLAC, OGG or AAC file, and every slider move plays back in real time — no upload, no sign-up, nothing leaves your device. Load a track you know well, try one band at a time, and the concepts on this page will stop being theory."
+      "id": "how-to-adjust",
+      "title": "Next: how to adjust it — the guide",
+      "body": "You now know what an equalizer is, which band carries what, how it differs from a bass boost and which type you are looking at. The doing is one page away: [How to Use an Equalizer](/how-to-use-an-equalizer/) walks the full workflow on the same tool — listen first, change one band at a time, A/B the change by ear, download the result — plus the safe starting points and the mistakes beginners make."
     }
   ],
   "faq": [
