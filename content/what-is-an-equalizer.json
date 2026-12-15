@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Open the equalizer and try it",
-      "href": "#try-the-tool",
+      "href": "#try-it-now",
       "primary": true
     },
     {
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "id": "types-of-equalizers",
+      "id": "types-of-eq",
       "title": "Types of equalizers: graphic, parametric, shelf and peak/notch",
       "body": "All equalizers control the same bands — the types of equalizers differ in how much control you get and how it is laid out. The classic graphic vs parametric equalizer question is really a question of ease against precision: a graphic EQ fixes each slider to one band so what you see is what you get, while a parametric EQ lets you also choose the center frequency and width of every band. Shelf and peak/notch describe the shape a single band takes rather than a whole panel — you will meet them inside parametric EQs and presets. If you would rather compare ready-made tools than EQ types, the [audio equalizer alternatives](/audio-equalizer-alternatives/) page lays out the main options and who each one fits.",
       "items": [
@@ -92,7 +92,12 @@
       ]
     },
     {
-      "id": "try-the-tool",
+      "id": "who-needs-one",
+      "title": "Who needs an equalizer?",
+      "body": "Anyone who listens can use one, and three groups reach for one most. Podcasters and video makers use it to make a voice sit cleanly on top of music instead of fighting it. Musicians and producers use it to give each instrument its own slice of the frequency range so a mix stops sounding crowded. And everyday listeners use it to fit a track to their setup — more bass for small speakers, tamed highs for bright headphones. If audio ever sounds thin, muddy, dull or harsh to you, an equalizer is the control that fixes exactly that part."
+    },
+    {
+      "id": "try-it-now",
       "title": "Open the tool in your browser and try it",
       "body": "Definitions only stick once you have moved a slider and heard what changed. The ten-band equalizer below runs entirely in this page: drag in an MP3, WAV, FLAC, OGG or AAC file — or try the sample song — and every slider move plays back in real time. No upload, no sign-up, no account, and nothing to buy: every band is free, exactly as it is on the homepage. Load a track you know well, try one band at a time, and the concepts on this page will stop being theory. Under the hood each band is a Web Audio filter — [MDN's BiquadFilterNode documentation](https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode) describes the same peaking, shelf and low/high filters the types above name."
     },
