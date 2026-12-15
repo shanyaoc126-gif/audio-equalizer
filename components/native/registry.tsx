@@ -9,6 +9,7 @@ import { ContactPage } from "./ContactPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { AlternativesPage } from "./AlternativesPage";
 import { EqualizerGuidePage } from "./EqualizerGuidePage";
+import { WhatIsEqualizerPage } from "./WhatIsEqualizerPage";
 import { TermsPage } from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -25,7 +26,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/audio-equalizer-alternatives/": AlternativesPage,
   "/how-to-use-an-equalizer/": EqualizerGuidePage,
-  "/what-is-an-equalizer/": EqualizerGuidePage,
+  "/what-is-an-equalizer/": WhatIsEqualizerPage,
   "/contact/": ContactPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
