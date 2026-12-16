@@ -1,8 +1,5 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { InlineCopy } from "./InlineCopy";
-import { AudioEqualizer } from "./AudioEqualizer";
-import { ToolVisitTracker } from "../../lib/first-party-analytics";
-import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageSection } from "../../lib/content";
 import type { NativeRouteProps } from "./registry";
 
@@ -12,8 +9,6 @@ import type { NativeRouteProps } from "./registry";
  * page and the reader reaches it through links, not repeated copy.
  */
 export function WhatIsEqualizerPage({ route, content, config }: NativeRouteProps) {
-  const clientStrings = uiStringsFor(config.language).audioEqualizer;
-
   return (
     <main id="main-content" className="ae-editorial guide-page">
       <a className="skip-link" href="#what-is-content">Skip to the guide</a>
@@ -54,7 +49,7 @@ export function WhatIsEqualizerPage({ route, content, config }: NativeRouteProps
 
         {content.sections.map((section) =>
           section.id === "try-it-now" ? (
-            <WhatIsToolSection section={section} strings={clientStrings} key={section.id} />
+            <WhatIsToolSection section={section} key={section.id} />
           ) : (
             <section
               className="alt-section ae-container"
@@ -115,8 +110,8 @@ export function WhatIsEqualizerPage({ route, content, config }: NativeRouteProps
   );
 }
 
-/** The "try it" section: the full ten-band equalizer, one step from the definition. */
-function WhatIsToolSection({ section, strings }: { section: PageSection; strings: ReturnType<typeof uiStringsFor>["audioEqualizer"] }) {
+/** The "try it" section: teaches the concept, then hands the reader to the tool's own page. */
+function WhatIsToolSection({ section }: { section: PageSection }) {
   return (
     <section
       className="alt-section ae-container"
@@ -127,10 +122,7 @@ function WhatIsToolSection({ section, strings }: { section: PageSection; strings
         <h2 id={`${section.id}-title`}>{section.title}</h2>
         <p><InlineCopy text={section.body} /></p>
       </div>
-      <div className="alt-tool-embed">
-        <ToolVisitTracker />
-        <AudioEqualizer strings={strings} />
-      </div>
+      <a className="alt-cta" href="/">Open the equalizer and try it <span aria-hidden="true">↗</span></a>
     </section>
   );
 }
