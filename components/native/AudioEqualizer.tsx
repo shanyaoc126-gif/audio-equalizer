@@ -626,9 +626,11 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
         <label><span>{strings.presetLabel}</span><select aria-label={strings.presetLabel} data-input="preset" data-tool-input="preset" value={activePreset} onChange={(event) => applyPreset(event.target.value as PresetId)} disabled={isWorking}>{PRESETS.map((preset) => <option key={preset.id} value={preset.id}>{preset.id === "flat" ? strings.reset : preset.label}</option>)}</select></label>
         <label><span>{strings.exportFormat}</span><select aria-label={strings.exportFormat} data-input="export-format" data-tool-input="export-format" value={exportFormat} onChange={(event) => { setExportFormat(event.target.value as ExportFormat); clearResult(); }} disabled={isWorking}><option value="wav">{strings.wav}</option><option value="mp3">{strings.mp3}</option></select></label>
       </div>
-      <div className="ae-export-row">
-        <button type="button" className="ae-export-primary primary" data-action="export" data-jtbd-action="export" aria-disabled={isWorking} onClick={() => { if (!audio) { setNotice(strings.exportNeedsFile); inputRef.current?.focus(); return; } void exportAudio(exportFormat); }}>{!audio ? strings.exportNeedsFile : isBusyExport ? phase === "rendering" ? strings.renderingShort : strings.encodingShort : exportFormat === "wav" ? strings.exportWav : strings.exportMp3}</button>
-      </div>
+      {audio && (
+        <div className="ae-export-row">
+          <button type="button" className="ae-export-primary primary" data-action="export" data-jtbd-action="export" aria-disabled={isWorking} onClick={() => { if (!isWorking) void exportAudio(exportFormat); }}>{isBusyExport ? phase === "rendering" ? strings.renderingShort : strings.encodingShort : exportFormat === "wav" ? strings.exportWav : strings.exportMp3}</button>
+        </div>
+      )}
 
       {(isWorking || notice || error) && (
         <div className={`ae-feedback ${error ? "has-error" : ""}`} data-testid="tool-status" data-tool-output>
