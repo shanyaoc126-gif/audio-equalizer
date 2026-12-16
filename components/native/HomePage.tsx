@@ -13,15 +13,13 @@ export function HomePage({ config, route }: NativeRouteProps) {
       <a className="skip-link" href="#tool">{clientStrings.skipToTool}</a>
       <SiteHeader config={config} currentPath={route.path} />
       <section className="ae-hero" aria-labelledby="home-title">
-        <div className="ae-container ae-hero-grid">
-          <div className="ae-intro">
-              <h1 id="home-title">{content.h1}</h1>
-              <p className="ae-lede"><InlineCopy text={content.heroText} /></p>
-            </div>
-            <div className="home-tool">
-              <ToolVisitTracker />
-              <AudioEqualizer strings={clientStrings} />
-            </div>
+        <div className="ae-hero-inner">
+          <h1 id="home-title">{content.h1}</h1>
+          <div className="home-tool">
+            <ToolVisitTracker />
+            <AudioEqualizer strings={clientStrings} />
+          </div>
+          <p className="ae-lede"><InlineCopy text={content.heroText} /></p>
         </div>
       </section>
       <div className="home-content">
@@ -80,6 +78,18 @@ export function HomePage({ config, route }: NativeRouteProps) {
               <figcaption>Podcast episodes are a common job for a quick EQ pass: quiet voice, louder music bed.</figcaption>
             </figure>
           </div>
+          <table className="alt-table home-spec-table">
+            <caption>Audio Equalizer at a glance</caption>
+            <thead><tr><th scope="col">What</th><th scope="col">What you get</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bands</th><td>Ten sliders from 32 Hz to 16 kHz, each cut or boost ±12 dB</td></tr>
+              <tr><th scope="row">Presets</th><td>Ready-made presets for common goals — a tuned starting point you keep adjusting in real time</td></tr>
+              <tr><th scope="row">Load</th><td>MP3, WAV, FLAC, OGG or AAC files — or try the built-in sample song</td></tr>
+              <tr><th scope="row">Export</th><td>WAV or MP3, saved straight to your device</td></tr>
+              <tr><th scope="row">A/B check</th><td>Compare Original with Adjusted at the same spot in the song</td></tr>
+              <tr><th scope="row">Privacy</th><td>Runs in your browser — the audio never reaches us</td></tr>
+            </tbody>
+          </table>
         </section>
         <p className="alt-related">
           Comparing equalizer options first? Read <a href="/audio-equalizer-alternatives/">Audio Equalizer Alternatives</a>.

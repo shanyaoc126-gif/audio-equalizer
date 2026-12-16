@@ -26,7 +26,7 @@ export function SiteHeader({ config, action }: { config: ChromeConfig; currentPa
       <nav className="site-nav" aria-label="Main navigation">
         {config.nav.map((item) => <a key={item.href} href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</a>)}
       </nav>
-      <div className="site-header-action">{action ?? <a className="site-open-tool" href="/#tool">Open the equalizer</a>}</div>
+      <div className="site-header-action">{action ?? (currentPath !== "/" ? <a className="site-open-tool" href="/#tool">Open the equalizer</a> : null)}</div>
     </div>
     {/* The measurement kit's mount: page views and the funnel watchers. */}
     <SiteEvents />

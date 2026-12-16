@@ -279,9 +279,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 .legal-facts div{background:var(--white);border-radius:10px;padding:14px 16px}
 .legal-facts dt{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:800}
 .legal-facts dd{margin:4px 0 0;font-weight:700}
-.legal-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;align-items:start;padding:48px 0 80px}
-.legal-layout aside p{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin:0 0 12px}
-.legal-layout aside nav{display:grid;gap:8px}
+.legal-layout{display:block;padding:40px 0 80px}
+.legal-layout aside{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px;padding:14px 20px;background:var(--white);border-radius:10px;margin:0 0 20px}
+.legal-layout aside p{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin:0}
+.legal-layout aside nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 .legal-layout aside nav a{font-size:14px;text-underline-offset:3px}
 .legal-layout .text-link{margin-top:20px;display:inline-block}
 .legal-sections{display:grid}
@@ -306,4 +307,4 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 .contact-table th,.contact-table td{border:2px solid var(--ink);padding:12px 14px;text-align:left;vertical-align:top;font-size:15px;line-height:1.55}
 .contact-table thead th{background:var(--yellow);font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:800}
 .contact-table tbody th[scope=row]{font-weight:800;font-size:15px;width:200px}
-@media(max-width:700px){.legal-layout{grid-template-columns:1fr;gap:24px}.legal-facts{grid-template-columns:1fr}.terms-sheet section{grid-template-columns:1fr;gap:10px;padding:40px 0}.contact-table th,.contact-table td{padding:10px;font-size:14px}}
+@media(max-width:700px){.legal-layout aside{flex-direction:column;gap:10px}.legal-facts{grid-template-columns:1fr}.terms-sheet section{grid-template-columns:1fr;gap:10px;padding:40px 0}.contact-table th,.contact-table td{padding:10px;font-size:14px}}
