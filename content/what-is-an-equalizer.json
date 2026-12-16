@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Open the equalizer and try it",
-      "href": "#try-it-now",
+      "href": "/",
       "primary": true
     },
     {
@@ -30,14 +30,14 @@
         },
         {
           "title": "Where you meet one",
-          "body": "In your music player, your car stereo, your video editor — and in the free browser tool below, with ten sliders and your own file."
+          "body": "In your music player, your car stereo, your video editor — and in the site's free browser tool, with ten sliders and your own file."
         }
       ]
     },
     {
       "id": "frequency-bands",
       "title": "Frequency bands in one picture",
-      "body": "An equalizer splits the audible range — from about 20 Hz to 20,000 Hz — into bands you control separately, and the everyday names for those regions are always the same three: lows, mids and highs. On a graphic EQ like the browser tool on this page, the leftmost sliders are the lows, the middle sliders are the mids and the rightmost sliders are the highs. The map below shows what lives where, and how much each band can be moved before it helps or hurts. That picture is the whole definition angle you need: when something in a track sounds wrong, the band that carries it is where the fix lives. What moving each slider actually does to the sound — when to boost, when to cut, and how to decide — is the practical half, and it is the [guide to how to use an equalizer](/how-to-use-an-equalizer/), not this page, that walks through it step by step.",
+      "body": "An equalizer splits the audible range — from about 20 Hz to 20,000 Hz — into bands you control separately, and the everyday names for those regions are always the same three: lows, mids and highs. On a graphic EQ — the browser tool's ten sliders work the same way — the leftmost sliders are the lows, the middle sliders are the mids and the rightmost sliders are the highs. The map below shows what lives where, and how much each band can be moved before it helps or hurts. That picture is the whole definition angle you need: when something in a track sounds wrong, the band that carries it is where the fix lives. What moving each slider actually does to the sound — when to boost, when to cut, and how to decide — is the practical half, and it is the [guide to how to use an equalizer](/how-to-use-an-equalizer/), not this page, that walks through it step by step.",
       "items": [
         {
           "title": "Lows — roughly below 250 Hz",
@@ -103,7 +103,7 @@
     {
       "id": "try-it-now",
       "title": "Open the tool in your browser and try it",
-      "body": "Definitions only stick once you have moved a slider and heard what changed. The ten-band equalizer below runs entirely in this page: drag in an MP3, WAV, FLAC, OGG or AAC file — or try the sample song — and every slider move plays back in real time. No upload, no sign-up, no account, and nothing to buy: every band is free, exactly as it is on the homepage. Load a track you know well, try one band at a time, and the concepts on this page will stop being theory. Under the hood each band is a Web Audio filter — [MDN's BiquadFilterNode documentation](https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode) describes the same peaking, shelf and low/high filters the types above name."
+      "body": "Definitions only stick once you have moved a slider and heard what changed. The ten-band equalizer lives one click away, on [the tool's own page](/): drag in an MP3, WAV, FLAC, OGG or AAC file — or try the sample song — and every slider move plays back in real time. No upload, no sign-up, no account, and nothing to buy: every band is free. Load a track you know well, try one band at a time, and the concepts on this page will stop being theory. Under the hood each band is a Web Audio filter — [MDN's BiquadFilterNode documentation](https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode) describes the same peaking, shelf and low/high filters the types above name."
     },
     {
       "id": "how-to-adjust",
