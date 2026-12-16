@@ -1,8 +1,8 @@
 {
   "title": "How to Use an Equalizer: A Beginner's Guide",
-  "description": "Learn how to use an equalizer: what each frequency band does, a step-by-step EQ workflow, common mistakes, and hands-on practice with the free online tool.",
+  "description": "Learn how to use an equalizer: a step-by-step EQ workflow, a band cheat sheet, common mistakes, and hands-on practice with the free online tool.",
   "h1": "How to Use an Equalizer",
-  "heroText": "An equalizer lets you turn specific parts of the sound up or down — more bass, clearer voice, less harshness — until the audio sounds the way you want. There is no magic to it: you hear a problem, you move the slider that controls that part of the sound, and you check the change by ear. This guide walks you through it, then hands you a free browser tool to practice on your own audio right away.",
+  "heroText": "An equalizer lets you turn specific parts of the sound up or down — more bass, clearer voice, less harshness — until the audio sounds the way you want. There is no magic to it: you hear a problem, you move the slider that controls that part of the sound, and you check the change by ear. This guide walks you through how to use an equalizer, step by step, then hands you a free browser tool to practice on your own audio right away.",
   "ctas": [
     {
       "label": "Open the equalizer and try it",
@@ -12,78 +12,104 @@
   ],
   "sections": [
     {
-      "id": "what-eq-controls-do",
-      "title": "What the controls actually do",
-      "body": "Every equalizer works on the same idea: sound is made of frequencies, from low rumbles to high hisses, and each slider on the EQ controls one band of that range. Nudge a band up and that part of the sound gets louder; pull it down and it quiets. If even that idea is new, start with the [What Is an Equalizer?](/what-is-an-equalizer/) plain-English guide, then come back to the steps.",
+      "id": "load-your-audio",
+      "title": "Load your audio (in-page tool, nothing uploaded)",
+      "body": "Every step on this page happens on this site's in-page browser equalizer: you load your own audio, adjust the ten sliders, A/B the change by ear, apply a preset, and export a copy — and each of the steps below loops back to the tool. The first step of how to use an equalizer is the easiest one: drag your file into the equalizer on the homepage. It loads in your browser — MP3, WAV, FLAC, OGG and AAC all work — and nothing is uploaded anywhere.",
       "items": [
         {
-          "title": "Frequency bands",
-          "body": "A band is a slice of the sound spectrum. The leftmost sliders are the lows (bass: kick drums, bass guitar, the rumble in a voice), the middle sliders are the mids (where speech and most instruments live), and the rightmost sliders are the highs (treble: cymbals, air, the crisp 's' sounds in speech)."
+          "title": "What to load",
+          "body": "Any real audio you want to fix: a song, a podcast episode, a voice memo. MP3, WAV, FLAC, OGG and AAC all work."
         },
         {
-          "title": "Bass boost",
-          "body": "Raising the low bands adds warmth and weight. It fixes thin-sounding music and voice recordings that feel weak, but too much makes everything muddy and boomy."
+          "title": "Nothing is uploaded",
+          "body": "The file never leaves your device. The equalizer runs entirely in the page, with no upload, no account, and no sign-up — the only thing you can break is the sound, and the reset is one slider away."
         },
         {
-          "title": "Midrange",
-          "body": "The mids carry most of what you understand — this is where vocals and the body of instruments sit. Cutting slightly here can push vocals back into a mix; boosting brings them forward but can quickly sound harsh or 'honky'."
-        },
-        {
-          "title": "Treble",
-          "body": "Raising the high bands adds brightness and clarity. It rescues dull, muffled recordings, but overdoing it makes the sound sharp, thin and tiring to listen to."
-        },
-        {
-          "title": "Decibels and gain",
-          "body": "The slider's scale is in decibels (dB) — a measure of level. Zero means 'unchanged'; moving a slider up is a boost, moving it down is a cut. You will often hear the advice 'cut before you boost': removing an offending region is usually gentler and more natural than piling gain on top of everything else."
+          "title": "Pick a familiar track",
+          "body": "Start with something you know well. A familiar track is your reference — you already know what it should sound like, so you can hear exactly what a slider move does."
         }
       ]
     },
     {
-      "id": "step-by-step-workflow",
-      "title": "A workflow that always works",
-      "body": "EQ is a listening exercise, not a slider puzzle. Follow these steps in order every time and you will get a good result on any track — this is the exact workflow the browser tool supports.",
+      "id": "listen-first",
+      "title": "Listen first, then touch the first band",
+      "body": "EQ is a listening exercise, not a slider puzzle. Before any move, play the track once with all sliders at zero and name what bothers you in plain words — that sentence is what tells you which band to touch first.",
       "items": [
         {
-          "title": "1. Load your audio",
-          "body": "Drag your file into the equalizer on the homepage. It loads in your browser — MP3, WAV, FLAC, OGG and AAC all work — and nothing is uploaded anywhere."
+          "title": "Name the problem",
+          "body": "'The voice sounds boxy', 'it's too thin', 'it feels muffled' — each description points at a band: boxy points at the mids, thin points at the lows, muffled points at the highs."
         },
         {
-          "title": "2. Listen first, unedited",
-          "body": "Play the track once with all sliders at zero and name what bothers you in plain words: 'the voice sounds boxy', 'it's too thin', 'it feels muffled'. That sentence tells you which band to touch — boxy points at the mids, thin points at the lows, muffled points at the highs."
+          "title": "The learning happens in the doing",
+          "body": "Reading about EQ is like reading about riding a bike — you can only learn so much from the page. Open the equalizer, drag in a file, and run the steps below on your own audio."
         },
         {
-          "title": "3. Change one band at a time",
-          "body": "Move a single slider a little, keep the track playing, and listen to what changed. If it helped, leave it; if not, put it back to zero before trying the next band. One band per decision keeps your ears honest."
+          "title": "Work from the lows upward",
+          "body": "Beginners find it easiest to judge bass first, then mids, then treble, because each region changes the character of the next one you listen to."
+        }
+      ]
+    },
+    {
+      "id": "one-band-at-a-time",
+      "title": "One band at a time — compare by ear",
+      "body": "If there is one rule in how to use an equalizer, it is this: move a single slider, keep the track playing, and listen to what changed. One band per decision keeps your ears honest — it feels slower and finishes faster.",
+      "items": [
+        {
+          "title": "Move one slider",
+          "body": "Change one band a little and judge it. If it helped, leave it; if not, put it back to zero before trying the next band."
         },
         {
-          "title": "4. A/B the change by ear",
+          "title": "A/B the change by ear",
           "body": "Every so often, return the band to zero and back again to confirm the move is genuinely better and not just different. Real-time preview makes this instant — a flip of a slider, no waiting."
         },
         {
-          "title": "5. Download the result",
-          "body": "When the track sounds right, export it from the page. The equalized file is yours to keep and share."
+          "title": "What to try first",
+          "body": "Boost the lowest band and hear the weight arrive; then cut the mids slightly and hear the voice step forward. Small moves — a few dB either way — do most of the real work."
+        }
+      ]
+    },
+    {
+      "id": "band-cheat-sheet",
+      "title": "Band cheat sheet: what low/mid/high actually do",
+      "body": "The quick reference for every slider: a band is a slice of the sound spectrum, the scale is in decibels (dB) where zero means 'unchanged', up is a boost and down is a cut — and on the tool's ten sliders, the lows sit on the left, the mids in the middle, the highs on the right. For the full explanation of every band — what lives in it, when to boost, when to cut — see [What Is an Equalizer?](/what-is-an-equalizer/), the plain-English guide this page pairs with.",
+      "items": [
+        {
+          "title": "Lows (bass)",
+          "body": "Kick drums, bass guitar, the rumble under a voice. Boost for warmth and weight; too much turns everything muddy and boomy."
+        },
+        {
+          "title": "Mids",
+          "body": "Where vocals and most instruments live. Boost to bring a voice forward; cut slightly to push it back into the mix."
+        },
+        {
+          "title": "Highs (treble)",
+          "body": "Cymbals, air, the crisp 's' sounds in speech. Boost to rescue a dull, muffled recording; too much gets sharp, thin and tiring."
+        },
+        {
+          "title": "How much to move",
+          "body": "A few dB either way covers most fixes — and cut before you boost, because removing an offending region is gentler than piling gain on top."
         }
       ]
     },
     {
       "id": "starting-points",
-      "title": "Safe starting points and presets",
+      "title": "Starting points and presets",
       "body": "Presets exist to get you into the right neighborhood fast. The tool ships with presets shaped for common jobs — boosting bass, warming a voice, brightening a dull track. Load one, listen, then adjust from there; a preset is a starting point, not a finished answer.",
       "items": [
         {
           "title": "Try a preset as orientation",
-          "body": "Pick the preset closest to the problem you named in step 2. It will move several sliders for you — a map of which bands matter for that job. Watch which ones it touched; that teaches you where bass, mids and treble problems actually live."
+          "body": "Pick the preset closest to the problem you named while listening. It will move several sliders for you — a map of which bands matter for that job. Watch which ones it touched; that teaches you where bass, mids and treble problems actually live."
         },
         {
           "title": "Then make it yours",
-          "body": "Presets can't know your particular recording, so tweak the moved sliders individually by ear until it fits your track. A preset that sounds perfect on one song can sound wrong on the next — the final call always belongs to your ears."
+          "body": "Presets can't know your particular recording, so once you know how to use an equalizer by hand, tweak the moved sliders individually by ear until it fits your track. A preset that sounds perfect on one song can sound wrong on the next — the final call always belongs to your ears."
         }
       ]
     },
     {
       "id": "common-mistakes",
-      "title": "Mistakes beginners make",
-      "body": "Most bad EQ results come from the same handful of habits. Knowing them in advance saves you the round trip. And when you are weighing a browser tool against the equalizer built into your player or editing suite, the [audio equalizer alternatives](/audio-equalizer-alternatives/) guide compares the main options side by side.",
+      "title": "Three mistakes beginners make",
+      "body": "Most bad EQ results come from the same three habits. Knowing them in advance saves you the round trip. And when you are weighing a browser tool against the equalizer built into your player or editing suite, the [audio equalizer alternatives](/audio-equalizer-alternatives/) guide compares the main options side by side.",
       "items": [
         {
           "title": "Boosting too much",
@@ -91,7 +117,7 @@
         },
         {
           "title": "Adjusting several bands at once",
-          "body": "When you move four sliders together, you can no longer tell which one did what. Change one band, judge it, then move on. It feels slower and finishes faster."
+          "body": "When you move four sliders together, you can no longer tell which one did what. Change one band, judge it, then move on."
         },
         {
           "title": "Chasing the settings from one song",
@@ -100,72 +126,40 @@
       ]
     },
     {
-      "id": "practice-hands-on",
-      "title": "Practice on your own audio now",
-      "body": "Reading about EQ is like reading about riding a bike — the learning happens in the doing. Open the equalizer, drag in a file, and run the workflow above: listen first, move one slider, hear it live, download when it sounds right. Everything runs in your browser with no upload and no account, so the only thing you can break is the sound — and the reset is one slider away.",
-      "items": [
-        {
-          "title": "What to try first",
-          "body": "Start with something familiar, like a song you know well. Boost the lowest band and hear the weight arrive; then cut the mids slightly and hear the voice step forward. A familiar track is your reference — you already know what it should sound like."
-        },
-        {
-          "title": "Where to go next",
-          "body": "Once you can shape one file by ear, the question of which tool camp fits you — browser tool, desktop app, extension or hardware — is worth answering. The comparison page walks through the audio equalizer alternatives honestly, so you can confirm a browser tool is your fit or know exactly when it isn't."
-        }
-      ]
-    },
-    {
-      "id": "changes-stay-in-your-copy",
-      "title": "Changes touch only a copy of your file",
-      "body": "The tool behind every step on this page is the homepage's in-browser 10-band equalizer: you load a local file, audition every slider move in real time, then export WAV or MP3 when it sounds right. Nothing is uploaded at any point, and every change happens on a copy of the sound in memory — the original file on your disk is never rewritten. That is what equalization is: [Wikipedia's overview of audio equalization](https://en.wikipedia.org/wiki/Audio_equalization) describes it as reshaping the balance of an existing signal, not replacing the recording. Knowing how to EQ without risk changes how you work: you can experiment freely, because the worst outcome of any experiment is a sound you don't like, not a file you have lost.",
+      "id": "export-a-copy",
+      "title": "Export: you edit a copy, the original stays untouched",
+      "body": "The tool behind every step on this page is the homepage's in-browser 10-band equalizer: you load a local file, audition every slider move in real time, then export WAV or MP3 when it sounds right. Nothing is uploaded at any point, and every change happens on a copy of the sound in memory — the original file on your disk is never rewritten.",
       "items": [
         {
           "title": "Your original always survives",
           "body": "Close the tab without exporting and nothing at all has happened to your file. Export and you get a new, equalized file next to it — the original stays exactly as it was. There is no save-over, no in-place edit, and no account that could hold a modified version of your audio."
         },
         {
-          "title": "Experimenting is the point",
-          "body": "Because the copy absorbs every mistake, bold moves cost nothing. Try an extreme bass boost just to hear where it breaks, then pull it back. The fastest way to learn how to EQ is to test limits on a file that cannot be damaged."
-        }
-      ]
-    },
-    {
-      "id": "device-volume-untouched",
-      "title": "Your device and headphone volume are never changed",
-      "body": "A common worry, worth settling before any EQ practice: does moving equalizer sliders turn your computer's or headphones' volume up or down? No. The sliders shape the audio data itself, inside the page — the operating system's master volume, your speakers and your headphones are separate controls the tool never touches. If playback feels louder after a bass boost, that is extra low-frequency energy in the track, not a system change; turn the track's own volume down in the player instead of reaching for the device knob. Under the hood this is ordinary Web Audio gain staging, the mechanism [MDN's Web Audio API documentation](https://developer.mozilla.org/en-US/docs/Web/API/GainNode) describes: gain applied to the signal in the audio path, never to the system mixer.",
-      "items": [
-        {
-          "title": "Loudness you hear vs loudness you set",
-          "body": "EQ settings redistribute energy between bands, so the overall level can seem to rise even at zero gain on the master. That perceived loudness is the music's own balance shifting — your hardware volume is exactly where you left it."
+          "title": "Why editing a copy is the safe way to learn",
+          "body": "[Wikipedia's overview of audio equalization](https://en.wikipedia.org/wiki/Audio_equalization) describes EQ as reshaping the balance of an existing signal, not replacing the recording. Here, the worst outcome of any experiment is a sound you don't like, not a file you have lost — that is what makes it safe to learn how to use an equalizer on this page."
         },
         {
-          "title": "Safe listening while you compare",
-          "body": "Because A/B checks happen quickly and repeatedly, set a comfortable listening level once before you start. The tool will never push it higher behind your back."
-        }
-      ]
-    },
-    {
-      "id": "download-matches-your-preview",
-      "title": "Step 5, revisited: what you download is what you just heard",
-      "body": "Step 5 of the workflow above — download the result — deserves a closer look, because it is where people expect a catch. There isn't one. The export renders the same 10-band curve you auditioned live, so the equalizer workflow ends where the preview ended: the WAV or MP3 you download carries your EQ settings exactly as you heard them, band for band. Nothing is re-guessed, watered down or 'improved' at export time.",
-      "items": [
+          "title": "Experimenting is the point",
+          "body": "Because the copy absorbs every mistake, bold moves cost nothing. Try an extreme bass boost just to hear where it breaks, then pull it back."
+        },
         {
-          "title": "Same curve, rendered offline",
-          "body": "During preview, each slider move is applied to playback in real time; at export, the identical filter curve is rendered onto the file in one pass. The two paths share the same processing, which is why no gap opens up between the last thing you heard and the first thing you download."
+          "title": "Your device and headphone volume are never touched",
+          "body": "Moving the sliders shapes the audio data itself, inside the page — your operating system's master volume, speakers and headphones are separate controls the tool never changes. Under the hood this is ordinary Web Audio gain staging, the mechanism [MDN's GainNode documentation](https://developer.mozilla.org/en-US/docs/Web/API/GainNode) describes: gain applied to the signal in the audio path, never to the system mixer."
+        },
+        {
+          "title": "Loudness you hear vs loudness you set",
+          "body": "EQ redistributes energy between bands, so the overall level can seem to rise even at zero gain on the master. That perceived loudness is the music's own balance shifting — your hardware volume is exactly where you left it. Set a comfortable listening level once before you start; the tool will never push it higher behind your back."
+        },
+        {
+          "title": "What you download is what you just heard",
+          "body": "The export renders the same 10-band curve you auditioned live: each slider move is applied to playback in real time during preview, and at export the identical filter curve is rendered onto the file in one pass. Nothing is re-guessed, watered down or 'improved' at export time."
         },
         {
           "title": "Choose the format that fits the job",
           "body": "WAV keeps every sample untouched for further editing; MP3 keeps files small for sharing and players. Either way the frequency balance you dialed in is baked into the file itself, so it sounds the same on every device — no app or player EQ required."
-        }
-      ]
-    },
-    {
-      "id": "verify-the-download-yourself",
-      "title": "Verify it yourself: compare the download with the original",
-      "body": "You don't have to take the tool's word for any of this — the check takes under a minute, and it is the habit that turns good EQ settings into a reliable ear. Keep the original file and the export side by side, play a distinctive passage from each, and switch between them a few times. You should hear exactly the difference you heard in the preview: the move you made, and nothing else.",
-      "items": [
+        },
         {
-          "title": "A three-step A/B check",
+          "title": "Verify it yourself: a three-step A/B check",
           "body": "1) Pick a ten-second stretch with the problem you were fixing — a chorus, a spoken sentence. 2) Play it from the original, then from the export, back to back. 3) Confirm the change is the one you intended and the level feels even. If both files were open in tabs, mute one while the other plays so the comparison is clean."
         },
         {

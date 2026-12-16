@@ -37,19 +37,23 @@
     {
       "id": "frequency-bands",
       "title": "Frequency bands in one picture",
-      "body": "An equalizer splits the audible range — from about 20 Hz to 20,000 Hz — into bands you control separately, and the everyday names for those regions are always the same three: lows, mids and highs. The map below shows what lives where. That picture is the whole definition angle you need: when something in a track sounds wrong, the band that carries it is where the fix lives. What moving each slider actually does to the sound — when to boost, when to cut, and how to decide — is the practical half, and it is the [guide to how to use an equalizer](/how-to-use-an-equalizer/), not this page, that walks through it step by step.",
+      "body": "An equalizer splits the audible range — from about 20 Hz to 20,000 Hz — into bands you control separately, and the everyday names for those regions are always the same three: lows, mids and highs. On a graphic EQ like the browser tool on this page, the leftmost sliders are the lows, the middle sliders are the mids and the rightmost sliders are the highs. The map below shows what lives where, and how much each band can be moved before it helps or hurts. That picture is the whole definition angle you need: when something in a track sounds wrong, the band that carries it is where the fix lives. What moving each slider actually does to the sound — when to boost, when to cut, and how to decide — is the practical half, and it is the [guide to how to use an equalizer](/how-to-use-an-equalizer/), not this page, that walks through it step by step.",
       "items": [
         {
           "title": "Lows — roughly below 250 Hz",
-          "body": "The bass region: kick drums, bass guitar, the rumble under a voice."
+          "body": "The bass region: kick drums, bass guitar, the rumble under a voice. Raising the low bands adds warmth and weight — it fixes thin-sounding music and voice recordings that feel weak. But too much low boost makes everything muddy and boomy, and buries the words you are trying to hear."
         },
         {
           "title": "Mids — roughly 250 Hz to 4 kHz",
-          "body": "The region voices, guitars and pianos live in — most of what you understand in a track."
+          "body": "The region voices, guitars and pianos live in — most of what you understand in a track. Cutting slightly here pushes a vocal back into the mix; boosting brings it forward, but push the mids too hard and a voice turns harsh or 'honky'."
         },
         {
           "title": "Highs — roughly above 4 kHz",
-          "body": "The sparkle: cymbals, the crisp 's' sounds in speech, the sense of air in a recording."
+          "body": "The sparkle: cymbals, the crisp 's' sounds in speech, the sense of air in a recording. Raising the high bands adds brightness and clarity, and rescues dull, muffled recordings. Overdone, it makes the sound sharp, thin and tiring to listen to."
+        },
+        {
+          "title": "How much: decibels of gain",
+          "body": "Each band's slider reads in decibels (dB), a measure of level: zero means 'unchanged', up is a boost, down is a cut. A few dB either way does most of the real work. A common piece of advice, 'cut before you boost', holds because removing an offending region is usually gentler and more natural than piling gain on top of everything else."
         }
       ]
     },
