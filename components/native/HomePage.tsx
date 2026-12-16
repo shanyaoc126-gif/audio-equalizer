@@ -19,9 +19,11 @@ export function HomePage({ config, route }: NativeRouteProps) {
             <ToolVisitTracker />
             <AudioEqualizer strings={clientStrings} />
           </div>
-          <p className="ae-lede"><InlineCopy text={content.heroText} /></p>
         </div>
       </section>
+      <div className="ae-hero-inner">
+        <p className="ae-lede"><InlineCopy text={content.heroText} /></p>
+      </div>
       <div className="home-content">
         {content.sections.map((section) => (
           <section key={section.id} id={section.id === "tool" ? "tool-overview" : section.id} className={`home-section home-${section.id}`} data-content-section={section.id}>
