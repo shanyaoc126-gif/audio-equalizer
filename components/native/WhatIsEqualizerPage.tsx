@@ -62,6 +62,17 @@ export function WhatIsEqualizerPage({ route, content, config }: NativeRouteProps
                 <p><InlineCopy text={section.body} /></p>
               </div>
 
+              {section.steps?.length ? (
+                <ol className="alt-steps">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <h3>{step.title}</h3>
+                      <p><InlineCopy text={step.body} /></p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+
               {section.id === "frequency-bands" ? <BandSpectrumMap /> : null}
 
               {section.items?.length ? (

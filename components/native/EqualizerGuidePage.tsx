@@ -61,6 +61,9 @@ export function EqualizerGuidePage({ route, content, config }: NativeRouteProps)
             key={section.id}
             aria-labelledby={`${section.id}-title`}
           >
+            {(section.anchors ?? []).map((anchor) => (
+              <span key={anchor} id={anchor} aria-hidden="true" />
+            ))}
             <div className="alt-section-heading">
               <h2 id={`${section.id}-title`}>{section.title}</h2>
               <p><InlineCopy text={section.body} /></p>

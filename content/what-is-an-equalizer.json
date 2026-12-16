@@ -37,7 +37,7 @@
     {
       "id": "frequency-bands",
       "title": "Frequency bands in one picture",
-      "body": "An equalizer splits the audible range — from about 20 Hz to 20,000 Hz — into bands you control separately, and the everyday names for those regions are always the same three: lows, mids and highs. On a graphic EQ — the browser tool's ten sliders work the same way — the leftmost sliders are the lows, the middle sliders are the mids and the rightmost sliders are the highs. The map below shows what lives where, and how much each band can be moved before it helps or hurts. That picture is the whole definition angle you need: when something in a track sounds wrong, the band that carries it is where the fix lives. What moving each slider actually does to the sound — when to boost, when to cut, and how to decide — is the practical half, and it is the [guide to how to use an equalizer](/how-to-use-an-equalizer/), not this page, that walks through it step by step.",
+      "body": "An equalizer splits the audible range — from about 20 Hz to 20,000 Hz — into bands you control separately, and the everyday names for those regions are always the same three: lows, mids and highs.",
       "items": [
         {
           "title": "Lows — roughly below 250 Hz",
@@ -54,6 +54,20 @@
         {
           "title": "How much: decibels of gain",
           "body": "Each band's slider reads in decibels (dB), a measure of level: zero means 'unchanged', up is a boost, down is a cut. A few dB either way does most of the real work. A common piece of advice, 'cut before you boost', holds because removing an offending region is usually gentler and more natural than piling gain on top of everything else."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Read the sliders left to right",
+          "body": "On a graphic EQ — the browser tool's ten sliders work the same way — the leftmost sliders are the lows, the middle sliders are the mids and the rightmost sliders are the highs."
+        },
+        {
+          "title": "Find the band that carries the problem",
+          "body": "The map below shows what lives where, and how much each band can be moved before it helps or hurts. That picture is the whole definition angle you need: when something in a track sounds wrong, the band that carries it is where the fix lives."
+        },
+        {
+          "title": "Take the practical half next",
+          "body": "What moving each slider actually does to the sound — when to boost, when to cut, and how to decide — is the [guide to how to use an equalizer](/how-to-use-an-equalizer/)'s job: it walks through it step by step."
         }
       ]
     },
@@ -114,7 +128,7 @@
   "faq": [
     {
       "question": "Is an equalizer the same thing as a bass boost?",
-      "answer": "Bass boost is one specific move: raising the low bands and nothing else. An equalizer is the control panel that move lives on — it can shape the lows, the mids, the highs, or any combination, in either direction. Bass boost is a preset-like shortcut; an EQ is the full set of choices."
+      "answer": "No. Bass boost raises the low bands and stops there; an equalizer can move any band, up or down, alone or in combination. Think of bass boost as one preset-like shortcut on a full panel that can also fix a muddy voice, tame harsh highs or rebalance a whole track. If more low end is the whole job, the shortcut is fine; if anything else sounds wrong, the full panel is the tool."
     },
     {
       "question": "Does an equalizer actually improve sound quality?",
