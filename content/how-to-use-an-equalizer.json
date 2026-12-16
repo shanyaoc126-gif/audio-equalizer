@@ -13,8 +13,8 @@
   "sections": [
     {
       "id": "load-your-audio",
-      "title": "Load your audio (in-page tool, nothing uploaded)",
-      "body": "Every step on this page happens on this site's in-page browser equalizer: you load your own audio, adjust the ten sliders, A/B the change by ear, apply a preset, and export a copy — and each of the steps below loops back to the tool. The first step of how to use an equalizer is the easiest one: drag your file into the equalizer on the homepage. It loads in your browser, and nothing is uploaded anywhere.",
+      "title": "Load your audio (browser tool, nothing uploaded)",
+      "body": "Every step happens on this site's browser equalizer, on [the tool's own page](/): you load your own audio, adjust the ten sliders, A/B the change by ear, apply a preset, and export a copy — and each of the steps below loops back to the tool. The first step of how to use an equalizer is the easiest one: [drag your file into the equalizer on the homepage](/). It loads in your browser, and nothing is uploaded anywhere.",
       "items": [
         {
           "title": "What to load",
