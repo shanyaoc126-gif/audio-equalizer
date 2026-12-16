@@ -32,6 +32,7 @@
     },
     {
       "id": "listen-first",
+      "anchors": ["step-by-step-workflow"],
       "title": "Listen first, then touch the first band",
       "body": "EQ is a listening exercise, not a slider puzzle. Before any move, play the track once with all sliders at zero and name what bothers you in plain words — that sentence is what tells you which band to touch first.",
       "items": [
@@ -51,6 +52,7 @@
     },
     {
       "id": "one-band-at-a-time",
+      "anchors": ["practice-hands-on"],
       "title": "One band at a time — compare by ear",
       "body": "If there is one rule in how to use an equalizer, it is this: move a single slider, keep the track playing, and listen to what changed. One band per decision keeps your ears honest — it feels slower and finishes faster.",
       "items": [
@@ -64,12 +66,13 @@
         },
         {
           "title": "What to try first",
-          "body": "Boost the lowest band and hear the weight arrive; then cut the mids slightly and hear the voice step forward. Small moves — a few dB either way — do most of the real work."
+          "body": "Boost the lowest band and hear the weight arrive; then cut the mids slightly and hear the voice step forward. A +3 dB nudge on one band is a classic first experiment: clearly audible, and one slider flip back to zero if it overshoots."
         }
       ]
     },
     {
       "id": "band-cheat-sheet",
+      "anchors": ["what-eq-controls-do"],
       "title": "Band cheat sheet: what low/mid/high actually do",
       "body": "The quick reference for every slider: a band is a slice of the sound spectrum, the scale is in decibels (dB) where zero means 'unchanged', up is a boost and down is a cut — and on the tool's ten sliders, the lows sit on the left, the mids in the middle, the highs on the right. For the full explanation of every band — what lives in it, when to boost, when to cut — see [What Is an Equalizer?](/what-is-an-equalizer/), the plain-English guide this page pairs with.",
       "items": [

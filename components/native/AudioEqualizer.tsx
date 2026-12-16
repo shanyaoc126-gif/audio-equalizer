@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent, KeyboardEvent, MouseEvent } from "react";
 import type { AudioEqualizerUiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 import {
   BAND_FREQUENCIES,
   PRESETS,
@@ -506,6 +507,7 @@ export function AudioEqualizer({ strings }: { strings: EqualizerStrings }) {
       setPhase("success");
       setProgress(1);
       setNotice(strings.downloadReady);
+      track("export", { format, bytes: nextDownloads.wav?.bytes ?? nextDownloads.mp3?.bytes });
     } catch (reason) {
       if (operation !== operationRef.current) return;
       const failure = makeFailure(reason, strings);
