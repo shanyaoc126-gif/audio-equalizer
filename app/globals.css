@@ -55,8 +55,11 @@ svg { display:block; }
 .ae-upload-copy strong { font-size:18px; overflow-wrap:anywhere; }
 .ae-upload-copy span { color:var(--muted); font-size:14px; line-height:1.4; overflow-wrap:anywhere; }
 .ae-choose,.ae-edit-another,.ae-export-secondary { min-height:44px; padding:10px 16px; border:2px solid var(--ink); border-radius:8px; background:var(--white); color:var(--ink); font-weight:700; white-space:nowrap; }
-.ae-choose:hover,.ae-edit-another:hover,.ae-export-secondary:hover { background:var(--yellow); }
-.ae-choose:active,.ae-edit-another:active,.ae-export-secondary:active { background:#d5aa00; transform:translateY(2px); }
+.ae-choose { background:var(--yellow); }
+.ae-choose:hover { background:#ffdb45; }
+.ae-choose:active { background:#c29a00; transform:translateY(2px); }
+.ae-edit-another:hover,.ae-export-secondary:hover { background:var(--yellow); }
+.ae-edit-another:active,.ae-export-secondary:active { background:#d5aa00; transform:translateY(2px); }
 .ae-under-upload { padding:10px 20px 16px; display:flex; gap:16px; align-items:flex-start; justify-content:space-between; }
 .ae-sample { background:none; color:var(--ink); min-height:44px; padding:8px 0; font-weight:700; text-decoration:underline; text-underline-offset:4px; white-space:nowrap; }
 .ae-sample:hover { color:#685300; }
