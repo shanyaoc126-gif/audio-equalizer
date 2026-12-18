@@ -259,7 +259,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 }
 
 /* Contract-visible preset and format controls. */
-.ae-selects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding-top:14px; }
+.ae-selects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:14px 0; }
 .ae-selects label { display:grid; gap:6px; min-width:0; font-size:13px; font-weight:700; }
 .ae-selects select { appearance:none; width:100%; min-height:44px; padding:10px 36px 10px 12px; border:1px solid #66685f; border-radius:10px; color:var(--ink); background-color:var(--white); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2322231f' stroke-width='2'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; font:inherit; cursor:pointer; }
 .ae-selects select:hover { border-color:var(--ink); background-color:#f4f4eb; }
