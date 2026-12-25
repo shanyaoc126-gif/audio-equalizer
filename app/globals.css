@@ -64,7 +64,7 @@ svg { display:block; }
 .ae-sample { background:none; color:var(--ink); min-height:44px; padding:8px 0; font-weight:700; text-decoration:underline; text-underline-offset:4px; white-space:nowrap; }
 .ae-sample:hover { color:#685300; }
 .ae-privacy-line { font-size:13px; line-height:1.35; color:var(--muted); text-align:left; }
-.ae-empty-guide { display:flex; justify-content:space-between; gap:8px; margin:0 20px 20px; padding:14px 16px; border-radius:8px; background:var(--yellow); font-size:14px; font-weight:700; }
+.ae-empty-guide { display:flex; justify-content:space-between; gap:8px; margin:0 20px 20px; padding:12px 16px; border-radius:8px; border:1px solid rgba(24,24,20,0.1); background:#fbfaf5; color:var(--ink); font-size:13px; font-weight:500; }
 .ae-feedback { margin:0 20px 16px; padding:14px 16px; background:#f3f0e5; border-radius:8px; position:relative; }
 .ae-feedback p { font-size:14px; }
 .ae-progress-copy { display:flex; justify-content:space-between; gap:16px; font-size:14px; }
